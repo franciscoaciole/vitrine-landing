@@ -7,11 +7,14 @@ import Differentials from "@/components/Differentials";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import { productInfo } from "@/data/specs";
+import { SITE_URL } from "@/data/site";
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: productInfo.title,
+  url: SITE_URL,
+  image: `${SITE_URL}/images/setup-frente.jpg`,
   description:
     "Setup gamer completo com Ryzen 5 5500, RX 7600, monitor 180Hz e periféricos premium.",
   brand: {
@@ -19,13 +22,6 @@ const structuredData = {
     name: "Setup Gamer",
   },
   category: "Computadores e acessórios gamer",
-  offers: {
-    "@type": "Offer",
-    availability: "https://schema.org/InStock",
-    priceCurrency: "BRL",
-    price: "0",
-    url: "https://wa.me/5500000000000",
-  },
 };
 
 export default function Home() {
@@ -33,7 +29,9 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
       />
 
       <main>
