@@ -1,8 +1,8 @@
-# Landing de Venda pelo WhatsApp
+# Vitrine
 
-Template de landing page para vender um produto e levar o visitante direto para uma conversa no WhatsApp. Troque um arquivo de configuração e as fotos, e a página está pronta para vender outro produto.
+Vitrine é um template de landing page para vender um produto e levar o visitante direto para uma conversa no WhatsApp. Troque um arquivo de configuração e as fotos, e a página está pronta para vender outro produto.
 
-**Demonstração:** [setupstore-fa.vercel.app](https://setupstore-fa.vercel.app)
+**Demonstração:** [vitrine-fa.vercel.app](https://vitrine-fa.vercel.app)
 
 A versão publicada usa um produto de exemplo e fotos de espaço reservado, e o botão roda em modo demonstração.
 
@@ -21,7 +21,9 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 | 3 | **Especificações** | Organiza os detalhes técnicos em grupos |
 | 4 | **Em números** | Destaca os 3 ou 4 dados que mais pesam na decisão |
 | 5 | **Diferenciais** | Reforça os motivos para comprar e responde objeções |
-| 6 | **CTA final** | Mostra o preço (opcional) e leva ao WhatsApp com a mensagem já escrita |
+| 6 | **Como comprar** | Explica a compra em 3 passos e mostra o que vem na caixa |
+| 7 | **Dúvidas** | Responde as perguntas que sempre aparecem antes da compra |
+| 8 | **CTA final** | Mostra o preço (opcional) e leva ao WhatsApp com a mensagem já escrita |
 
 ## Como usar para vender o seu produto
 
@@ -41,6 +43,8 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
    | `specs` | Grupos de especificações técnicas |
    | `highlights` | Números em destaque, com rótulo e detalhe |
    | `differentials` | Motivos para comprar |
+   | `purchase` | Passos da compra e itens que vêm na caixa |
+   | `faq` | Perguntas e respostas frequentes |
    | `price` | Preço e observação. Deixe `value` vazio para esconder |
    | `cta` | Título, texto e botão final, mensagem pré-preenchida do WhatsApp e aviso do modo demonstração |
    | `footer` | Linha do rodapé e nome do dono |
@@ -74,7 +78,9 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 ## Decisões de UX
 
 - **Um único objetivo.** A página não tem menu, links externos nem formulários. A única saída é o WhatsApp.
-- **CTA no fim do funil.** O botão aparece depois das fotos, especificações e números, quando o visitante já tem o que precisa para decidir.
+- **CTA no fim do funil.** O botão aparece depois das fotos, da ficha, dos passos da compra e das dúvidas, quando o visitante já tem o que precisa para decidir.
+- **Uma história só.** Todas as seções falam do mesmo produto, na mesma ordem em que o comprador pensa: ver, conferir, entender a compra, tirar dúvidas, chamar.
+- **Acessível.** Foco visível no teclado, conteúdo que aparece mesmo sem JavaScript, dúvidas em `details` nativo e versão sem animação para quem prefere menos movimento.
 - **Momento-assinatura.** O topo é uma vitrine com o vidro embaçado. O visitante passa o cursor para limpar o vidro e ver o produto, e o embaçado volta devagar. No celular, um pano passa sozinho pelo vidro. Quem prefere menos movimento vê o produto sem o efeito.
 - **Prova visual antes de texto.** A galeria vem logo após o hero, numa faixa horizontal com encaixe por foto.
 - **Conteúdo separado do layout.** Os componentes só leem a configuração, então trocar de produto não exige mexer em JSX.
@@ -123,10 +129,11 @@ src/
     FogScene.tsx     # vidro embaçado do topo
     Laptop.tsx       # ilustração do produto de exemplo
     Nav.tsx
-    Marquee.tsx
     SectionTitle.tsx
     Reveal.tsx
     Differentials.tsx
+    HowToBuy.tsx     # passos da compra e itens da caixa
+    Faq.tsx          # dúvidas frequentes (details/summary, sem JavaScript)
     FinalCTA.tsx     # preço e botão de conversão para o WhatsApp
     Footer.tsx
   data/
