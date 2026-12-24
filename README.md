@@ -1,50 +1,91 @@
-# Setup Gamer Landing
+# Landing de Venda pelo WhatsApp
 
-Landing page de conversão para a venda de um setup gamer, que leva o visitante da primeira dobra até uma conversa no WhatsApp.
+Template de landing page para vender um produto e levar o visitante direto para uma conversa no WhatsApp. Troque um arquivo de configuração e as fotos, e a página está pronta para vender outro produto.
 
-**Site no ar:** [setupstore-fa.vercel.app](https://setupstore-fa.vercel.app)
+**Demonstração:** [setupstore-fa.vercel.app](https://setupstore-fa.vercel.app)
+
+A versão publicada usa um produto de exemplo e fotos de espaço reservado, e o botão roda em modo demonstração.
 
 ## O problema
 
-Anúncio de marketplace tem espaço curto, foto comprimida e texto sem formatação. Quem compra um PC usado quer ver o equipamento de verdade, conferir cada peça e ter uma ideia de desempenho antes de chamar o vendedor. Sem isso, a conversa começa com as mesmas perguntas de sempre, ou nem começa.
+Anúncio de marketplace tem espaço curto, foto comprimida e texto sem formatação. Quem compra quer ver o produto de perto, conferir cada detalhe e entender o valor antes de chamar o vendedor. Montar uma página boa para cada produto, do zero, toma tempo.
 
 ## A solução
 
-Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor. O conteúdo é organizado como um funil, em que cada seção responde a uma dúvida do comprador antes de apresentar o botão de contato.
+Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor. O conteúdo é organizado como um funil, e cada seção responde a uma dúvida do comprador antes do botão de contato. Todo o conteúdo vem de um único arquivo, então a mesma página serve para um notebook, uma bicicleta, um celular ou um PC.
 
 | Etapa | Seção | Papel no funil |
 | --- | --- | --- |
-| 1 | **Hero** | Prende a atenção com a proposta de valor e o selo "Disponível para venda" |
-| 2 | **Galeria** | Mostra fotos reais do equipamento, sem imagens de catálogo |
-| 3 | **Especificações** | Lista as peças do PC e os periféricos, separados em dois grupos |
-| 4 | **Performance em jogos** | Mostra FPS estimado em títulos populares, rotulado como estimativa |
+| 1 | **Hero** | Prende a atenção com a proposta de valor e um selo de disponibilidade |
+| 2 | **Galeria** | Mostra o produto de perto, com mosaico no desktop e lista no celular |
+| 3 | **Especificações** | Organiza os detalhes técnicos em grupos |
+| 4 | **Em números** | Destaca os 3 ou 4 dados que mais pesam na decisão |
 | 5 | **Diferenciais** | Reforça os motivos para comprar e responde objeções |
-| 6 | **CTA final** | Leva o visitante ao WhatsApp com a mensagem já escrita |
+| 6 | **CTA final** | Mostra o preço (opcional) e leva ao WhatsApp com a mensagem já escrita |
+
+## Como usar para vender o seu produto
+
+1. Clone o repositório e instale as dependências.
+
+   ```bash
+   npm install
+   ```
+
+2. Edite `src/config/product.ts`. Ele concentra todo o conteúdo da página:
+
+   | Campo | O que muda |
+   | --- | --- |
+   | `seo` | Título, descrição e palavras-chave para Google e redes sociais |
+   | `hero` | Selo, título (com uma palavra em destaque) e subtítulo |
+   | `gallery` | Fotos e textos alternativos. Use `orientation: "portrait"` para a foto em pé que ganha destaque |
+   | `specs` | Grupos de especificações técnicas |
+   | `highlights` | Números em destaque, com rótulo e detalhe |
+   | `differentials` | Motivos para comprar |
+   | `price` | Preço e observação. Deixe `value` vazio para esconder |
+   | `cta` | Título, texto e botão final, mensagem pré-preenchida do WhatsApp e aviso do modo demonstração |
+   | `footer` | Linha do rodapé e nome do dono |
+
+3. Coloque suas fotos em `public/images/` e atualize os caminhos em `gallery`.
+
+4. Crie um arquivo `.env.local` com o número do WhatsApp no formato internacional, só com dígitos, e a URL do site:
+
+   ```bash
+   NEXT_PUBLIC_WHATSAPP_NUMBER=5500000000000
+   NEXT_PUBLIC_SITE_URL=https://seu-dominio.com
+   ```
+
+5. Rode localmente e confira.
+
+   ```bash
+   npm run dev
+   ```
+
+   A página abre em `http://localhost:3000`.
 
 ## Como funciona a conversão pelo WhatsApp
 
-- O número do vendedor vem da variável de ambiente `NEXT_PUBLIC_WHATSAPP_NUMBER` e nunca fica no código.
-- Com a variável definida, o botão monta um link `wa.me` com o número e uma mensagem pré-preenchida, codificada com `encodeURIComponent`. O comprador só precisa tocar em enviar.
-- A mensagem diz que a pessoa viu o anúncio do setup, então o vendedor já sabe de onde veio o contato.
+- O número vem de `NEXT_PUBLIC_WHATSAPP_NUMBER` e nunca fica no código.
+- Com a variável definida, o botão monta um link `wa.me` com o número e a mensagem pré-preenchida, codificada com `encodeURIComponent`. O comprador só precisa tocar em enviar.
+- A mensagem diz de qual página a pessoa veio, então o vendedor já sabe o contexto do contato.
 - O link abre em nova aba (`target="_blank"` com `rel="noopener noreferrer"`), e a página continua aberta no navegador.
-- Sem a variável, o botão entra em **modo demonstração**: continua na página e mostra um aviso de que o contato está desativado. É assim que a versão publicada funciona hoje, como peça de portfólio.
-- Mensagem e texto do botão ficam em `src/data/specs.ts`, então dá para trocar a abordagem sem mexer nos componentes.
-- O botão tem foco visível e área de toque grande para uso no celular, e o aviso do modo demonstração é anunciado para leitores de tela.
+- Sem a variável, o botão entra em **modo demonstração**: continua na página e mostra um aviso de que o contato está desativado. Assim dá para publicar a página como vitrine sem expor número nenhum.
+- O botão tem foco visível e área de toque grande, e o aviso do modo demonstração é anunciado para leitores de tela.
 
 ## Decisões de UX
 
 - **Um único objetivo.** A página não tem menu, links externos nem formulários. A única saída é o WhatsApp.
-- **CTA no fim do funil.** O botão aparece depois de fotos, especificações e desempenho, quando o visitante já tem o que precisa para decidir.
-- **Prova visual antes de texto.** A galeria vem logo após o hero, com layout próprio para celular e um mosaico no desktop.
-- **Conteúdo separado do layout.** Especificações, FPS e diferenciais vêm de arquivos de dados tipados, o que permite reaproveitar a página para outro produto.
+- **CTA no fim do funil.** O botão aparece depois das fotos, especificações e números, quando o visitante já tem o que precisa para decidir.
+- **Prova visual antes de texto.** A galeria vem logo após o hero. A foto em pé ganha o destaque do mosaico no desktop.
+- **Conteúdo separado do layout.** Os componentes só leem a configuração, então trocar de produto não exige mexer em JSX.
 - **Estética escura com destaque em verde.** O verde conversa com a cor do WhatsApp e guia o olhar até o botão.
 
 ## Funcionalidades
 
 - Layout responsivo, pensado primeiro para o celular
-- Galeria com `next/image` e enquadramento ajustado por foto
-- Dados do produto centralizados e tipados em TypeScript
-- SEO: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `Product` (JSON-LD)
+- Configuração única e tipada em TypeScript
+- Preço opcional e modo demonstração automático
+- Galeria com `next/image` e mosaico que se adapta à quantidade de fotos
+- SEO gerado a partir da configuração: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `Product` (JSON-LD)
 - Web App Manifest com ícone e cor de tema
 - Headers de segurança: Content-Security-Policy (liberando só `wa.me` e os scripts da Vercel), X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy
 - Vercel Analytics para acompanhar as visitas da página
@@ -62,6 +103,8 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 
 ```text
 src/
+  config/
+    product.ts       # todo o conteúdo da página e o número via env
   app/
     layout.tsx       # metadata, fontes e Analytics
     page.tsx         # ordem das seções e JSON-LD
@@ -72,36 +115,18 @@ src/
     Hero.tsx
     Gallery.tsx
     Specs.tsx
-    Performance.tsx
+    Highlights.tsx
     Differentials.tsx
-    FinalCTA.tsx     # botão de conversão para o WhatsApp
+    FinalCTA.tsx     # preço e botão de conversão para o WhatsApp
     Footer.tsx
   data/
     site.ts          # URL do site
-    specs.ts         # produto, WhatsApp, especificações, FPS e diferenciais
 public/
-  images/            # fotos reais do setup
+  images/            # fotos do produto (hoje, espaços reservados)
 next.config.ts       # headers de segurança
 ```
 
-## Como rodar
-
-Requisitos: Node.js 20 ou superior.
-
-```bash
-npm install
-npm run dev
-```
-
-Para ativar o WhatsApp, crie um arquivo `.env.local` com o número no formato internacional, só com dígitos:
-
-```bash
-NEXT_PUBLIC_WHATSAPP_NUMBER=5500000000000
-```
-
-Sem esse arquivo, a página roda em modo demonstração.
-
-A página abre em `http://localhost:3000`.
+## Scripts
 
 | Script | O que faz |
 | --- | --- |
@@ -110,16 +135,9 @@ A página abre em `http://localhost:3000`.
 | `npm run start` | Sobe a build de produção localmente |
 | `npm run lint` | Checagem de lint |
 
-## Como adaptar para outro produto
-
-1. Defina `NEXT_PUBLIC_WHATSAPP_NUMBER` com o número do WhatsApp e ajuste a mensagem e o texto do botão em `productInfo`, no arquivo `src/data/specs.ts`.
-2. Atualize `specGroups`, `gamePerformance` e `differentials` no mesmo arquivo.
-3. Substitua as fotos em `public/images/` e ajuste a lista em `src/components/Gallery.tsx`.
-4. Mude a URL em `src/data/site.ts` e os textos de SEO em `src/app/layout.tsx`.
-
 ## Deploy
 
-O projeto está publicado na Vercel, em modo demonstração. Para ligar o WhatsApp em produção, basta cadastrar `NEXT_PUBLIC_WHATSAPP_NUMBER` nas variáveis de ambiente do projeto e fazer um novo deploy. Para rodar em outro serviço, basta um ambiente compatível com Next.js:
+A demonstração está publicada na Vercel. Para publicar a sua versão, importe o repositório na Vercel, cadastre `NEXT_PUBLIC_WHATSAPP_NUMBER` e `NEXT_PUBLIC_SITE_URL` nas variáveis de ambiente e faça o deploy. Também roda em qualquer serviço compatível com Next.js:
 
 ```bash
 npm run build

@@ -1,27 +1,19 @@
 // src/components/Gallery.tsx
-
 import Image from "next/image";
-
-const galleryImages = [
-  {
-    src: "/images/setup-frente.jpg",
-    alt: "Setup gamer visto de frente",
-  },
-  {
-    src: "/images/setup-lateral-rgb.jpg",
-    alt: "Gabinete do setup",
-  },
-  {
-    src: "/images/setup-mesa.jpg",
-    alt: "Setup gamer completo",
-  },
-  {
-    src: "/images/perifericos.jpg",
-    alt: "Periféricos do setup",
-  },
-];
+import { product } from "@/config/product";
 
 export default function Gallery() {
+  const images = product.gallery;
+  // A primeira foto em pé (ou a primeira da lista) vira o destaque do mosaico.
+  const featuredIndex = Math.max(
+    0,
+    images.findIndex((image) => image.orientation === "portrait")
+  );
+  const featured = images[featuredIndex];
+  const others = images.filter((_, index) => index !== featuredIndex);
+
+  if (!featured) return null;
+
   return (
     <section className="bg-neutral-950 text-white px-6 py-20">
       <div className="max-w-6xl mx-auto">
@@ -30,78 +22,62 @@ export default function Gallery() {
         </h2>
 
         {/* Mobile */}
-        {/* Mobile */}
-<div className="grid gap-6 md:hidden">
-  {galleryImages.map((image, index) => (
-    <div
-      key={index}
-      className={`relative rounded-2xl overflow-hidden border border-white/10 bg-neutral-900 ${
-        index === 1
-          ? "aspect-square"   // Foto vertical (gabinete)
-          : "aspect-video"    // Fotos horizontais
-      }`}
-    >
-      <Image
-        src={image.src}
-        alt={image.alt}
-        fill
-        quality={100}
-        sizes="100vw"
-        className={`${
-          index === 1
-            ? "object-contain p-2"
-            : "object-cover object-center"
-        }`}
-      />
-    </div>
-  ))}
-</div>
+        <div className="grid gap-6 md:hidden">
+          {images.map((image) => (
+            <div
+              key={image.src}
+              className={`relative rounded-2xl overflow-hidden border border-white/10 bg-neutral-900 ${
+                image.orientation === "portrait" ? "aspect-square" : "aspect-video"
+              }`}
+            >
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="100vw"
+                className={
+                  image.orientation === "portrait"
+                    ? "object-contain p-2"
+                    : "object-cover object-center"
+                }
+              />
+            </div>
+          ))}
+        </div>
 
         {/* Desktop */}
         <div className="hidden md:grid grid-cols-2 gap-6 h-[780px]">
-
-          {/* Coluna esquerda */}
-          <div className="grid grid-rows-3 gap-6">
-
-            <div className="relative rounded-2xl overflow-hidden border border-neutral-800">
-              <Image
-                src={galleryImages[0].src}
-                alt={galleryImages[0].alt}
-                fill
-                className="object-cover"
-              />
-            </div>
-
-            <div className="relative rounded-2xl overflow-hidden border border-neutral-800">
-              <Image
-                src={galleryImages[2].src}
-                alt={galleryImages[2].alt}
-                fill
-                className="object-cover"
-              />
-            </div>
-
-            <div className="relative rounded-2xl overflow-hidden border border-neutral-800">
-              <Image
-                src={galleryImages[3].src}
-                alt={galleryImages[3].alt}
-                fill
-                className="object-cover"
-              />
-            </div>
-
+          <div
+            className="grid gap-6"
+            style={{
+              gridTemplateRows: `repeat(${Math.max(others.length, 1)}, minmax(0, 1fr))`,
+            }}
+          >
+            {others.map((image) => (
+              <div
+                key={image.src}
+                className="relative rounded-2xl overflow-hidden border border-neutral-800"
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="50vw"
+                  className="object-cover"
+                />
+              </div>
+            ))}
           </div>
 
-          {/* Imagem grande */}
           <div className="relative rounded-2xl overflow-hidden border border-neutral-800">
             <Image
-              src={galleryImages[1].src}
-              alt={galleryImages[1].alt}
+              src={featured.src}
+              alt={featured.alt}
               fill
+              sizes="50vw"
               className="object-cover"
             />
           </div>
-
         </div>
       </div>
     </section>

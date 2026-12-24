@@ -1,5 +1,5 @@
 // src/components/Hero.tsx
-import { productInfo } from "@/data/specs";
+import { product } from "@/config/product";
 
 export default function Hero() {
   return (
@@ -22,18 +22,18 @@ export default function Hero() {
       <div className="relative">
         {/* Badge */}
         <span className="inline-block bg-neutral-900 border border-neutral-800 text-green-500 text-xs font-medium px-4 py-1.5 rounded-full mb-6 tracking-wide uppercase">
-          Disponível para venda
+          {product.hero.badge}
         </span>
 
         <h1 className="text-4xl md:text-6xl font-bold max-w-3xl leading-tight">
-          Um setup gamer completo, pronto para{" "}
-          <span className="text-green-500">elevar</span> sua experiência.
+          {product.hero.headlineStart}{" "}
+          <span className="text-green-500">{product.hero.headlineHighlight}</span>{" "}
+          {product.hero.headlineEnd}
         </h1>
 
         <p className="mt-6 text-base md:text-lg text-gray-400 max-w-xl mx-auto">
-          {productInfo.heroSubheadline}
+          {product.hero.subheadline}
         </p>
-        
       </div>
 
       {/* Indicador de scroll */}

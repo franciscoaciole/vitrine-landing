@@ -2,18 +2,18 @@
 "use client";
 
 import { useState } from "react";
-import { productInfo } from "@/data/specs";
+import { product, whatsappNumber } from "@/config/product";
 
 const buttonClass =
   "mt-10 inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 hover:scale-105 transition-all duration-300 text-black font-semibold px-10 py-5 rounded-full text-lg shadow-lg shadow-green-500/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-400/70";
 
 export default function FinalCTA() {
   const [showDemoNotice, setShowDemoNotice] = useState(false);
-  const number = productInfo.whatsappNumber.replace(/\D/g, "");
+  const { cta, price } = product;
 
-  const whatsappLink = number
-    ? `https://wa.me/${number}?text=${encodeURIComponent(
-        productInfo.whatsappMessage
+  const whatsappLink = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+        cta.whatsappMessage
       )}`
     : null;
 
@@ -26,22 +26,31 @@ export default function FinalCTA() {
 
       <div className="relative max-w-2xl mx-auto text-center">
         <h2 className="text-3xl md:text-5xl font-bold leading-tight">
-          Pronto para elevar sua experiência?
+          {cta.title}
         </h2>
 
-        <p className="mt-6 text-neutral-400 text-base md:text-lg">
-          Fale agora com o vendedor e tire todas as suas dúvidas.
-        </p>
+        <p className="mt-6 text-neutral-400 text-base md:text-lg">{cta.text}</p>
+
+        {price.value && (
+          <div className="mt-10">
+            <p className="text-4xl md:text-5xl font-bold tracking-tight">
+              {price.value}
+            </p>
+            {price.note && (
+              <p className="mt-2 text-sm text-neutral-500">{price.note}</p>
+            )}
+          </div>
+        )}
 
         {whatsappLink ? (
           <a
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Falar com o vendedor no WhatsApp"
+            aria-label={`${cta.buttonText} no WhatsApp`}
             className={buttonClass}
           >
-            {productInfo.ctaText}
+            {cta.buttonText}
           </a>
         ) : (
           <>
@@ -51,7 +60,7 @@ export default function FinalCTA() {
               aria-controls="demo-notice"
               className={buttonClass}
             >
-              {productInfo.ctaText}
+              {cta.buttonText}
             </button>
 
             <p
@@ -62,9 +71,7 @@ export default function FinalCTA() {
                 showDemoNotice ? "opacity-100" : "opacity-0"
               }`}
             >
-              {showDemoNotice
-                ? "Projeto de portfólio: o contato pelo WhatsApp está desativado nesta versão de demonstração."
-                : ""}
+              {showDemoNotice ? cta.demoNotice : ""}
             </p>
           </>
         )}
