@@ -1,12 +1,12 @@
 // src/components/Faq.tsx
 "use client";
 
-import { site } from "@/config/product";
-import { useItem } from "@/components/ProductContext";
+import { useItem, useSite } from "@/components/ProductContext";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 
 export default function Faq() {
+  const site = useSite();
   const { faq } = site;
   const items = useItem().faq;
 
@@ -16,7 +16,7 @@ export default function Faq() {
         <SectionTitle
           title={faq.title}
           accent={faq.accent}
-          intro="Se a sua não estiver aqui, é só perguntar no WhatsApp."
+          intro={site.ui.faqIntro}
         />
 
         <Reveal className="max-w-3xl">

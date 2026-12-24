@@ -1,13 +1,12 @@
 // src/components/Highlights.tsx
 "use client";
 
-import { site } from "@/config/product";
-import { useItem } from "@/components/ProductContext";
+import { useItem, useSite } from "@/components/ProductContext";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 
 export default function Highlights() {
-  const { subtitle } = site.highlights;
+  const { subtitle } = useSite().highlights;
   const items = useItem().highlights;
 
   return (

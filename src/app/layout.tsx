@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter_Tight, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/data/site";
-import { site } from "@/config/product";
+import { site } from "@/config/content";
 import "./globals.css";
 
 // Títulos: Inter Tight. Texto e rótulos: Inter.
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
+    languages: { "pt-BR": "/", en: "/en", es: "/es" },
   },
   title: site.seo.title,
   description: site.seo.description,
@@ -69,7 +70,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         {/* Marca que o JavaScript está ativo: só então os títulos começam escondidos */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');var m=location.pathname.match(/^\\/(en|es)(\\/|$)/);if(m)document.documentElement.lang=m[1]" }} />
         {children}
         <Analytics />
       </body>

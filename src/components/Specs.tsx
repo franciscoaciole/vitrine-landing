@@ -1,19 +1,20 @@
 // src/components/Specs.tsx
 "use client";
 
-import { useItem } from "@/components/ProductContext";
+import { useItem, useSite } from "@/components/ProductContext";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 
 export default function Specs() {
   const item = useItem();
+  const { ui } = useSite();
   return (
     <section id="ficha" className="py-16 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle
-          title="Tudo o que importa,"
-          accent="em detalhe."
-          intro="Configuração completa, sem letra miúda."
+          title={ui.specs.title}
+          accent={ui.specs.accent}
+          intro={ui.specs.intro}
         />
 
         <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">

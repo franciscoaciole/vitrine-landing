@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/config/product";
+import { site } from "@/config/content";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {

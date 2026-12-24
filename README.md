@@ -33,7 +33,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
    npm install
    ```
 
-2. Edite `src/config/product.ts`. Ele concentra todo o conteúdo da página, em duas partes.
+2. Edite os textos em `src/config/textos/pt.ts` (português, a base) e, se for usar os outros idiomas, em `en.ts` e `es.ts`, que seguem a mesma ordem. As fotos ficam em `src/config/fotos.ts`, iguais nos três idiomas.
 
    Textos do site, que valem para qualquer produto:
 
@@ -45,14 +45,14 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
    | `priceNote` | Observação embaixo do preço |
    | `cta` | Título, texto e botão final, e aviso do modo demonstração |
    | `footer` | Linha do rodapé e nome do dono |
+   | `ui` | Textos fixos da interface: menu, botões, títulos de seção e rótulos para leitor de tela |
 
    Produtos, em `catalog`. Cada item tem tudo o que muda de um produto para outro:
 
    | Campo | O que muda |
    | --- | --- |
    | `label`, `lead`, `example` | Nome do botão no topo, começo do título ("Sua bicicleta") e linha embaixo da foto |
-   | `image`, `fit` | Foto do topo e o enquadramento dela |
-   | `gallery` | Fotos, textos alternativos e crédito (`credit`) quando a foto não é sua. Use `orientation: "portrait"` para a foto em pé |
+   | `comFotos(...)` | Liga as fotos de `fotos.ts` aos textos alternativos do idioma |
    | `specs` | Grupos de especificações técnicas |
    | `highlights` | Números em destaque, com rótulo e detalhe |
    | `differentials` | Motivos para comprar |
@@ -61,9 +61,11 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
    | `price` | Preço. Deixe vazio para esconder |
    | `whatsappMessage` | Mensagem que já vem escrita no WhatsApp |
 
+   Os links do LinkedIn e do GitHub do menu e do rodapé ficam em `profiles`, em `src/config/product.ts`.
+
    Com mais de um item em `catalog`, o topo mostra botões para trocar de produto, e a página inteira muda junto. Para vender um produto só, deixe um item: os botões somem.
 
-3. Coloque suas fotos em `public/images/` e troque os endereços em `image` e `gallery` (por exemplo `/images/produto-1.jpg`). Fotos suas não precisam de `credit`.
+3. Coloque suas fotos em `public/images/` e troque os endereços em `src/config/fotos.ts` (por exemplo `/images/produto-1.jpg`). Fotos suas não precisam de `credit`.
 
 4. Crie um arquivo `.env.local` com o número do WhatsApp no formato internacional, só com dígitos, e a URL do site:
 
@@ -110,6 +112,9 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - Configuração única e tipada em TypeScript
 - Preço opcional e modo demonstração automático
 - Topo com troca de produto (React e CSS, sem biblioteca), acessível por teclado como grupo de opções
+- Três idiomas: português (base), inglês e espanhol. Cada um tem o próprio endereço (`/`, `/en` e `/es`), com título e descrição traduzidos para o Google. Trocar no menu não recarrega a página; na primeira visita, o site abre no idioma do navegador, e depois vale a última escolha
+- Galeria que, no computador, mostra duas fotos inteiras por vez e passa sozinha, com pausa no mouse e setas; no celular, faixa para arrastar com o dedo
+- Ícones do LinkedIn e do GitHub do autor no menu e no rodapé
 - Galeria com `next/image` em faixa horizontal
 - Títulos que sobem palavra por palavra ao entrar na tela, com um brilho que passa uma vez pelo destaque em champanhe (CSS e IntersectionObserver, sem biblioteca)
 - Entradas suaves das seções ao rolar a página
@@ -132,16 +137,27 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 ```text
 src/
   config/
-    product.ts       # todo o conteúdo: textos do site, catálogo de produtos e o número via env
+    product.ts       # tipos, idiomas, perfis do autor e o número via env
+    content.ts       # junta os três idiomas
+    fotos.ts         # fotos dos produtos, iguais nos três idiomas
+    textos/
+      pt.ts          # português (base)
+      en.ts          # inglês
+      es.ts          # espanhol
   app/
     layout.tsx       # metadata, fontes e Analytics
-    page.tsx         # ordem das seções e JSON-LD
+    page.tsx         # português
+    en/page.tsx      # inglês, com título e descrição traduzidos
+    es/page.tsx      # espanhol, com título e descrição traduzidos
     manifest.ts
     robots.ts
     sitemap.ts
   components/
+    HomePage.tsx     # ordem das seções e JSON-LD, num dos três idiomas
     Hero.tsx         # topo com troca de produto
-    ProductContext.tsx # produto escolhido, lido por todas as seções
+    LanguageSwitch.tsx # troca de idioma no menu
+    Social.tsx       # ícones do LinkedIn e do GitHub
+    ProductContext.tsx # idioma e produto escolhidos, lidos por todas as seções
     HeroActions.tsx  # botões do topo
     AnimatedTitle.tsx # títulos que sobem palavra por palavra
     WhatsAppButton.tsx # botão de contato e modo demonstração

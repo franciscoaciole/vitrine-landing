@@ -3,8 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { site } from "@/config/product";
-import { useProductChoice } from "@/components/ProductContext";
+import { useProductChoice, useSite } from "@/components/ProductContext";
 import HeroActions from "@/components/HeroActions";
 
 /**
@@ -14,7 +13,8 @@ import HeroActions from "@/components/HeroActions";
  * na tela; depois de rolar ou tocar, o revezamento para.
  */
 export default function Hero() {
-  const { hero } = site;
+  const site = useSite();
+  const { hero, ui } = site;
   const items = site.catalog;
   const { index: active, setIndex: setActive } = useProductChoice();
   const [auto, setAuto] = useState(false);
@@ -91,7 +91,7 @@ export default function Hero() {
         {items.length > 1 && (
         <div
           role="radiogroup"
-          aria-label="Produto de exemplo"
+          aria-label={ui.hero.switchAria}
           onKeyDown={onKeyDown}
           className="glass mx-auto mt-8 md:mt-10 inline-flex rounded-full p-1"
         >
@@ -157,7 +157,7 @@ export default function Hero() {
           {current.price && (
             <span className="flex items-baseline gap-2">
               <span className="t-num text-2xl">{current.price}</span>
-              <span className="text-sm text-muted">preço de exemplo</span>
+              <span className="text-sm text-muted">{ui.hero.examplePrice}</span>
             </span>
           )}
         </figcaption>

@@ -2,12 +2,11 @@
 "use client";
 
 import AnimatedTitle from "@/components/AnimatedTitle";
-import { site } from "@/config/product";
-import { useItem } from "@/components/ProductContext";
+import { useItem, useSite } from "@/components/ProductContext";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function FinalCTA() {
-  const { cta, priceNote } = site;
+  const { cta, priceNote, ui } = useSite();
   const { price } = useItem();
 
   return (
@@ -28,9 +27,9 @@ export default function FinalCTA() {
         </div>
 
         <ul className="mt-10 flex flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-8 sm:gap-y-3 text-sm text-muted">
-          <li>Resposta pelo WhatsApp</li>
-          <li>Sem cadastro</li>
-          <li>Pagamento combinado direto</li>
+          {ui.ctaPerks.map((perk) => (
+            <li key={perk}>{perk}</li>
+          ))}
         </ul>
       </div>
     </section>

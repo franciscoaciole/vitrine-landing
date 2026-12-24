@@ -3,8 +3,8 @@
 
 import { useId, useState } from "react";
 import { track } from "@vercel/analytics";
-import { site, whatsappNumber } from "@/config/product";
-import { useItem } from "@/components/ProductContext";
+import { whatsappNumber } from "@/config/product";
+import { useItem, useSite } from "@/components/ProductContext";
 
 interface WhatsAppButtonProps {
   /** De onde veio o clique, para o evento no Analytics. */
@@ -22,7 +22,7 @@ interface WhatsAppButtonProps {
 export default function WhatsAppButton({ origem, className = "", noticeClassName = "" }: WhatsAppButtonProps) {
   const [showDemoNotice, setShowDemoNotice] = useState(false);
   const noticeId = useId();
-  const { cta } = site;
+  const { cta, ui } = useSite();
   const { whatsappMessage } = useItem();
 
   const whatsappLink = whatsappNumber
@@ -47,7 +47,7 @@ export default function WhatsAppButton({ origem, className = "", noticeClassName
           href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${cta.buttonText} no WhatsApp`}
+          aria-label={`${cta.buttonText} ${ui.whatsappAria}`}
           onClick={() => track("whatsapp_click", { origem, modo: "real" })}
           className={buttonClass}
         >
