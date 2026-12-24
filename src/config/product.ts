@@ -25,7 +25,10 @@ export interface ShowcaseItem {
   /** Preço de exemplo mostrado embaixo da foto. */
   price: string;
   image: { src: string; alt: string; credit?: { name: string; href: string } };
-  /** Classes de enquadramento da foto (object-fit, posição e zoom). */
+  /**
+   * Classes de enquadramento da foto (object-fit, posição, zoom e, para foto
+   * com fundo claro ou cinza, uma máscara que apaga as bordas).
+   */
   fit: string;
 }
 
@@ -169,7 +172,7 @@ export const product: ProductConfig = {
           alt: "Bicicleta de estrada preta fosca, de lado, sobre fundo cinza escuro",
           credit: { name: "Mikkel Bech", href: "https://unsplash.com/photos/yjAFnkLtKY0" },
         },
-        fit: "object-contain scale-[1.05] md:scale-100",
+        fit: "object-contain scale-[1.08] md:scale-100 [mask-image:radial-gradient(48%_52%_at_50%_50%,var(--foreground)_70%,transparent_100%)] md:[mask-image:radial-gradient(34%_52%_at_50%_50%,var(--foreground)_70%,transparent_100%)]",
       },
       {
         label: "Fone",
@@ -181,7 +184,7 @@ export const product: ProductConfig = {
           alt: "Fone de ouvido prateado sobre uma superfície preta",
           credit: { name: "Frank Septillion", href: "https://unsplash.com/photos/Qrspubmx6kE" },
         },
-        fit: "object-cover object-[50%_50%] scale-[1.3] md:scale-[1.1]",
+        fit: "object-contain scale-[1.12] md:scale-[1.02] [mask-image:radial-gradient(48%_52%_at_50%_50%,var(--foreground)_70%,transparent_100%)] md:[mask-image:radial-gradient(34%_52%_at_50%_50%,var(--foreground)_70%,transparent_100%)]",
       },
     ],
     perks: ["Next.js e Tailwind", "Botão de WhatsApp com mensagem pronta", "Tudo num arquivo de configuração"],
