@@ -1,5 +1,7 @@
 // src/app/page.tsx
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
 import Gallery from "@/components/Gallery";
 import Specs from "@/components/Specs";
 import Highlights from "@/components/Highlights";
@@ -28,8 +30,10 @@ export default function Home() {
         }}
       />
 
+      <Nav />
       <main>
         <Hero />
+        <Marquee />
         <Gallery />
         <Specs />
         <Highlights />

@@ -1,33 +1,34 @@
 // src/components/Specs.tsx
 import { product } from "@/config/product";
+import Reveal from "@/components/Reveal";
+import SectionTitle from "@/components/SectionTitle";
 
 export default function Specs() {
   return (
-    <section className="bg-black text-white px-6 py-20">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          {product.specs.title}
-        </h2>
+    <section id="ficha" className="py-24 md:py-32 border-t border-line">
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
+        <SectionTitle index="02" label="Ficha técnica" title={product.specs.title} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {product.specs.groups.map((group) => (
-            <div key={group.category}>
-              <h3 className="text-xl font-semibold mb-4 text-green-500">
+        <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">
+          {product.specs.groups.map((group, groupIndex) => (
+            <Reveal key={group.category} delay={groupIndex * 120}>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">
                 {group.category}
               </h3>
-
-              <ul className="space-y-3">
+              <dl>
                 {group.items.map((item) => (
-                  <li
+                  <div
                     key={item.label}
-                    className="flex justify-between border-b border-neutral-800 pb-3"
+                    className="group flex items-baseline justify-between gap-6 border-b border-line py-4 hover:border-accent/60 transition-colors"
                   >
-                    <span className="text-neutral-400">{item.label}</span>
-                    <span className="font-medium text-right">{item.value}</span>
-                  </li>
+                    <dt className="text-muted">{item.label}</dt>
+                    <dd className="text-right text-lg font-medium group-hover:text-accent transition-colors">
+                      {item.value}
+                    </dd>
+                  </div>
                 ))}
-              </ul>
-            </div>
+              </dl>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -4,41 +4,39 @@
 import { useState } from "react";
 import { product, whatsappNumber } from "@/config/product";
 
-const buttonClass =
-  "mt-10 inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 hover:scale-105 transition-all duration-300 text-black font-semibold px-10 py-5 rounded-full text-lg shadow-lg shadow-green-500/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-400/70";
-
 export default function FinalCTA() {
   const [showDemoNotice, setShowDemoNotice] = useState(false);
   const { cta, price } = product;
 
   const whatsappLink = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-        cta.whatsappMessage
-      )}`
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(cta.whatsappMessage)}`
     : null;
 
-  return (
-    <section className="relative bg-gradient-to-b from-black via-neutral-950 to-black text-white px-6 py-24 overflow-hidden">
-      {/* Efeito de brilho decorativo ao fundo */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-72 h-72 bg-green-500/20 blur-3xl rounded-full" />
-      </div>
+  const buttonClass =
+    "group mt-10 inline-flex items-center gap-3 rounded-full bg-accent text-background font-semibold pl-8 pr-2 py-2 text-lg transition hover:brightness-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/50";
 
-      <div className="relative max-w-2xl mx-auto text-center">
-        <h2 className="text-3xl md:text-5xl font-bold leading-tight">
+  const buttonInner = (
+    <>
+      {cta.buttonText}
+      <span className="grid h-12 w-12 place-items-center rounded-full bg-background text-accent transition-transform duration-300 group-hover:rotate-45">
+        ↗
+      </span>
+    </>
+  );
+
+  return (
+    <section id="contato" className="px-4 md:px-8 py-16 md:py-24">
+      <div className="relative overflow-hidden rounded-[2.5rem] border border-line bg-[radial-gradient(80%_120%_at_50%_0%,rgba(198,255,61,0.16),transparent_60%)] px-6 py-20 md:py-28 text-center">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">05 / Contato</p>
+        <h2 className="mt-5 text-5xl md:text-8xl font-semibold tracking-[-0.04em] leading-[0.9] max-w-4xl mx-auto">
           {cta.title}
         </h2>
-
-        <p className="mt-6 text-neutral-400 text-base md:text-lg">{cta.text}</p>
+        <p className="mt-6 text-muted text-base md:text-lg max-w-xl mx-auto">{cta.text}</p>
 
         {price.value && (
           <div className="mt-10">
-            <p className="text-4xl md:text-5xl font-bold tracking-tight">
-              {price.value}
-            </p>
-            {price.note && (
-              <p className="mt-2 text-sm text-neutral-500">{price.note}</p>
-            )}
+            <p className="font-serif italic text-6xl md:text-7xl text-accent">{price.value}</p>
+            {price.note && <p className="mt-3 text-sm text-muted">{price.note}</p>}
           </div>
         )}
 
@@ -50,31 +48,31 @@ export default function FinalCTA() {
             aria-label={`${cta.buttonText} no WhatsApp`}
             className={buttonClass}
           >
-            {cta.buttonText}
+            {buttonInner}
           </a>
         ) : (
-          <>
-            <button
-              type="button"
-              onClick={() => setShowDemoNotice(true)}
-              aria-controls="demo-notice"
-              className={buttonClass}
-            >
-              {cta.buttonText}
-            </button>
-
-            <p
-              id="demo-notice"
-              role="status"
-              aria-live="polite"
-              className={`mt-6 text-sm text-neutral-400 transition-opacity duration-300 ${
-                showDemoNotice ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              {showDemoNotice ? cta.demoNotice : ""}
-            </p>
-          </>
+          <button
+            type="button"
+            onClick={() => setShowDemoNotice(true)}
+            aria-controls="demo-notice"
+            className={buttonClass}
+          >
+            {buttonInner}
+          </button>
         )}
+
+        <p
+          id="demo-notice"
+          role="status"
+          aria-live="polite"
+          className="mt-6 min-h-5 text-sm text-foreground/80"
+        >
+          {!whatsappLink && showDemoNotice ? cta.demoNotice : ""}
+        </p>
+
+        <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+          Resposta pelo WhatsApp · Sem cadastro · Pagamento combinado direto
+        </p>
       </div>
     </section>
   );

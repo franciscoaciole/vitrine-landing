@@ -1,31 +1,47 @@
 // src/components/Highlights.tsx
 import { product } from "@/config/product";
+import Reveal from "@/components/Reveal";
+import SectionTitle from "@/components/SectionTitle";
 
 export default function Highlights() {
   const { title, subtitle, items } = product.highlights;
 
   return (
-    <section className="bg-neutral-950 text-white px-6 py-20">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-          {title}
-        </h2>
-        <p className="text-center text-neutral-400 mb-12">{subtitle}</p>
+    <section className="py-24 md:py-32 border-t border-line">
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
+        <SectionTitle index="03" label={title} title={subtitle} />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {items.map((item) => (
-            <div
+        <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-4">
+          {items.map((item, index) => (
+            <Reveal
               key={item.label}
-              className="bg-neutral-900 rounded-2xl px-5 py-6 border border-neutral-800 text-center"
+              delay={index * 100}
+              className={`relative overflow-hidden rounded-3xl border border-line p-6 md:p-8 flex flex-col justify-between min-h-[180px] ${
+                index === 0
+                  ? "col-span-2 md:row-span-2 bg-accent text-background"
+                  : "bg-white/[0.03]"
+              }`}
             >
-              <p className="text-green-500 font-bold text-3xl md:text-4xl tracking-tight">
-                {item.value}
+              <p
+                className={`font-mono text-[11px] uppercase tracking-[0.2em] ${
+                  index === 0 ? "text-background/70" : "text-muted"
+                }`}
+              >
+                {item.label}
               </p>
-              <p className="mt-2 font-semibold">{item.label}</p>
-              <p className="mt-1 text-sm text-neutral-500 leading-snug">
-                {item.detail}
-              </p>
-            </div>
+              <div>
+                <p
+                  className={`font-semibold tracking-[-0.04em] leading-none ${
+                    index === 0 ? "text-7xl md:text-[9rem]" : "text-4xl md:text-5xl"
+                  }`}
+                >
+                  {item.value}
+                </p>
+                <p className={`mt-3 text-sm ${index === 0 ? "text-background/75" : "text-muted"}`}>
+                  {item.detail}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

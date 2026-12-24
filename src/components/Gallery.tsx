@@ -1,84 +1,44 @@
 // src/components/Gallery.tsx
 import Image from "next/image";
 import { product } from "@/config/product";
+import SectionTitle from "@/components/SectionTitle";
 
 export default function Gallery() {
   const images = product.gallery;
-  // A primeira foto em pé (ou a primeira da lista) vira o destaque do mosaico.
-  const featuredIndex = Math.max(
-    0,
-    images.findIndex((image) => image.orientation === "portrait")
-  );
-  const featured = images[featuredIndex];
-  const others = images.filter((_, index) => index !== featuredIndex);
-
-  if (!featured) return null;
+  const total = String(images.length).padStart(2, "0");
 
   return (
-    <section className="bg-neutral-950 text-white px-6 py-20">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          Galeria
-        </h2>
+    <section id="galeria" className="py-24 md:py-32">
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
+        <SectionTitle index="01" label="Galeria" title="Veja de perto," accent="sem filtro." />
+      </div>
 
-        {/* Mobile */}
-        <div className="grid gap-6 md:hidden">
-          {images.map((image) => (
-            <div
-              key={image.src}
-              className={`relative rounded-2xl overflow-hidden border border-white/10 bg-neutral-900 ${
-                image.orientation === "portrait" ? "aspect-square" : "aspect-video"
-              }`}
-            >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="100vw"
-                className={
-                  image.orientation === "portrait"
-                    ? "object-contain p-2"
-                    : "object-cover object-center"
-                }
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Desktop */}
-        <div className="hidden md:grid grid-cols-2 gap-6 h-[780px]">
-          <div
-            className="grid gap-6"
-            style={{
-              gridTemplateRows: `repeat(${Math.max(others.length, 1)}, minmax(0, 1fr))`,
-            }}
+      <div
+        className="flex gap-5 overflow-x-auto snap-x snap-mandatory px-6 md:px-[max(3rem,calc((100vw-72rem)/2+3rem))] pb-6 [scrollbar-width:none]"
+        tabIndex={0}
+        aria-label="Fotos do produto, role para o lado"
+      >
+        {images.map((image, index) => (
+          <figure
+            key={image.src}
+            className={`relative shrink-0 snap-center overflow-hidden rounded-3xl border border-line bg-white/[0.03] ${
+              image.orientation === "portrait"
+                ? "w-[70vw] md:w-[380px] aspect-[4/5]"
+                : "w-[86vw] md:w-[640px] aspect-[16/10]"
+            }`}
           >
-            {others.map((image) => (
-              <div
-                key={image.src}
-                className="relative rounded-2xl overflow-hidden border border-neutral-800"
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="50vw"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="relative rounded-2xl overflow-hidden border border-neutral-800">
             <Image
-              src={featured.src}
-              alt={featured.alt}
+              src={image.src}
+              alt={image.alt}
               fill
-              sizes="50vw"
+              sizes="(min-width: 768px) 640px, 86vw"
               className="object-cover"
             />
-          </div>
-        </div>
+            <figcaption className="absolute left-4 bottom-4 glass rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em]">
+              {String(index + 1).padStart(2, "0")} / {total} · {image.alt}
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );
