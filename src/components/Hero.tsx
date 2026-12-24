@@ -34,32 +34,28 @@ export default function Hero() {
       <div className="pointer-events-none absolute z-10 inset-0 hidden md:block" aria-hidden="true">
         {price.value && (
           <div className="glass float-slow absolute left-[46%] top-[16%] rounded-xl px-5 py-4">
-            <p className="t-eyebrow text-muted">Preço</p>
+            <p className="t-label text-muted">Preço</p>
             <p className="mt-2 t-num text-2xl">{price.value}</p>
           </div>
         )}
         {first && (
           <div className="glass float-mid absolute right-[4%] top-[14%] rounded-xl px-5 py-4">
-            <p className="t-eyebrow text-muted">{first.label}</p>
+            <p className="t-label text-muted">{first.label}</p>
             <p className="mt-2 t-num text-2xl text-accent">{first.value}</p>
           </div>
         )}
         {second && (
           <div className="glass float-fast absolute right-[8%] top-[62%] rounded-xl px-5 py-4">
-            <p className="t-eyebrow text-muted">{second.label}</p>
+            <p className="t-label text-muted">{second.label}</p>
             <p className="mt-2 t-num text-2xl">{second.value}</p>
           </div>
         )}
       </div>
 
       {/* Texto acima do vidro (deixa o cursor passar para o vidro) */}
-      <div className="relative z-10 pointer-events-none flex-1 flex flex-col justify-end px-6 md:px-12 pb-12 pt-28">
+      <div className="relative z-10 pointer-events-none flex-1 flex flex-col justify-end px-6 md:px-12 pb-16 md:pb-20 pt-28">
         <div className="max-w-[40rem]">
-          <p className="t-eyebrow text-accent flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            {hero.badge}
-          </p>
-          <h1 className="t-display mt-6 [text-shadow:0_2px_30px_var(--shadow-text)]">
+          <h1 className="t-display [text-shadow:0_2px_30px_var(--shadow-text)]">
             {hero.headlineStart}{" "}
             <span className="accent-word">{hero.headlineHighlight}</span> {hero.headlineEnd}
           </h1>
@@ -67,11 +63,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative z-10 border-t border-line px-6 md:px-12 py-4 flex justify-between t-eyebrow text-muted pointer-events-none">
-        <span className="hidden md:inline">Passe o cursor para limpar o vidro</span>
-        <span className="md:hidden">Arraste o dedo no vidro</span>
-        <span>Role para ver de perto</span>
-      </div>
     </section>
   );
 }

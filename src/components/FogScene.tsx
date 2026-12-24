@@ -21,6 +21,15 @@ export default function FogScene({ children }: { children: ReactNode }) {
       return;
     }
 
+    // Toque (celular e tablet): o vidro desembaça sozinho e o produto fica à vista
+    if (window.matchMedia("(hover: none)").matches) {
+      fog.style.transition = "opacity 1.4s cubic-bezier(0.2, 0.7, 0.2, 1)";
+      const timer = window.setTimeout(() => {
+        fog.style.opacity = "0";
+      }, 500);
+      return () => window.clearTimeout(timer);
+    }
+
     // Máscara em baixa resolução: branco = embaçado, transparente = limpo
     const SCALE = 6;
     const mask = document.createElement("canvas");

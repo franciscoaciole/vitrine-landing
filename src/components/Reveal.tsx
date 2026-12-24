@@ -32,7 +32,7 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0, rootMargin: "0px 0px 8% 0px" }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -41,7 +41,7 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
   const motion = state === "waiting" ? "reveal" : state === "revealed" ? "reveal is-visible" : "";
 
   return (
-    <div ref={ref} className={`${motion} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+    <div ref={ref} className={`${motion} ${className}`} style={{ transitionDelay: `${Math.min(delay, 200)}ms` }}>
       {children}
     </div>
   );

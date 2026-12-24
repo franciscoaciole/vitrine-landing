@@ -4,7 +4,7 @@ Vitrine é um template de landing page para vender um produto e levar o visitant
 
 **Demonstração:** [vitrine-fa.vercel.app](https://vitrine-fa.vercel.app)
 
-A versão publicada usa um produto de exemplo e fotos de espaço reservado, e o botão roda em modo demonstração.
+A versão publicada usa um produto de exemplo com fotos do Unsplash, e o botão roda em modo demonstração.
 
 ## O problema
 
@@ -39,7 +39,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
    | --- | --- |
    | `seo` | Título, descrição e palavras-chave para Google e redes sociais |
    | `hero` | Selo, título (com uma palavra em destaque) e subtítulo |
-   | `gallery` | Fotos e textos alternativos. Use `orientation: "portrait"` para a foto em pé que ganha destaque |
+   | `gallery` | Fotos, textos alternativos e crédito (`credit`) quando a foto não é sua. Use `orientation: "portrait"` para a foto em pé |
    | `specs` | Grupos de especificações técnicas |
    | `highlights` | Números em destaque, com rótulo e detalhe |
    | `differentials` | Motivos para comprar |
@@ -49,7 +49,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
    | `cta` | Título, texto e botão final, mensagem pré-preenchida do WhatsApp e aviso do modo demonstração |
    | `footer` | Linha do rodapé e nome do dono |
 
-3. Coloque suas fotos em `public/images/` e atualize os caminhos em `gallery`.
+3. Coloque suas fotos em `public/images/` e troque os endereços em `gallery` (por exemplo `/images/produto-1.jpg`). Fotos suas não precisam de `credit`.
 
 4. Crie um arquivo `.env.local` com o número do WhatsApp no formato internacional, só com dígitos, e a URL do site:
 
@@ -74,10 +74,11 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - O link abre em nova aba (`target="_blank"` com `rel="noopener noreferrer"`), e a página continua aberta no navegador.
 - Sem a variável, o botão entra em **modo demonstração**: continua na página e mostra um aviso de que o contato está desativado. Assim dá para publicar a página como vitrine sem expor número nenhum.
 - O botão tem foco visível e área de toque grande, e o aviso do modo demonstração é anunciado para leitores de tela.
+- Cada clique no botão gera o evento `whatsapp_click` no Vercel Analytics (`track` de `@vercel/analytics`), com `modo: "real"` ou `modo: "demonstracao"`. O clique é medido também no modo demonstração, então dá para ver quantos visitantes chegaram até o fim da página e quiseram falar com o vendedor.
 
 ## Decisões de UX
 
-- **Um único objetivo.** A página não tem menu, links externos nem formulários. A única saída é o WhatsApp.
+- **Um único objetivo.** O menu só leva a seções da própria página, e não há formulários. A única saída é o WhatsApp.
 - **CTA no fim do funil.** O botão aparece depois das fotos, da ficha, dos passos da compra e das dúvidas, quando o visitante já tem o que precisa para decidir.
 - **Uma história só.** Todas as seções falam do mesmo produto, na mesma ordem em que o comprador pensa: ver, conferir, entender a compra, tirar dúvidas, chamar.
 - **Acessível.** Foco visível no teclado, conteúdo que aparece mesmo sem JavaScript, dúvidas em `details` nativo e versão sem animação para quem prefere menos movimento.
@@ -85,7 +86,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - **Prova visual antes de texto.** A galeria vem logo após o hero, numa faixa horizontal com encaixe por foto.
 - **Conteúdo separado do layout.** Os componentes só leem a configuração, então trocar de produto não exige mexer em JSX.
 - **Paleta grafite e champanhe.** Fundo quase preto, texto em branco quente e um único tom de destaque, champanhe, usado com parcimônia.
-- **Tipografia com hierarquia.** Inter Tight nos títulos, Inter no texto e IBM Plex Mono nos rótulos, numa escala fixa (rótulo, título, subtítulo, texto) definida em `globals.css` (`.t-display`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-eyebrow`, `.t-num`).
+- **Tipografia com hierarquia.** Inter Tight nos títulos e Inter no texto, numa escala fixa (título, subtítulo, texto, número) definida em `globals.css` (`.t-display`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-label`, `.t-num`). Sem rótulos pequenos acima dos títulos: cada seção abre direto no título.
 
 ## Funcionalidades
 
@@ -98,7 +99,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - SEO gerado a partir da configuração: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `Product` (JSON-LD)
 - Web App Manifest com ícone e cor de tema
 - Headers de segurança: Content-Security-Policy (liberando só `wa.me` e os scripts da Vercel), X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy
-- Vercel Analytics para acompanhar as visitas da página
+- Vercel Analytics para as visitas e o evento `whatsapp_click` para os cliques no botão
 
 ## Stack
 
@@ -139,8 +140,8 @@ src/
   data/
     site.ts          # URL do site
 public/
-  images/            # fotos do produto (hoje, espaços reservados)
-next.config.ts       # headers de segurança
+  images/            # coloque aqui as fotos do seu produto
+next.config.ts       # headers de segurança e domínio de imagens do Unsplash
 ```
 
 ## Scripts
@@ -160,6 +161,15 @@ A demonstração está publicada na Vercel. Para publicar a sua versão, importe
 npm run build
 npm run start
 ```
+
+## Créditos das fotos
+
+As fotos de exemplo são do [Unsplash](https://unsplash.com/license), de uso livre, e os créditos também aparecem na página, abaixo da galeria.
+
+- [Jayasahan Hansana](https://unsplash.com/photos/_0y9JEOz_rg): notebook aberto sobre fundo escuro
+- [Ján Vlačuha](https://unsplash.com/photos/7cSLfi5mWOA): notebook entreaberto com o teclado aceso
+- [Andras Vas](https://unsplash.com/photos/Bd7gNnWJBkU): detalhe do teclado e do touchpad
+- [Agung Raharja](https://unsplash.com/photos/urbSCgUxfQ0): notebook quase fechado
 
 ## Autor
 

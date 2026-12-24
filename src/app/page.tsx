@@ -17,7 +17,7 @@ const structuredData = {
   "@type": "Product",
   name: product.seo.title,
   url: SITE_URL,
-  image: `${SITE_URL}${product.gallery[0]?.src ?? ""}`,
+  image: new URL(product.gallery[0]?.src ?? "/", SITE_URL).toString(),
   description: product.seo.description,
 };
 

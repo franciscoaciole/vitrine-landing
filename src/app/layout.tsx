@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter_Tight, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Inter_Tight, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/data/site";
 import { product } from "@/config/product";
 import "./globals.css";
 
-// Títulos: Inter Tight. Texto: Inter. Rótulos: IBM Plex Mono.
+// Títulos: Inter Tight. Texto e rótulos: Inter.
 const display = Inter_Tight({
   variable: "--font-display",
   subsets: ["latin"],
@@ -15,12 +15,6 @@ const display = Inter_Tight({
 const body = Inter({
   variable: "--font-body",
   subsets: ["latin"],
-});
-
-const mono = IBM_Plex_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 const ogImage = product.gallery[0]?.src;
@@ -70,7 +64,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}

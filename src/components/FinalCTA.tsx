@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@vercel/analytics";
 import { product, whatsappNumber } from "@/config/product";
 
 export default function FinalCTA() {
@@ -27,8 +28,7 @@ export default function FinalCTA() {
   return (
     <section id="contato" className="px-4 md:px-8 py-16 md:py-24">
       <div className="relative overflow-hidden rounded-[2rem] border border-line bg-[radial-gradient(80%_120%_at_50%_0%,rgb(var(--accent-rgb)/0.12),transparent_60%)] px-6 py-20 md:py-28 text-center">
-        <p className="t-eyebrow text-accent">07 / Contato</p>
-        <h2 className="t-h2 mt-6 max-w-3xl mx-auto">{cta.title}</h2>
+        <h2 className="t-h2 max-w-3xl mx-auto">{cta.title}</h2>
         <p className="t-lead mt-5 max-w-xl mx-auto">{cta.text}</p>
 
         {price.value && (
@@ -44,6 +44,7 @@ export default function FinalCTA() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${cta.buttonText} no WhatsApp`}
+            onClick={() => track("whatsapp_click", { origem: "contato", modo: "real" })}
             className={buttonClass}
           >
             {buttonInner}
@@ -51,7 +52,10 @@ export default function FinalCTA() {
         ) : (
           <button
             type="button"
-            onClick={() => setShowDemoNotice(true)}
+            onClick={() => {
+              track("whatsapp_click", { origem: "contato", modo: "demonstracao" });
+              setShowDemoNotice(true);
+            }}
             aria-controls="demo-notice"
             className={buttonClass}
           >

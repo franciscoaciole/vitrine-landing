@@ -10,8 +10,6 @@ export default function Faq() {
     <section id="duvidas" className="py-24 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle
-          index="06"
-          label="Dúvidas"
           title={faq.title}
           accent={faq.accent}
           intro="Se a sua não estiver aqui, é só perguntar no WhatsApp."

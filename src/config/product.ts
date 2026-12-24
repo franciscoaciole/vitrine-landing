@@ -9,6 +9,8 @@
 export interface GalleryImage {
   src: string;
   alt: string;
+  /** Crédito da foto (obrigatório se a foto não for sua). */
+  credit?: { name: string; href: string };
   /** "portrait" para fotos em pé; ganha destaque no mosaico do desktop. */
   orientation?: "landscape" | "portrait";
 }
@@ -49,7 +51,6 @@ export interface ProductConfig {
   /** Nome curto do produto, usado no menu e em rótulos. */
   shortName: string;
   hero: {
-    badge: string;
     /** Palavra gigante que fica atrás do produto. */
     bigWord: string;
     headlineStart: string;
@@ -125,7 +126,6 @@ export const product: ProductConfig = {
   },
   shortName: "Notebook 14\"",
   hero: {
-    badge: "Novo, lacrado e com nota fiscal",
     bigWord: "Ultrafino",
     headlineStart: "Leve, rápido e pronto para",
     headlineHighlight: "acompanhar",
@@ -134,14 +134,27 @@ export const product: ProductConfig = {
       "Notebook de 14 polegadas com 16 GB de RAM, SSD de 512 GB e bateria para o dia inteiro, em um corpo de 1,3 kg.",
   },
   gallery: [
-    { src: "/images/produto-1.jpg", alt: "Notebook aberto visto de frente" },
     {
-      src: "/images/produto-2.jpg",
-      alt: "Notebook fechado visto de lado",
-      orientation: "portrait",
+      src: "https://images.unsplash.com/photo-1776243365820-f64005e4a204",
+      alt: "Notebook aberto sobre fundo escuro",
+      credit: { name: "Jayasahan Hansana", href: "https://unsplash.com/photos/_0y9JEOz_rg" },
     },
-    { src: "/images/produto-3.jpg", alt: "Detalhe do teclado e do touchpad" },
-    { src: "/images/produto-4.jpg", alt: "Portas laterais do notebook" },
+    {
+      src: "https://images.unsplash.com/photo-1606568156390-8f4edb5ef31f",
+      alt: "Notebook entreaberto com o teclado aceso",
+      orientation: "portrait",
+      credit: { name: "Ján Vlačuha", href: "https://unsplash.com/photos/7cSLfi5mWOA" },
+    },
+    {
+      src: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2",
+      alt: "Detalhe do teclado e do touchpad",
+      credit: { name: "Andras Vas", href: "https://unsplash.com/photos/Bd7gNnWJBkU" },
+    },
+    {
+      src: "https://images.unsplash.com/photo-1572509018340-1fc13b5df491",
+      alt: "Notebook quase fechado, visto de lado",
+      credit: { name: "Agung Raharja", href: "https://unsplash.com/photos/urbSCgUxfQ0" },
+    },
   ],
   specs: {
     title: "Especificações Técnicas",

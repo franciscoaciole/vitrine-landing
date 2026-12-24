@@ -10,8 +10,6 @@ export default function HowToBuy() {
     <section id="como-comprar" className="py-24 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle
-          index="05"
-          label="Como comprar"
           title={purchase.title}
           accent={purchase.accent}
           intro={purchase.intro}
@@ -33,7 +31,7 @@ export default function HowToBuy() {
           </ol>
 
           <Reveal delay={150} className="rounded-2xl border border-line bg-surface p-6 md:p-8 self-start">
-            <h3 className="t-eyebrow text-accent">{purchase.boxTitle}</h3>
+            <h3 className="t-h3">{purchase.boxTitle}</h3>
             <ul className="mt-6">
               {purchase.inTheBox.map((item) => (
                 <li key={item} className="flex items-baseline gap-3 border-t border-line py-3 first:border-t-0 first:pt-0">

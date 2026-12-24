@@ -8,8 +8,6 @@ export default function Specs() {
     <section id="ficha" className="py-24 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle
-          index="02"
-          label="Ficha técnica"
           title="Tudo o que importa,"
           accent="em detalhe."
           intro="Configuração completa, sem letra miúda."
@@ -18,7 +16,7 @@ export default function Specs() {
         <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">
           {product.specs.groups.map((group, groupIndex) => (
             <Reveal key={group.category} delay={groupIndex * 120}>
-              <h3 className="t-eyebrow text-accent mb-4">
+              <h3 className="t-h3 mb-2">
                 {group.category}
               </h3>
               <dl>

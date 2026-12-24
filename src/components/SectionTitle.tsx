@@ -2,14 +2,12 @@
 import Reveal from "@/components/Reveal";
 
 interface SectionTitleProps {
-  index: string;
-  label: string;
   title: string;
   accent?: string;
   intro?: string;
 }
 
-export default function SectionTitle({ index, label, title, accent, intro }: SectionTitleProps) {
+export default function SectionTitle({ title, accent, intro }: SectionTitleProps) {
   return (
     <Reveal
       className={`mb-14 md:mb-20 grid gap-6 md:gap-16 items-end ${
@@ -17,12 +15,7 @@ export default function SectionTitle({ index, label, title, accent, intro }: Sec
       }`}
     >
       <div>
-        <p className="t-eyebrow text-muted">
-          <span className="text-accent">{index}</span>
-          <span className="mx-3 text-line">/</span>
-          {label}
-        </p>
-        <h2 className="t-h2 mt-5 max-w-3xl">
+        <h2 className="t-h2 max-w-3xl">
           {title}
           {accent && (
             <>
