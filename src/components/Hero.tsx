@@ -2,70 +2,73 @@
 import Image from "next/image";
 import { product } from "@/config/product";
 import AnimatedTitle from "@/components/AnimatedTitle";
-import FogScene from "@/components/FogScene";
 import HeroActions from "@/components/HeroActions";
 
 /**
- * Topo "Vidro": a foto do produto de exemplo ocupa a tela atrás de um vidro
- * embaçado. O cursor limpa o vidro; no celular ele desembaça sozinho.
+ * Topo "Palco": título no centro e o produto de exemplo sob um holofote,
+ * subindo ao palco quando a página abre.
  */
 export default function Hero() {
   const { hero, price } = product;
 
   return (
-    <section id="topo" className="relative min-h-[100svh] overflow-hidden">
-      <div className="absolute inset-0 hero-zoom">
-        <FogScene>
+    <section id="topo" className="relative overflow-hidden px-6 pt-28 md:pt-36 pb-16 text-center">
+      {/* Holofote vindo de cima */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[90%] bg-[radial-gradient(38%_55%_at_50%_0%,rgb(var(--accent-rgb)/0.2),transparent_75%)]"
+      />
+
+      <div className="relative mx-auto max-w-4xl">
+        <AnimatedTitle
+          as="h1"
+          className="t-display"
+          parts={[
+            { text: hero.headlineStart },
+            { text: hero.headlineHighlight, accent: true },
+            { text: hero.headlineEnd },
+          ]}
+        />
+        <p className="t-lead mx-auto mt-6 max-w-xl">{hero.subheadline}</p>
+        <HeroActions className="mt-8 justify-center" />
+      </div>
+
+      {/* Palco: o produto de exemplo */}
+      <figure className="relative mx-auto mt-12 md:mt-16 max-w-5xl">
+        <div className="stage-rise relative aspect-[3/2] [mask-image:radial-gradient(70%_70%_at_50%_50%,#000_55%,transparent_100%)]">
           <Image
             src={hero.image.src}
             alt={hero.image.alt}
             fill
             priority
-            sizes="100vw"
-            className="object-cover object-[58%_30%] md:object-[72%_50%]"
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            className="object-cover"
           />
-        </FogScene>
-      </div>
-
-      {/* Sombras para o texto ler bem sobre a foto */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent md:via-background/30" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block bg-gradient-to-r from-background/90 via-background/40 to-transparent" />
-
-      <div className="pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-end px-6 md:px-12 pt-28 pb-10 md:pb-16">
-        <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-[40rem]">
-            <AnimatedTitle
-              as="h1"
-              className="t-display [text-shadow:0_2px_30px_var(--shadow-text)]"
-              parts={[
-                { text: hero.headlineStart },
-                { text: hero.headlineHighlight, accent: true },
-                { text: hero.headlineEnd },
-              ]}
-            />
-            <p className="t-lead mt-5 max-w-lg">{hero.subheadline}</p>
-            <HeroActions className="pointer-events-auto mt-8" />
-            <ul className="mt-6 flex flex-wrap gap-2 text-sm">
-              {hero.perks.map((perk) => (
-                <li key={perk} className="glass rounded-full px-3.5 py-1.5 text-foreground/90">
-                  {perk}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Ficha do produto de exemplo */}
-          <div className="glass rounded-2xl px-5 py-4 md:max-w-xs">
-            <p className="text-sm text-muted">{hero.exampleLabel}</p>
-            {price.value && (
-              <p className="mt-2 flex items-baseline gap-3">
-                <span className="t-num text-3xl">{price.value}</span>
-                <span className="text-sm text-muted">preço de exemplo</span>
-              </p>
-            )}
-          </div>
+          <div aria-hidden="true" className="stage-sweep absolute inset-0" />
         </div>
-      </div>
+        {/* Brilho no chão do palco */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-[15%] -bottom-6 h-16 rounded-[50%] bg-[radial-gradient(closest-side,rgb(var(--accent-rgb)/0.25),transparent)] blur-xl"
+        />
+        <figcaption className="relative mt-6 flex flex-col items-center gap-2 md:flex-row md:justify-center md:gap-6">
+          <span className="text-muted">{hero.exampleLabel}</span>
+          {price.value && (
+            <span className="flex items-baseline gap-2">
+              <span className="t-num text-2xl">{price.value}</span>
+              <span className="text-sm text-muted">preço de exemplo</span>
+            </span>
+          )}
+        </figcaption>
+      </figure>
+
+      <ul className="relative mt-10 flex flex-wrap justify-center gap-2 text-sm">
+        {hero.perks.map((perk) => (
+          <li key={perk} className="glass rounded-full px-3.5 py-1.5 text-foreground/90">
+            {perk}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
