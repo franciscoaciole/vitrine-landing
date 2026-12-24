@@ -1,67 +1,68 @@
 # Setup Gamer Landing
 
-Landing page de alto impacto para divulgação de um setup gamer completo, focada em conversão por WhatsApp e apresentação premium do produto.
+Landing page de conversão para a venda de um setup gamer, que leva o visitante da primeira dobra até uma conversa no WhatsApp.
 
-## Visão geral
+**Site no ar:** [setupstore-fa.vercel.app](https://setupstore-fa.vercel.app)
 
-Este projeto foi desenvolvido em Next.js para vender um setup gamer com:
+## O problema
 
-- hero section forte e visualmente impactante
-- galeria com imagens do equipamento
-- especificações técnicas em blocos organizados
-- performance estimada por jogo
-- diferenciais do produto
-- CTA para contato direto via WhatsApp
-- melhoras de SEO, acessibilidade e segurança básica de produção
+Anúncio de marketplace tem espaço curto, foto comprimida e texto sem formatação. Quem compra um PC usado quer ver o equipamento de verdade, conferir cada peça e ter uma ideia de desempenho antes de chamar o vendedor. Sem isso, a conversa começa com as mesmas perguntas de sempre, ou nem começa.
+
+## A solução
+
+Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor. O conteúdo é organizado como um funil, em que cada seção responde a uma dúvida do comprador antes de apresentar o botão de contato.
+
+| Etapa | Seção | Papel no funil |
+| --- | --- | --- |
+| 1 | **Hero** | Prende a atenção com a proposta de valor e o selo "Disponível para venda" |
+| 2 | **Galeria** | Mostra fotos reais do equipamento, sem imagens de catálogo |
+| 3 | **Especificações** | Lista as peças do PC e os periféricos, separados em dois grupos |
+| 4 | **Performance em jogos** | Mostra FPS estimado em títulos populares, rotulado como estimativa |
+| 5 | **Diferenciais** | Reforça os motivos para comprar e responde objeções |
+| 6 | **CTA final** | Leva o visitante ao WhatsApp com a mensagem já escrita |
+
+## Como funciona a conversão pelo WhatsApp
+
+- O botão monta um link `wa.me` com o número e uma mensagem pré-preenchida, codificada com `encodeURIComponent`. O comprador só precisa tocar em enviar.
+- A mensagem diz que a pessoa viu o anúncio do setup, então o vendedor já sabe de onde veio o contato.
+- O link abre em nova aba (`target="_blank"` com `rel="noopener noreferrer"`), e a página continua aberta no navegador.
+- Número, mensagem e texto do botão ficam em um só lugar (`src/data/specs.ts`), então dá para trocar a abordagem sem mexer nos componentes.
+- O botão tem `aria-label`, foco visível e área de toque grande para uso no celular.
+
+## Decisões de UX
+
+- **Um único objetivo.** A página não tem menu, links externos nem formulários. A única saída é o WhatsApp.
+- **CTA no fim do funil.** O botão aparece depois de fotos, especificações e desempenho, quando o visitante já tem o que precisa para decidir.
+- **Prova visual antes de texto.** A galeria vem logo após o hero, com layout próprio para celular e um mosaico no desktop.
+- **Conteúdo separado do layout.** Especificações, FPS e diferenciais vêm de arquivos de dados tipados, o que permite reaproveitar a página para outro produto.
+- **Estética escura com destaque em verde.** O verde conversa com a cor do WhatsApp e guia o olhar até o botão.
+
+## Funcionalidades
+
+- Layout responsivo, pensado primeiro para o celular
+- Galeria com `next/image` e enquadramento ajustado por foto
+- Dados do produto centralizados e tipados em TypeScript
+- SEO: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `Product` (JSON-LD)
+- Web App Manifest com ícone e cor de tema
+- Headers de segurança: Content-Security-Policy (liberando só `wa.me` e os scripts da Vercel), X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy
+- Vercel Analytics para acompanhar as visitas da página
 
 ## Stack
 
-- Next.js 16
+- [Next.js 16](https://nextjs.org) (App Router)
 - React 19
 - TypeScript
-- Tailwind CSS
+- Tailwind CSS 4
 - Vercel Analytics
+- Deploy na Vercel
 
-## Requisitos
-
-- Node.js 20+
-- npm, pnpm, yarn ou bun
-
-## Instalação
-
-```bash
-npm install
-```
-
-## Execução local
-
-```bash
-npm run dev
-```
-
-Acesse a aplicação em:
-
-```text
-http://localhost:3000
-```
-
-## Scripts
-
-```bash
-npm run dev   # inicia o ambiente em desenvolvimento
-npm run build # gera a build de produção
-npm run start # inicia a app em produção localmente
-npm run lint # executa a checagem de lint
-```
-
-## Estrutura principal
+## Estrutura
 
 ```text
 src/
   app/
-    globals.css
-    layout.tsx
-    page.tsx
+    layout.tsx       # metadata, fontes e Analytics
+    page.tsx         # ordem das seções e JSON-LD
     manifest.ts
     robots.ts
     sitemap.ts
@@ -71,46 +72,52 @@ src/
     Specs.tsx
     Performance.tsx
     Differentials.tsx
-    FinalCTA.tsx
+    FinalCTA.tsx     # botão de conversão para o WhatsApp
     Footer.tsx
   data/
-    specs.ts
+    site.ts          # URL do site
+    specs.ts         # produto, WhatsApp, especificações, FPS e diferenciais
 public/
-  images/
-  icon.svg
+  images/            # fotos reais do setup
+next.config.ts       # headers de segurança
 ```
 
-## Personalização
+## Como rodar
 
-Os dados do produto e do CTA ficam em `src/data/specs.ts`, incluindo:
+Requisitos: Node.js 20 ou superior.
 
-- título do setup
-- headline do hero
-- texto de venda
-- WhatsApp para contato
-- especificações técnicas
-- desempenho estimado por jogo
-- diferenciais e mensagens de conversão
+```bash
+npm install
+npm run dev
+```
 
-## SEO e produção
+A página abre em `http://localhost:3000`.
 
-A landing page já conta com:
+| Script | O que faz |
+| --- | --- |
+| `npm run dev` | Ambiente de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run start` | Sobe a build de produção localmente |
+| `npm run lint` | Checagem de lint |
 
-- metadata Open Graph
-- Twitter Card
-- sitemap
-- robots.txt via rotas do Next
-- manifest para instalação em dispositivos
-- headers de segurança básicos
+## Como adaptar para outro produto
+
+1. Troque o número do WhatsApp, a mensagem e o texto do botão em `productInfo`, no arquivo `src/data/specs.ts`.
+2. Atualize `specGroups`, `gamePerformance` e `differentials` no mesmo arquivo.
+3. Substitua as fotos em `public/images/` e ajuste a lista em `src/components/Gallery.tsx`.
+4. Mude a URL em `src/data/site.ts` e os textos de SEO em `src/app/layout.tsx`.
 
 ## Deploy
 
-O projeto pode ser implantado facilmente no Vercel ou em qualquer ambiente compatível com Next.js.
+O projeto está publicado na Vercel. Para rodar em outro serviço, basta um ambiente compatível com Next.js:
 
 ```bash
 npm run build
+npm run start
 ```
 
-## Observações finais
+## Autor
 
-Esta versão já está pronta para uso como landing page funcional de venda direta, com foco em apresentação visual, conversão e presença digital básica.
+Feito por **Francisco Aciole**.
+
+[GitHub](https://github.com/franciscoaciole) · [LinkedIn](https://www.linkedin.com/in/franciscoaciole-)
