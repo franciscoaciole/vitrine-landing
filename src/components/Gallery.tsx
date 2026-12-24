@@ -6,22 +6,23 @@ import Image from "next/image";
 import { useItem, useProductChoice, useSite } from "@/components/ProductContext";
 import SectionTitle from "@/components/SectionTitle";
 
-const AUTO_MS = 4000;
+const SPEED = 28; // pixels por segundo: devagar, para dar tempo de ver cada foto
 
 /**
  * Galeria do produto. No celular, uma faixa para arrastar com o dedo. No
- * computador, duas fotos inteiras por vez, dentro da largura do conteúdo, que
- * passam sozinhas a cada 4 segundos; o mouse em cima ou o foco do teclado
- * pausam, e as setas avançam e voltam.
+ * computador, a faixa ocupa a largura da tela e desliza sozinha, devagar,
+ * de um lado para o outro e de volta, sem clique; as bordas somem num
+ * degradê. O mouse em cima pausa. Quem pediu menos movimento recebe a faixa
+ * parada, com rolagem lateral.
  */
 export default function Gallery() {
   const item = useItem();
   const { ui } = useSite();
   const { index } = useProductChoice();
   const images = item.gallery;
+  const frameRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [motion, setMotion] = useState({ shift: 0, seconds: 0 });
 
   // Créditos da foto do topo e das fotos da galeria, numa linha só, sem repetir
   const credits = [item.image, ...images].filter(
@@ -29,38 +30,26 @@ export default function Gallery() {
       image.credit && list.findIndex((other) => other.credit?.href === image.credit?.href) === position,
   );
 
-  function step(direction: 1 | -1) {
-    const track = trackRef.current;
-    if (!track) return;
-    const card = track.querySelector<HTMLElement>("figure");
-    if (!card) return;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const distance = card.offsetWidth + gap;
-    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    const atStart = track.scrollLeft <= 4;
-    if (direction === 1 && atEnd) track.scrollTo({ left: 0, behavior: "smooth" });
-    else if (direction === -1 && atStart) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
-    else track.scrollBy({ left: direction * distance, behavior: "smooth" });
-  }
+  // No computador a faixa repete as fotos uma vez, para sempre ter caminho a percorrer
+  const strip = [...images.map((image) => ({ image, copy: false })), ...images.map((image) => ({ image, copy: true }))];
 
-  // Só passa sozinha no computador, com a galeria na tela e sem pedido de menos movimento
+  // Mede quanto a faixa passa da tela e ajusta a duração para manter a mesma velocidade
   useEffect(() => {
+    const frame = frameRef.current;
     const track = trackRef.current;
-    if (!track || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.4 });
+    if (!frame || !track) return;
+    const measure = () => {
+      const shift = Math.max(0, track.scrollWidth - frame.clientWidth);
+      setMotion({ shift, seconds: Math.max(14, shift / SPEED) });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(frame);
     observer.observe(track);
     return () => observer.disconnect();
-  }, []);
+  }, [index]);
 
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!desktop || reduce || paused || !visible || images.length < 3) return;
-    const timer = window.setInterval(() => step(1), AUTO_MS);
-    return () => window.clearInterval(timer);
-  }, [paused, visible, images.length, index]);
-
-  // Troca de produto: a faixa volta para a primeira foto
+  // Troca de produto: a faixa do celular volta para a primeira foto
   useEffect(() => {
     trackRef.current?.scrollTo({ left: 0 });
   }, [index]);
@@ -72,30 +61,32 @@ export default function Gallery() {
       </div>
 
       <div
-        className="relative md:max-w-6xl md:mx-auto md:px-12"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
+        ref={frameRef}
+        className="gallery-frame group relative md:overflow-hidden"
+        style={{ "--gallery-shift": `-${motion.shift}px`, "--gallery-time": `${motion.seconds}s` } as React.CSSProperties}
       >
         <div
           ref={trackRef}
-          className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-6 md:scroll-px-0 px-6 md:px-0 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          key={index}
+          className={`flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-6 px-6 pb-6 md:w-max md:overflow-visible md:snap-none md:px-0 md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+            motion.shift > 0 ? "gallery-glide" : ""
+          }`}
           tabIndex={0}
           aria-label={ui.gallery.stripAria}
         >
-          {images.map((image) => (
+          {strip.map(({ image, copy }) => (
             <figure
-              key={image.src}
-              className={`relative shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-surface md:w-[calc((100%-1.25rem)/2)] md:aspect-[4/3] ${
-                image.orientation === "portrait" ? "w-[70vw] aspect-[4/5]" : "w-[86vw] aspect-[16/10]"
-              }`}
+              key={`${image.src}-${copy ? "b" : "a"}`}
+              aria-hidden={copy || undefined}
+              className={`relative shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-surface md:aspect-[4/3] md:w-[420px] lg:w-[520px] ${
+                copy ? "hidden md:block" : ""
+              } ${image.orientation === "portrait" ? "w-[70vw] aspect-[4/5]" : "w-[86vw] aspect-[16/10]"}`}
             >
               <Image
                 src={image.src}
-                alt={image.alt}
+                alt={copy ? "" : image.alt}
                 fill
-                sizes="(min-width: 1152px) 640px, (min-width: 768px) 50vw, 86vw"
+                sizes="(min-width: 1024px) 520px, (min-width: 768px) 420px, 86vw"
                 quality={90}
                 className="object-cover"
               />
@@ -105,27 +96,6 @@ export default function Gallery() {
             </figure>
           ))}
         </div>
-
-        {images.length > 2 && (
-          <div className="hidden md:flex justify-end gap-2 mt-2">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              aria-label={ui.gallery.prev}
-              className="glass grid h-11 w-11 place-items-center rounded-full text-foreground transition-colors hover:text-accent"
-            >
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              aria-label={ui.gallery.next}
-              className="glass grid h-11 w-11 place-items-center rounded-full text-foreground transition-colors hover:text-accent"
-            >
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-          </div>
-        )}
       </div>
 
       {credits.length > 0 && (

@@ -74,17 +74,17 @@ export default function Hero() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[90%] bg-[radial-gradient(38%_55%_at_50%_0%,rgb(var(--accent-rgb)/0.2),transparent_75%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl">
-        <h1 className="t-display !text-[clamp(1.9rem,8.6vw,2.4rem)] sm:!text-[clamp(2.4rem,6.4vw,3.4rem)] md:!text-[clamp(3rem,5vw,4.6rem)]">
+      <div className="relative z-10 mx-auto max-w-4xl lg:max-w-6xl">
+        <h1 className="t-display !text-[clamp(1.9rem,8.6vw,2.4rem)] sm:!text-[clamp(2.4rem,6.4vw,3.4rem)] md:!text-[clamp(3rem,5vw,4.6rem)] lg:!text-[clamp(3.2rem,4.3vw,4.1rem)]">
           <span className="sr-only">{current.lead} </span>
           <span aria-hidden="true" className="block">
             <span key={active} className="swap-in anim-shine inline-block">
               {current.lead}
             </span>
           </span>
-          <span className="block">{hero.headlineRest}</span>
+          <span className="block lg:whitespace-nowrap">{hero.headlineRest}</span>
         </h1>
-        <p className="t-lead mx-auto mt-4 md:mt-5 max-w-xl">{hero.subheadline}</p>
+        <p className="t-lead mx-auto mt-4 md:mt-5 max-w-xl md:!text-[1.0625rem] lg:max-w-lg">{hero.subheadline}</p>
         <HeroActions className="mt-6 md:mt-7 justify-center" />
 
         {/* Troca de produto (só aparece com mais de um produto no catálogo) */}
