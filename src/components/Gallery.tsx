@@ -5,6 +5,8 @@ import SectionTitle from "@/components/SectionTitle";
 
 export default function Gallery() {
   const images = product.gallery;
+  // Créditos da foto do topo e das fotos da galeria, numa linha só
+  const credits = [product.hero.image, ...images].filter((image) => image.credit);
 
   return (
     <section id="galeria" className="py-24 md:py-32">
@@ -48,12 +50,10 @@ export default function Gallery() {
         ))}
       </div>
 
-      {images.some((image) => image.credit) && (
+      {credits.length > 0 && (
         <p className="max-w-6xl mx-auto px-6 md:px-12 mt-2 text-sm text-muted">
           Fotos:{" "}
-          {images
-            .filter((image) => image.credit)
-            .map((image, index, list) => (
+          {credits.map((image, index, list) => (
               <span key={image.src}>
                 <a
                   href={image.credit!.href}

@@ -16,7 +16,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 
 | Etapa | Seção | Papel no funil |
 | --- | --- | --- |
-| 1 | **Hero** | Vitrine embaçada: o cursor (ou o dedo) limpa o vidro e revela o produto |
+| 1 | **Hero** | Palco: o título no centro e o produto de exemplo embaixo, sob um holofote, com o preço marcado como exemplo |
 | 2 | **Galeria** | Mostra o produto de perto, numa faixa que rola para o lado |
 | 3 | **Especificações** | Organiza os detalhes técnicos em grupos |
 | 4 | **Em números** | Destaca os 3 ou 4 dados que mais pesam na decisão |
@@ -38,7 +38,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
    | Campo | O que muda |
    | --- | --- |
    | `seo` | Título, descrição e palavras-chave para Google e redes sociais |
-   | `hero` | Selo, título (com uma palavra em destaque) e subtítulo |
+   | `hero` | Título (com um trecho em destaque), subtítulo, foto principal, linha do produto de exemplo, pontos curtos e link do código |
    | `gallery` | Fotos, textos alternativos e crédito (`credit`) quando a foto não é sua. Use `orientation: "portrait"` para a foto em pé |
    | `specs` | Grupos de especificações técnicas |
    | `highlights` | Números em destaque, com rótulo e detalhe |
@@ -82,7 +82,8 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - **CTA no fim do funil.** O botão aparece depois das fotos, da ficha, dos passos da compra e das dúvidas, quando o visitante já tem o que precisa para decidir.
 - **Uma história só.** Todas as seções falam do mesmo produto, na mesma ordem em que o comprador pensa: ver, conferir, entender a compra, tirar dúvidas, chamar.
 - **Acessível.** Foco visível no teclado, conteúdo que aparece mesmo sem JavaScript, dúvidas em `details` nativo e versão sem animação para quem prefere menos movimento.
-- **Momento-assinatura.** O topo é uma vitrine com o vidro embaçado. O visitante passa o cursor para limpar o vidro e ver o produto, e o embaçado volta devagar. No celular, um pano passa sozinho pelo vidro. Quem prefere menos movimento vê o produto sem o efeito.
+- **Momento-assinatura.** O topo é um palco escuro. O produto sobe para o centro, sob um holofote, e uma faixa de luz em champanhe passa uma vez por ele. Quem prefere menos movimento vê o produto parado.
+- **Template à vista.** Logo no topo fica claro que a página é um template: o título fala da Vitrine, o produto é um exemplo fictício e o preço aparece marcado como exemplo.
 - **Prova visual antes de texto.** A galeria vem logo após o hero, numa faixa horizontal com encaixe por foto.
 - **Conteúdo separado do layout.** Os componentes só leem a configuração, então trocar de produto não exige mexer em JSX.
 - **Paleta grafite e champanhe.** Fundo quase preto, texto em branco quente e um único tom de destaque, champanhe, usado com parcimônia.
@@ -93,11 +94,11 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - Layout responsivo, pensado primeiro para o celular
 - Configuração única e tipada em TypeScript
 - Preço opcional e modo demonstração automático
-- Vidro embaçado interativo feito com canvas e máscara CSS, sem biblioteca
+- Topo em palco com holofote e faixa de luz feitos só com CSS, sem biblioteca
 - Galeria com `next/image` em faixa horizontal
 - Títulos que sobem palavra por palavra ao entrar na tela, com um brilho que passa uma vez pelo destaque em champanhe (CSS e IntersectionObserver, sem biblioteca)
 - Entradas suaves das seções ao rolar a página
-- SEO gerado a partir da configuração: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `Product` (JSON-LD)
+- SEO gerado a partir da configuração: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `WebSite` (JSON-LD)
 - Web App Manifest com ícone e cor de tema
 - Headers de segurança: Content-Security-Policy (liberando só `wa.me` e os scripts da Vercel), X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy
 - Vercel Analytics para as visitas e o evento `whatsapp_click` para os cliques no botão
@@ -124,12 +125,13 @@ src/
     robots.ts
     sitemap.ts
   components/
-    Hero.tsx
+    Hero.tsx         # topo em palco com o produto de exemplo
+    HeroActions.tsx  # botões do topo
+    AnimatedTitle.tsx # títulos que sobem palavra por palavra
+    WhatsAppButton.tsx # botão de contato e modo demonstração
     Gallery.tsx
     Specs.tsx
     Highlights.tsx
-    FogScene.tsx     # vidro embaçado do topo
-    Laptop.tsx       # ilustração do produto de exemplo
     Nav.tsx
     SectionTitle.tsx
     Reveal.tsx
@@ -168,7 +170,8 @@ npm run start
 As fotos de exemplo são do [Unsplash](https://unsplash.com/license), de uso livre, e os créditos também aparecem na página, abaixo da galeria.
 
 - [Jayasahan Hansana](https://unsplash.com/photos/_0y9JEOz_rg): notebook aberto sobre fundo escuro
-- [Ján Vlačuha](https://unsplash.com/photos/7cSLfi5mWOA): notebook entreaberto com o teclado aceso
+- [Ján Vlačuha](https://unsplash.com/photos/7cSLfi5mWOA): notebook entreaberto com o teclado aceso (foto do topo)
+- [Ales Nesetril](https://unsplash.com/photos/Im7lZjxeLhg): notebook entreaberto com a tela acesa
 - [Andras Vas](https://unsplash.com/photos/Bd7gNnWJBkU): detalhe do teclado e do touchpad
 - [Agung Raharja](https://unsplash.com/photos/urbSCgUxfQ0): notebook quase fechado
 

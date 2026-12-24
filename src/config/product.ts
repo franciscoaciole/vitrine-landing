@@ -52,7 +52,7 @@ export interface ProductConfig {
   shortName: string;
   hero: {
     /** Foto principal do topo: o produto, bem iluminado, sobre fundo escuro. */
-    image: { src: string; alt: string };
+    image: { src: string; alt: string; credit?: { name: string; href: string } };
     /** Linha curta que apresenta o produto do exemplo. */
     exampleLabel: string;
     /** Pontos curtos sobre o template, mostrados no topo. */
@@ -135,6 +135,7 @@ export const product: ProductConfig = {
     image: {
       src: "https://images.unsplash.com/photo-1606568156390-8f4edb5ef31f",
       alt: "Notebook entreaberto com o teclado aceso, sobre fundo escuro",
+      credit: { name: "Ján Vlačuha", href: "https://unsplash.com/photos/7cSLfi5mWOA" },
     },
     exampleLabel: "Exemplo: Órbita Air 14, um notebook fictício",
     perks: ["Next.js e Tailwind", "Botão de WhatsApp com mensagem pronta", "Tudo num arquivo de configuração"],

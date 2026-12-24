@@ -168,14 +168,6 @@ body {
 }
 
 /* ---------- Topo ---------- */
-.hero-zoom {
-  animation: hero-zoom 2.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-@keyframes hero-zoom {
-  from { transform: scale(1.08); }
-  to { transform: scale(1); }
-}
 
 .stage-rise {
   animation: stage-rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
