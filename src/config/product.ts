@@ -29,6 +29,16 @@ export interface Differential {
   description: string;
 }
 
+export interface Step {
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface ProductConfig {
   seo: {
     siteName: string;
@@ -61,6 +71,19 @@ export interface ProductConfig {
     title: string;
     items: Differential[];
   };
+  purchase: {
+    title: string;
+    accent: string;
+    intro: string;
+    steps: Step[];
+    boxTitle: string;
+    inTheBox: string[];
+  };
+  faq: {
+    title: string;
+    accent: string;
+    items: FaqItem[];
+  };
   /** Deixe value vazio para esconder o preço. */
   price: {
     value: string;
@@ -89,7 +112,7 @@ export const whatsappNumber = (
 
 export const product: ProductConfig = {
   seo: {
-    siteName: "Landing de Venda",
+    siteName: "Vitrine",
     title: "Notebook 14\" Ultrafino | Fale no WhatsApp",
     description:
       "Notebook ultrafino de 14 polegadas com 16 GB de RAM, SSD de 512 GB e bateria para o dia todo. Tire suas dúvidas direto no WhatsApp.",
@@ -102,7 +125,7 @@ export const product: ProductConfig = {
   },
   shortName: "Notebook 14\"",
   hero: {
-    badge: "Disponível para venda",
+    badge: "Novo, lacrado e com nota fiscal",
     bigWord: "Ultrafino",
     headlineStart: "Leve, rápido e pronto para",
     headlineHighlight: "acompanhar",
@@ -157,9 +180,9 @@ export const product: ProductConfig = {
     title: "Diferenciais",
     items: [
       {
-        title: "Pronto para uso",
+        title: "Novo e com nota",
         description:
-          "Configurado e testado, é só ligar e começar a trabalhar no mesmo dia.",
+          "Lacrado, com nota fiscal e 12 meses de garantia do fabricante.",
       },
       {
         title: "Leve de verdade",
@@ -178,13 +201,65 @@ export const product: ProductConfig = {
       },
     ],
   },
+  purchase: {
+    title: "Comprar é",
+    accent: "uma conversa.",
+    intro: "Sem carrinho e sem cadastro. Você fala direto com quem vende e combina tudo pelo WhatsApp.",
+    steps: [
+      {
+        title: "Chame no WhatsApp",
+        description: "O botão abre a conversa com a mensagem já escrita. É só enviar.",
+      },
+      {
+        title: "Tire as dúvidas",
+        description: "Peça mais fotos, um vídeo do notebook ligado ou qualquer detalhe que faltar.",
+      },
+      {
+        title: "Combine pagamento e entrega",
+        description: "Pix, cartão ou dinheiro. Entrega combinada ou retirada em mãos.",
+      },
+    ],
+    boxTitle: "Na caixa",
+    inTheBox: [
+      "Notebook 14\" Ultrafino",
+      "Carregador USB-C de 65 W",
+      "Cabo USB-C para USB-C",
+      "Nota fiscal e manual",
+    ],
+  },
+  faq: {
+    title: "Dúvidas",
+    accent: "frequentes.",
+    items: [
+      {
+        question: "O notebook é novo?",
+        answer: "Sim, novo e lacrado, com nota fiscal. Se preferir, a caixa é aberta na sua frente na entrega.",
+      },
+      {
+        question: "Tem garantia?",
+        answer: "Tem a garantia de 12 meses do fabricante, contada a partir da data da nota fiscal.",
+      },
+      {
+        question: "Quais formas de pagamento?",
+        answer: "Pix, cartão de crédito ou dinheiro. As condições são combinadas na conversa pelo WhatsApp.",
+      },
+      {
+        question: "Faz entrega?",
+        answer: "Sim. A entrega ou a retirada em mãos é combinada pelo WhatsApp, de acordo com a sua cidade.",
+      },
+      {
+        question: "Serve para jogos?",
+        answer: "Roda bem jogos leves e competitivos. Para jogos pesados em gráfico alto, não é a proposta dele.",
+      },
+    ],
+  },
   price: {
     value: "R$ 4.999",
     note: "Valor de exemplo. Pagamento e entrega combinados pelo WhatsApp.",
   },
   cta: {
-    title: "Ficou com alguma dúvida?",
-    text: "Fale agora com o vendedor e receba fotos, vídeos e condições de pagamento.",
+    title: "Gostou? É só chamar.",
+    text: "A conversa abre com a mensagem pronta. Você tira as dúvidas e combina pagamento e entrega direto com quem vende.",
     buttonText: "Falar com o vendedor",
     whatsappMessage:
       "Olá! Vi a página do notebook 14\" e gostaria de mais informações.",
@@ -192,7 +267,7 @@ export const product: ProductConfig = {
       "Versão de demonstração: o contato pelo WhatsApp está desativado nesta página.",
   },
   footer: {
-    line: "Template de landing page de venda pelo WhatsApp",
+    line: "Vitrine, template de landing page de venda pelo WhatsApp",
     owner: "Francisco Aciole",
   },
 };

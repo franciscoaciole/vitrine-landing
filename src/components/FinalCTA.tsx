@@ -27,7 +27,7 @@ export default function FinalCTA() {
   return (
     <section id="contato" className="px-4 md:px-8 py-16 md:py-24">
       <div className="relative overflow-hidden rounded-[2rem] border border-line bg-[radial-gradient(80%_120%_at_50%_0%,rgb(var(--accent-rgb)/0.12),transparent_60%)] px-6 py-20 md:py-28 text-center">
-        <p className="t-eyebrow text-accent">05 / Contato</p>
+        <p className="t-eyebrow text-accent">07 / Contato</p>
         <h2 className="t-h2 mt-6 max-w-3xl mx-auto">{cta.title}</h2>
         <p className="t-lead mt-5 max-w-xl mx-auto">{cta.text}</p>
 
@@ -63,9 +63,11 @@ export default function FinalCTA() {
           {!whatsappLink && showDemoNotice ? cta.demoNotice : ""}
         </p>
 
-        <p className="mt-8 t-eyebrow text-muted">
-          Resposta pelo WhatsApp · Sem cadastro · Pagamento combinado direto
-        </p>
+        <ul className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-muted">
+          <li>Resposta pelo WhatsApp</li>
+          <li>Sem cadastro</li>
+          <li>Pagamento combinado direto</li>
+        </ul>
       </div>
     </section>
   );

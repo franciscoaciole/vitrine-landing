@@ -10,18 +10,25 @@ interface RevealProps {
   delay?: number;
 }
 
-/** Mostra o conteúdo com uma entrada suave quando ele aparece na tela. */
+/**
+ * Entrada suave quando o conteúdo aparece na tela. O conteúdo nasce visível
+ * (funciona sem JavaScript) e só é escondido se ainda estiver abaixo da tela.
+ */
 export default function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [state, setState] = useState<"shown" | "waiting" | "revealed">("shown");
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (node.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+
+    setState("waiting");
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          setState("revealed");
           observer.disconnect();
         }
       },
@@ -31,12 +38,10 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
     return () => observer.disconnect();
   }, []);
 
+  const motion = state === "waiting" ? "reveal" : state === "revealed" ? "reveal is-visible" : "";
+
   return (
-    <div
-      ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
+    <div ref={ref} className={`${motion} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </div>
   );

@@ -4,7 +4,8 @@ import { product } from "@/config/product";
 const links = [
   { href: "#galeria", label: "Galeria" },
   { href: "#ficha", label: "Ficha técnica" },
-  { href: "#diferenciais", label: "Por que este" },
+  { href: "#como-comprar", label: "Como comprar" },
+  { href: "#duvidas", label: "Dúvidas" },
 ];
 
 export default function Nav() {

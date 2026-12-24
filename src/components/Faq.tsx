@@ -1,0 +1,35 @@
+// src/components/Faq.tsx
+import { product } from "@/config/product";
+import Reveal from "@/components/Reveal";
+import SectionTitle from "@/components/SectionTitle";
+
+export default function Faq() {
+  const { faq } = product;
+
+  return (
+    <section id="duvidas" className="py-24 md:py-32 border-t border-line">
+      <div className="max-w-6xl mx-auto px-6 md:px-12 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-16">
+        <SectionTitle index="06" label="Dúvidas" title={faq.title} accent={faq.accent} />
+
+        <Reveal>
+          <div className="border-t border-line">
+            {faq.items.map((item) => (
+              <details key={item.question} className="faq group border-b border-line">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 t-h3 [&::-webkit-details-marker]:hidden">
+                  {item.question}
+                  <span
+                    aria-hidden="true"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-300 group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="pb-6 pr-12 text-muted">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
