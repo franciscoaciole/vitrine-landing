@@ -1,21 +1,24 @@
 // src/components/Hero.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { product } from "@/config/product";
+import { site } from "@/config/product";
+import { useProductChoice } from "@/components/ProductContext";
 import HeroActions from "@/components/HeroActions";
 
 /**
  * Topo com troca de produto: o visitante escolhe Notebook, Bicicleta ou Fone
- * e a foto, o título e o preço mudam na hora, mostrando que a página serve
- * para qualquer produto. Sem interação, os produtos se revezam sozinhos.
+ * e a página inteira passa a mostrar esse produto, provando que serve para
+ * qualquer um. Sem interação, os produtos se revezam enquanto o topo está
+ * na tela; depois de rolar ou tocar, o revezamento para.
  */
 export default function Hero() {
-  const { hero } = product;
-  const items = hero.showcase;
-  const [active, setActive] = useState(0);
+  const { hero } = site;
+  const items = site.catalog;
+  const { index: active, setIndex: setActive } = useProductChoice();
   const [auto, setAuto] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
   // O revezamento automático só liga para quem não pediu menos movimento
   useEffect(() => {
@@ -23,13 +26,27 @@ export default function Hero() {
     if (!reduce && items.length > 1) setAuto(true);
   }, [items.length]);
 
+  // Saiu do topo: o revezamento para de vez, para a página não mudar enquanto a pessoa lê
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio < 0.35) setAuto(false);
+      },
+      { threshold: [0, 0.35] },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   function choose(index: number) {
     setAuto(false);
     setActive(index);
   }
 
   function next() {
-    setActive((current) => (current + 1) % items.length);
+    setActive((active + 1) % items.length);
   }
 
   // Setas do teclado andam entre os produtos, como um grupo de opções
@@ -48,6 +65,7 @@ export default function Hero() {
   return (
     <section
       id="topo"
+      ref={sectionRef}
       className="relative overflow-hidden px-6 pt-24 md:pt-28 pb-16 text-center"
     >
       {/* Holofote vindo de cima */}
@@ -69,7 +87,8 @@ export default function Hero() {
         <p className="t-lead mx-auto mt-5 max-w-xl">{hero.subheadline}</p>
         <HeroActions className="mt-7 justify-center" />
 
-        {/* Troca de produto */}
+        {/* Troca de produto (só aparece com mais de um produto no catálogo) */}
+        {items.length > 1 && (
         <div
           role="radiogroup"
           aria-label="Produto de exemplo"
@@ -103,6 +122,7 @@ export default function Hero() {
             );
           })}
         </div>
+        )}
       </div>
 
       {/* Palco: o produto de exemplo */}
@@ -134,10 +154,12 @@ export default function Hero() {
           className="swap-in relative mt-6 flex flex-col items-center gap-2 md:flex-row md:justify-center md:gap-6"
         >
           <span className="text-muted">{current.example}</span>
-          <span className="flex items-baseline gap-2">
-            <span className="t-num text-2xl">{current.price}</span>
-            <span className="text-sm text-muted">preço de exemplo</span>
-          </span>
+          {current.price && (
+            <span className="flex items-baseline gap-2">
+              <span className="t-num text-2xl">{current.price}</span>
+              <span className="text-sm text-muted">preço de exemplo</span>
+            </span>
+          )}
         </figcaption>
       </figure>
 

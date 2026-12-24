@@ -1,10 +1,14 @@
 // src/components/Faq.tsx
-import { product } from "@/config/product";
+"use client";
+
+import { site } from "@/config/product";
+import { useItem } from "@/components/ProductContext";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 
 export default function Faq() {
-  const { faq } = product;
+  const { faq } = site;
+  const items = useItem().faq;
 
   return (
     <section id="duvidas" className="py-24 md:py-32 border-t border-line">
@@ -17,7 +21,7 @@ export default function Faq() {
 
         <Reveal className="max-w-3xl">
           <div className="border-t border-line">
-            {faq.items.map((item) => (
+            {items.map((item) => (
               <details key={item.question} className="faq group border-b border-line">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 t-h3 [&::-webkit-details-marker]:hidden">
                   {item.question}

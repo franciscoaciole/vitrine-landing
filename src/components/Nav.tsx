@@ -1,5 +1,5 @@
 // src/components/Nav.tsx
-import { product } from "@/config/product";
+import { site } from "@/config/product";
 
 const links = [
   { href: "#galeria", label: "Galeria" },
@@ -22,7 +22,7 @@ export default function Nav() {
         className="glass flex items-center gap-2 rounded-full pl-5 pr-1.5 py-1.5 text-[0.9rem]"
       >
         <a href="#topo" className="font-display font-semibold tracking-[-0.01em] mr-3">
-          {product.shortName}
+          {site.shortName}
         </a>
         <ul className="hidden md:flex items-center gap-1 text-muted">
           {links.map((link) => (

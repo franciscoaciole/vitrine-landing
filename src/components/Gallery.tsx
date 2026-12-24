@@ -1,13 +1,18 @@
 // src/components/Gallery.tsx
+"use client";
+
 import Image from "next/image";
-import { product } from "@/config/product";
+import { useItem, useProductChoice } from "@/components/ProductContext";
 import SectionTitle from "@/components/SectionTitle";
 
 export default function Gallery() {
-  const images = product.gallery;
-  // Créditos da foto do topo e das fotos da galeria, numa linha só
-  const credits = [...product.hero.showcase.map((item) => ({ ...item.image })), ...images].filter(
-    (image) => image.credit,
+  const item = useItem();
+  const { index } = useProductChoice();
+  const images = item.gallery;
+  // Créditos da foto do topo e das fotos da galeria, numa linha só, sem repetir
+  const credits = [item.image, ...images].filter(
+    (image, position, list) =>
+      image.credit && list.findIndex((other) => other.credit?.href === image.credit?.href) === position,
   );
 
   return (
@@ -21,6 +26,7 @@ export default function Gallery() {
       </div>
 
       <div
+        key={index}
         className="flex gap-5 overflow-x-auto snap-x snap-mandatory px-6 md:px-[max(3rem,calc((100vw-72rem)/2+3rem))] pb-6 [scrollbar-width:none]"
         tabIndex={0}
         aria-

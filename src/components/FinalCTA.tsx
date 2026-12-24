@@ -1,10 +1,14 @@
 // src/components/FinalCTA.tsx
+"use client";
+
 import AnimatedTitle from "@/components/AnimatedTitle";
-import { product } from "@/config/product";
+import { site } from "@/config/product";
+import { useItem } from "@/components/ProductContext";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function FinalCTA() {
-  const { cta, price } = product;
+  const { cta, priceNote } = site;
+  const { price } = useItem();
 
   return (
     <section id="contato" className="px-4 md:px-8 py-16 md:py-24">
@@ -12,10 +16,10 @@ export default function FinalCTA() {
         <AnimatedTitle className="t-h2 max-w-3xl mx-auto" parts={[{ text: cta.title }]} />
         <p className="t-lead mt-5 max-w-xl mx-auto">{cta.text}</p>
 
-        {price.value && (
+        {price && (
           <div className="mt-12">
-            <p className="t-num text-6xl md:text-7xl">{price.value}</p>
-            {price.note && <p className="mt-3 text-sm text-muted">{price.note}</p>}
+            <p className="t-num text-6xl md:text-7xl">{price}</p>
+            {priceNote && <p className="mt-3 text-sm text-muted">{priceNote}</p>}
           </div>
         )}
 

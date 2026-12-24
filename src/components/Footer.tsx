@@ -1,5 +1,5 @@
 // src/components/Footer.tsx
-import { product } from "@/config/product";
+import { site } from "@/config/product";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -7,9 +7,9 @@ export default function Footer() {
   return (
     <footer className="px-6 md:px-12 py-10 border-t border-line">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-3 justify-between t-label text-muted">
-        <p>{product.footer.line}</p>
+        <p>{site.footer.line}</p>
         <p>
-          © {currentYear} {product.footer.owner}
+          © {currentYear} {site.footer.owner}
         </p>
       </div>
     </footer>

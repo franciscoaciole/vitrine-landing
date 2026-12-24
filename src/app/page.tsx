@@ -9,15 +9,16 @@ import HowToBuy from "@/components/HowToBuy";
 import Faq from "@/components/Faq";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
-import { product } from "@/config/product";
+import { site } from "@/config/product";
+import { ProductProvider } from "@/components/ProductContext";
 import { SITE_URL } from "@/data/site";
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: product.seo.title,
+  name: site.seo.title,
   url: SITE_URL,
-  description: product.seo.description,
+  description: site.seo.description,
 };
 
 export default function Home() {
@@ -30,6 +31,7 @@ export default function Home() {
         }}
       />
 
+      <ProductProvider>
       <Nav />
       <main>
         <Hero />
@@ -42,6 +44,7 @@ export default function Home() {
         <FinalCTA />
         <Footer />
       </main>
+      </ProductProvider>
     </>
   );
 }

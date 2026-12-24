@@ -1,9 +1,9 @@
 // src/components/HeroActions.tsx
-import { product } from "@/config/product";
+import { site } from "@/config/product";
 
 /** Botões do topo: ver o exemplo na página e abrir o código do template. */
 export default function HeroActions({ className = "" }: { className?: string }) {
-  const { hero } = product;
+  const { hero } = site;
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
       <a
