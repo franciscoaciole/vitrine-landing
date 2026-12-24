@@ -74,7 +74,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - O link abre em nova aba (`target="_blank"` com `rel="noopener noreferrer"`), e a página continua aberta no navegador.
 - Sem a variável, o botão entra em **modo demonstração**: continua na página e mostra um aviso de que o contato está desativado. Assim dá para publicar a página como vitrine sem expor número nenhum.
 - O botão tem foco visível e área de toque grande, e o aviso do modo demonstração é anunciado para leitores de tela.
-- Cada clique no botão gera o evento `whatsapp_click` no Vercel Analytics (`track` de `@vercel/analytics`), com `modo: "real"` ou `modo: "demonstracao"`. O clique é medido também no modo demonstração, então dá para ver quantos visitantes chegaram até o fim da página e quiseram falar com o vendedor.
+- Cada clique no botão gera o evento `whatsapp_click` no Vercel Analytics (`track` de `@vercel/analytics`), com `modo: "real"` ou `modo: "demonstracao"`. O clique é medido também no modo demonstração, então dá para ver quantos visitantes chegaram até o fim da página e quiseram falar com o vendedor. Os eventos personalizados só aparecem no painel da Vercel a partir do plano Pro; no plano Hobby o código continua no lugar, pronto para quando o projeto mudar de plano.
 
 ## Decisões de UX
 
