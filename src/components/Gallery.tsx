@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useItem, useProductChoice, useSite } from "@/components/ProductContext";
 import SectionTitle from "@/components/SectionTitle";
 
-const SPEED = 28; // pixels por segundo: devagar, para dar tempo de ver cada foto
+const SPEED = 32; // pixels por segundo: devagar, para dar tempo de ver cada foto
 
 /**
  * Galeria do produto. No celular, uma faixa para arrastar com o dedo. No
@@ -68,7 +68,7 @@ export default function Gallery() {
         <div
           ref={trackRef}
           key={index}
-          className={`flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-6 px-6 pb-6 md:w-max md:overflow-visible md:snap-none md:px-0 md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          className={`flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-6 px-6 pb-6 md:w-max md:overflow-visible md:snap-none md:px-[max(3rem,calc((100vw-72rem)/2+3rem))] md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
             motion.shift > 0 ? "gallery-glide" : ""
           }`}
           tabIndex={0}
