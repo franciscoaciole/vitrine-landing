@@ -16,8 +16,8 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 
 | Etapa | Seção | Papel no funil |
 | --- | --- | --- |
-| 1 | **Hero** | Prende a atenção com a proposta de valor e um selo de disponibilidade |
-| 2 | **Galeria** | Mostra o produto de perto, com mosaico no desktop e lista no celular |
+| 1 | **Hero** | Vitrine embaçada: o cursor (ou o dedo) limpa o vidro e revela o produto |
+| 2 | **Galeria** | Mostra o produto de perto, numa faixa que rola para o lado |
 | 3 | **Especificações** | Organiza os detalhes técnicos em grupos |
 | 4 | **Em números** | Destaca os 3 ou 4 dados que mais pesam na decisão |
 | 5 | **Diferenciais** | Reforça os motivos para comprar e responde objeções |
@@ -75,16 +75,20 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 
 - **Um único objetivo.** A página não tem menu, links externos nem formulários. A única saída é o WhatsApp.
 - **CTA no fim do funil.** O botão aparece depois das fotos, especificações e números, quando o visitante já tem o que precisa para decidir.
-- **Prova visual antes de texto.** A galeria vem logo após o hero. A foto em pé ganha o destaque do mosaico no desktop.
+- **Momento-assinatura.** O topo é uma vitrine com o vidro embaçado. O visitante passa o cursor para limpar o vidro e ver o produto, e o embaçado volta devagar. No celular, um pano passa sozinho pelo vidro. Quem prefere menos movimento vê o produto sem o efeito.
+- **Prova visual antes de texto.** A galeria vem logo após o hero, numa faixa horizontal com encaixe por foto.
 - **Conteúdo separado do layout.** Os componentes só leem a configuração, então trocar de produto não exige mexer em JSX.
-- **Estética escura com destaque em verde.** O verde conversa com a cor do WhatsApp e guia o olhar até o botão.
+- **Paleta grafite e champanhe.** Fundo quase preto, texto em branco quente e um único tom de destaque, champanhe, usado com parcimônia.
+- **Tipografia com hierarquia.** Inter Tight nos títulos, Inter no texto e IBM Plex Mono nos rótulos, numa escala fixa (rótulo, título, subtítulo, texto) definida em `globals.css` (`.t-display`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-eyebrow`, `.t-num`).
 
 ## Funcionalidades
 
 - Layout responsivo, pensado primeiro para o celular
 - Configuração única e tipada em TypeScript
 - Preço opcional e modo demonstração automático
-- Galeria com `next/image` e mosaico que se adapta à quantidade de fotos
+- Vidro embaçado interativo feito com canvas e máscara CSS, sem biblioteca
+- Galeria com `next/image` em faixa horizontal
+- Entradas suaves das seções ao rolar a página
 - SEO gerado a partir da configuração: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `Product` (JSON-LD)
 - Web App Manifest com ícone e cor de tema
 - Headers de segurança: Content-Security-Policy (liberando só `wa.me` e os scripts da Vercel), X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy
@@ -116,6 +120,12 @@ src/
     Gallery.tsx
     Specs.tsx
     Highlights.tsx
+    FogScene.tsx     # vidro embaçado do topo
+    Laptop.tsx       # ilustração do produto de exemplo
+    Nav.tsx
+    Marquee.tsx
+    SectionTitle.tsx
+    Reveal.tsx
     Differentials.tsx
     FinalCTA.tsx     # preço e botão de conversão para o WhatsApp
     Footer.tsx
