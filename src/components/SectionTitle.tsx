@@ -11,7 +11,11 @@ interface SectionTitleProps {
 
 export default function SectionTitle({ index, label, title, accent, intro }: SectionTitleProps) {
   return (
-    <Reveal className="mb-14 md:mb-20 grid md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] gap-6 md:gap-16 items-end">
+    <Reveal
+      className={`mb-14 md:mb-20 grid gap-6 md:gap-16 items-end ${
+        intro ? "md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]" : ""
+      }`}
+    >
       <div>
         <p className="t-eyebrow text-muted">
           <span className="text-accent">{index}</span>
