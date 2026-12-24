@@ -66,7 +66,7 @@ export default function Hero() {
     <section
       id="topo"
       ref={sectionRef}
-      className="relative overflow-hidden px-6 pt-24 md:pt-28 pb-16 text-center"
+      className="relative overflow-hidden px-6 pt-20 md:pt-28 pb-14 md:pb-16 text-center"
     >
       {/* Holofote vindo de cima */}
       <div
@@ -75,7 +75,7 @@ export default function Hero() {
       />
 
       <div className="relative z-10 mx-auto max-w-4xl">
-        <h1 className="t-display md:!text-[clamp(3rem,5vw,4.6rem)]">
+        <h1 className="t-display !text-[clamp(1.9rem,8.6vw,2.4rem)] sm:!text-[clamp(2.4rem,6.4vw,3.4rem)] md:!text-[clamp(3rem,5vw,4.6rem)]">
           <span className="sr-only">{current.lead} </span>
           <span aria-hidden="true" className="block">
             <span key={active} className="swap-in anim-shine inline-block">
@@ -84,8 +84,8 @@ export default function Hero() {
           </span>
           <span className="block">{hero.headlineRest}</span>
         </h1>
-        <p className="t-lead mx-auto mt-5 max-w-xl">{hero.subheadline}</p>
-        <HeroActions className="mt-7 justify-center" />
+        <p className="t-lead mx-auto mt-4 md:mt-5 max-w-xl">{hero.subheadline}</p>
+        <HeroActions className="mt-6 md:mt-7 justify-center" />
 
         {/* Troca de produto (só aparece com mais de um produto no catálogo) */}
         {items.length > 1 && (
