@@ -95,6 +95,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - Preço opcional e modo demonstração automático
 - Vidro embaçado interativo feito com canvas e máscara CSS, sem biblioteca
 - Galeria com `next/image` em faixa horizontal
+- Títulos que sobem palavra por palavra ao entrar na tela, com um brilho que passa uma vez pelo destaque em champanhe (CSS e IntersectionObserver, sem biblioteca)
 - Entradas suaves das seções ao rolar a página
 - SEO gerado a partir da configuração: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `Product` (JSON-LD)
 - Web App Manifest com ícone e cor de tema

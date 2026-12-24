@@ -67,6 +67,8 @@ export default function RootLayout({
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Marca que o JavaScript está ativo: só então os títulos começam escondidos */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {children}
         <Analytics />
       </body>

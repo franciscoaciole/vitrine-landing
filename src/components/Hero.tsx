@@ -1,5 +1,6 @@
 // src/components/Hero.tsx
 import { product } from "@/config/product";
+import AnimatedTitle from "@/components/AnimatedTitle";
 import FogScene from "@/components/FogScene";
 import Laptop from "@/components/Laptop";
 
@@ -55,10 +56,15 @@ export default function Hero() {
       {/* Texto acima do vidro (deixa o cursor passar para o vidro) */}
       <div className="relative z-10 pointer-events-none flex-1 flex flex-col justify-end px-6 md:px-12 pb-16 md:pb-20 pt-28">
         <div className="max-w-[40rem]">
-          <h1 className="t-display [text-shadow:0_2px_30px_var(--shadow-text)]">
-            {hero.headlineStart}{" "}
-            <span className="accent-word">{hero.headlineHighlight}</span> {hero.headlineEnd}
-          </h1>
+          <AnimatedTitle
+            as="h1"
+            className="t-display [text-shadow:0_2px_30px_var(--shadow-text)]"
+            parts={[
+              { text: hero.headlineStart },
+              { text: hero.headlineHighlight, accent: true },
+              { text: hero.headlineEnd },
+            ]}
+          />
           <p className="t-lead mt-6 max-w-md">{hero.subheadline}</p>
         </div>
       </div>

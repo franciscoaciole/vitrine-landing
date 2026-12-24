@@ -1,4 +1,4 @@
-/* Hallmark · audit · Vitrine Grafite (site-fora-da-curva) · critique: sem rótulos acima dos títulos; hierarquia só com título e texto · waive 62: .reveal só é aplicado pelo script, o conteúdo nasce visível */
+/* Hallmark · audit · Vitrine Grafite (site-fora-da-curva) · critique: sem rótulos acima dos títulos; títulos sobem palavra por palavra · waive 2b: o brilho do destaque é uma rampa de um tom só, entre --accent e --accent-bright, e passa uma vez · waive 26b: a página não tem controles desabilitáveis */
 @import "tailwindcss";
 
 /* ---------- Paleta: grafite e champanhe ---------- */
@@ -9,6 +9,7 @@
   --muted: #8d8a84;
   --accent: #c9ad82;
   --accent-rgb: 201 173 130;
+  --accent-bright: #f4e6cc;
   --line: rgba(236, 233, 227, 0.09);
   --glass-bg: rgba(255, 255, 255, 0.04);
   --glass-border: rgba(255, 255, 255, 0.1);
@@ -123,6 +124,54 @@ body {
   font-style: normal;
 }
 
+/* ---------- Títulos que sobem palavra por palavra ---------- */
+.anim-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.anim-inner {
+  display: inline-block;
+  transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 0.9s ease;
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.js .anim-title:not(.is-in) .anim-inner {
+  transform: translate3d(0, 105%, 0);
+  opacity: 0;
+}
+
+/* O destaque em champanhe ganha um brilho que passa uma vez */
+.anim-shine {
+  background-image: linear-gradient(
+    100deg,
+    var(--accent) 0%,
+    var(--accent) 42%,
+    var(--accent-bright) 50%,
+    var(--accent) 58%,
+    var(--accent) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.anim-title.is-in .anim-shine {
+  animation: title-shine 1.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 0.6s);
+}
+
+@keyframes title-shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
 /* Grão de filme sobre a página inteira */
 body::after {
   content: "";
@@ -141,7 +190,7 @@ body::after {
   -webkit-backdrop-filter: blur(14px) saturate(130%);
 }
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translate3d(0, 20px, 0);
   transition:
@@ -149,7 +198,7 @@ body::after {
     transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -175,5 +224,6 @@ body::after {
     scroll-behavior: auto !important;
   }
 
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .anim-title:not(.is-in) .anim-inner { opacity: 1; transform: none; }
 }
