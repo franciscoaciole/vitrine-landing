@@ -30,6 +30,11 @@ export default function AnimatedTitle({ parts, as: Tag = "h2", className = "" }:
       node.classList.add("is-in");
       return;
     }
+    // Já está na tela ao abrir: anima na hora, sem depender do observador
+    const frame = requestAnimationFrame(() => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) node.classList.add("is-in");
+    });
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -40,7 +45,10 @@ export default function AnimatedTitle({ parts, as: Tag = "h2", className = "" }:
       { threshold: 0.25 }
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
   }, []);
 
   let index = 0;
