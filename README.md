@@ -23,11 +23,13 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 
 ## Como funciona a conversão pelo WhatsApp
 
-- O botão monta um link `wa.me` com o número e uma mensagem pré-preenchida, codificada com `encodeURIComponent`. O comprador só precisa tocar em enviar.
+- O número do vendedor vem da variável de ambiente `NEXT_PUBLIC_WHATSAPP_NUMBER` e nunca fica no código.
+- Com a variável definida, o botão monta um link `wa.me` com o número e uma mensagem pré-preenchida, codificada com `encodeURIComponent`. O comprador só precisa tocar em enviar.
 - A mensagem diz que a pessoa viu o anúncio do setup, então o vendedor já sabe de onde veio o contato.
 - O link abre em nova aba (`target="_blank"` com `rel="noopener noreferrer"`), e a página continua aberta no navegador.
-- Número, mensagem e texto do botão ficam em um só lugar (`src/data/specs.ts`), então dá para trocar a abordagem sem mexer nos componentes.
-- O botão tem `aria-label`, foco visível e área de toque grande para uso no celular.
+- Sem a variável, o botão entra em **modo demonstração**: continua na página e mostra um aviso de que o contato está desativado. É assim que a versão publicada funciona hoje, como peça de portfólio.
+- Mensagem e texto do botão ficam em `src/data/specs.ts`, então dá para trocar a abordagem sem mexer nos componentes.
+- O botão tem foco visível e área de toque grande para uso no celular, e o aviso do modo demonstração é anunciado para leitores de tela.
 
 ## Decisões de UX
 
@@ -91,6 +93,14 @@ npm install
 npm run dev
 ```
 
+Para ativar o WhatsApp, crie um arquivo `.env.local` com o número no formato internacional, só com dígitos:
+
+```bash
+NEXT_PUBLIC_WHATSAPP_NUMBER=5500000000000
+```
+
+Sem esse arquivo, a página roda em modo demonstração.
+
 A página abre em `http://localhost:3000`.
 
 | Script | O que faz |
@@ -102,14 +112,14 @@ A página abre em `http://localhost:3000`.
 
 ## Como adaptar para outro produto
 
-1. Troque o número do WhatsApp, a mensagem e o texto do botão em `productInfo`, no arquivo `src/data/specs.ts`.
+1. Defina `NEXT_PUBLIC_WHATSAPP_NUMBER` com o número do WhatsApp e ajuste a mensagem e o texto do botão em `productInfo`, no arquivo `src/data/specs.ts`.
 2. Atualize `specGroups`, `gamePerformance` e `differentials` no mesmo arquivo.
 3. Substitua as fotos em `public/images/` e ajuste a lista em `src/components/Gallery.tsx`.
 4. Mude a URL em `src/data/site.ts` e os textos de SEO em `src/app/layout.tsx`.
 
 ## Deploy
 
-O projeto está publicado na Vercel. Para rodar em outro serviço, basta um ambiente compatível com Next.js:
+O projeto está publicado na Vercel, em modo demonstração. Para ligar o WhatsApp em produção, basta cadastrar `NEXT_PUBLIC_WHATSAPP_NUMBER` nas variáveis de ambiente do projeto e fazer um novo deploy. Para rodar em outro serviço, basta um ambiente compatível com Next.js:
 
 ```bash
 npm run build

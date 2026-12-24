@@ -32,7 +32,8 @@ export const productInfo = {
   heroSubheadline:
     "Processador Ryzen 5, placa de vídeo RX 7600 e periféricos de alta performance — tudo reunido em um único setup.",
   ctaText: "Falar com o vendedor",
-  whatsappNumber: "5500000000000",
+  // Número só por variável de ambiente. Sem ela, o botão fica em modo demonstração.
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
   whatsappMessage:
     "Olá. Vi o anúncio do setup gamer e gostaria de obter mais informações.",
 };
