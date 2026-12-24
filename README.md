@@ -16,7 +16,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 
 | Etapa | Seção | Papel no funil |
 | --- | --- | --- |
-| 1 | **Hero** | Palco: o título no centro e o produto de exemplo embaixo, sob um holofote, com o preço marcado como exemplo |
+| 1 | **Hero** | Troca de produto: o visitante escolhe notebook, bicicleta ou fone, e a foto, o título e o preço de exemplo mudam na hora |
 | 2 | **Galeria** | Mostra o produto de perto, numa faixa que rola para o lado |
 | 3 | **Especificações** | Organiza os detalhes técnicos em grupos |
 | 4 | **Em números** | Destaca os 3 ou 4 dados que mais pesam na decisão |
@@ -38,7 +38,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
    | Campo | O que muda |
    | --- | --- |
    | `seo` | Título, descrição e palavras-chave para Google e redes sociais |
-   | `hero` | Título (com um trecho em destaque), subtítulo, foto principal, linha do produto de exemplo, pontos curtos e link do código |
+   | `hero` | Produtos da troca no topo (`showcase`: nome do botão, começo do título, linha de exemplo, preço, foto e enquadramento), resto do título, subtítulo, pontos curtos e link do código. Deixe um item só para desligar a troca |
    | `gallery` | Fotos, textos alternativos e crédito (`credit`) quando a foto não é sua. Use `orientation: "portrait"` para a foto em pé |
    | `specs` | Grupos de especificações técnicas |
    | `highlights` | Números em destaque, com rótulo e detalhe |
@@ -82,7 +82,8 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - **CTA no fim do funil.** O botão aparece depois das fotos, da ficha, dos passos da compra e das dúvidas, quando o visitante já tem o que precisa para decidir.
 - **Uma história só.** Todas as seções falam do mesmo produto, na mesma ordem em que o comprador pensa: ver, conferir, entender a compra, tirar dúvidas, chamar.
 - **Acessível.** Foco visível no teclado, conteúdo que aparece mesmo sem JavaScript, dúvidas em `details` nativo e versão sem animação para quem prefere menos movimento.
-- **Momento-assinatura.** O topo é um palco escuro. O produto sobe para o centro, sob um holofote, e uma faixa de luz em champanhe passa uma vez por ele. Quem prefere menos movimento vê o produto parado.
+- **Momento-assinatura.** O topo troca de produto. Botões Notebook, Bicicleta e Fone mudam a foto, o começo do título ("Seu notebook", "Sua bicicleta") e o preço na hora, mostrando sem texto que a página serve para qualquer produto. Sem interação, os produtos se revezam a cada 5 segundos, com uma barra fina marcando o tempo; o mouse sobre o topo pausa, e quem prefere menos movimento não vê o revezamento. As setas do teclado também trocam o produto.
+- **Fotos tratadas.** As fotos do topo passam por um filtro que tira parte da cor e puxa para um tom quente, para conversar com a paleta grafite.
 - **Template à vista.** Logo no topo fica claro que a página é um template: o título fala da Vitrine, o produto é um exemplo fictício e o preço aparece marcado como exemplo.
 - **Prova visual antes de texto.** A galeria vem logo após o hero, numa faixa horizontal com encaixe por foto.
 - **Conteúdo separado do layout.** Os componentes só leem a configuração, então trocar de produto não exige mexer em JSX.
@@ -94,7 +95,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - Layout responsivo, pensado primeiro para o celular
 - Configuração única e tipada em TypeScript
 - Preço opcional e modo demonstração automático
-- Topo em palco com holofote e faixa de luz feitos só com CSS, sem biblioteca
+- Topo com troca de produto (React e CSS, sem biblioteca), acessível por teclado como grupo de opções
 - Galeria com `next/image` em faixa horizontal
 - Títulos que sobem palavra por palavra ao entrar na tela, com um brilho que passa uma vez pelo destaque em champanhe (CSS e IntersectionObserver, sem biblioteca)
 - Entradas suaves das seções ao rolar a página
@@ -125,7 +126,7 @@ src/
     robots.ts
     sitemap.ts
   components/
-    Hero.tsx         # topo em palco com o produto de exemplo
+    Hero.tsx         # topo com troca de produto
     HeroActions.tsx  # botões do topo
     AnimatedTitle.tsx # títulos que sobem palavra por palavra
     WhatsAppButton.tsx # botão de contato e modo demonstração
@@ -172,6 +173,8 @@ As fotos de exemplo são do [Unsplash](https://unsplash.com/license), de uso liv
 - [Jayasahan Hansana](https://unsplash.com/photos/_0y9JEOz_rg): notebook aberto sobre fundo escuro
 - [Ján Vlačuha](https://unsplash.com/photos/7cSLfi5mWOA): notebook entreaberto com o teclado aceso (foto do topo)
 - [Ales Nesetril](https://unsplash.com/photos/Im7lZjxeLhg): notebook entreaberto com a tela acesa
+- [Mikkel Bech](https://unsplash.com/photos/yjAFnkLtKY0): bicicleta de estrada preta (topo)
+- [Frank Septillion](https://unsplash.com/photos/Qrspubmx6kE): fone de ouvido prateado (topo)
 - [Andras Vas](https://unsplash.com/photos/Bd7gNnWJBkU): detalhe do teclado e do touchpad
 - [Agung Raharja](https://unsplash.com/photos/urbSCgUxfQ0): notebook quase fechado
 

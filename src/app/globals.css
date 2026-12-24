@@ -178,6 +178,40 @@ body {
   to { opacity: 1; transform: none; }
 }
 
+/* Troca de produto: o nome e a legenda entram de baixo, a barra marca o tempo */
+.swap-in {
+  animation: swap-in 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+@keyframes swap-in {
+  from { opacity: 0; transform: translate3d(0, 0.35em, 0); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+.swap-in.anim-shine {
+  animation: swap-in 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both,
+    title-shine 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+}
+
+.swap-progress {
+  animation: swap-progress 5s linear both;
+}
+
+/* Com o mouse sobre o topo, o revezamento espera */
+#topo:hover .swap-progress {
+  animation-play-state: paused;
+}
+
+@keyframes swap-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Fotos do topo tratadas para a paleta grafite: menos cor, tom quente leve */
+.photo-grade {
+  filter: grayscale(0.55) sepia(0.2) contrast(1.06) brightness(0.92);
+}
+
 .stage-sweep {
   background: linear-gradient(105deg, transparent 35%, rgb(var(--accent-rgb) / 0.18) 50%, transparent 65%);
   background-size: 250% 100%;

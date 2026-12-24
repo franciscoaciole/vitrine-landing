@@ -15,6 +15,20 @@ export interface GalleryImage {
   orientation?: "landscape" | "portrait";
 }
 
+export interface ShowcaseItem {
+  /** Nome curto do botão de troca (ex.: "Bicicleta"). */
+  label: string;
+  /** Começo do título, em destaque (ex.: "Sua bicicleta"). */
+  lead: string;
+  /** Linha que apresenta o produto de exemplo. */
+  example: string;
+  /** Preço de exemplo mostrado embaixo da foto. */
+  price: string;
+  image: { src: string; alt: string; credit?: { name: string; href: string } };
+  /** Classes de enquadramento da foto (object-fit, posição e zoom). */
+  fit: string;
+}
+
 export interface SpecGroup {
   category: string;
   items: { label: string; value: string }[];
@@ -51,17 +65,17 @@ export interface ProductConfig {
   /** Nome curto do produto, usado no menu e em rótulos. */
   shortName: string;
   hero: {
-    /** Foto principal do topo: o produto, bem iluminado, sobre fundo escuro. */
-    image: { src: string; alt: string; credit?: { name: string; href: string } };
-    /** Linha curta que apresenta o produto do exemplo. */
-    exampleLabel: string;
+    /**
+     * Produtos de exemplo que o visitante troca no topo, para ver que a página
+     * serve para qualquer produto. O primeiro é o do resto da página.
+     */
+    showcase: ShowcaseItem[];
     /** Pontos curtos sobre o template, mostrados no topo. */
     perks: string[];
     /** Link do código do template (deixe vazio para esconder o botão). */
     repoUrl: string;
-    headlineStart: string;
-    headlineHighlight: string;
-    headlineEnd: string;
+    /** Continuação do título, depois do nome do produto (ex.: "Seu notebook"). */
+    headlineRest: string;
     subheadline: string;
   };
   gallery: GalleryImage[];
@@ -132,17 +146,47 @@ export const product: ProductConfig = {
   },
   shortName: "Vitrine",
   hero: {
-    image: {
-      src: "https://images.unsplash.com/photo-1606568156390-8f4edb5ef31f",
-      alt: "Notebook entreaberto com o teclado aceso, sobre fundo escuro",
-      credit: { name: "Ján Vlačuha", href: "https://unsplash.com/photos/7cSLfi5mWOA" },
-    },
-    exampleLabel: "Exemplo: Órbita Air 14, um notebook fictício",
+    showcase: [
+      {
+        label: "Notebook",
+        lead: "Seu notebook",
+        example: "Exemplo: Órbita Air 14, um notebook fictício",
+        price: "R$ 4.999",
+        image: {
+          src: "https://images.unsplash.com/photo-1606568156390-8f4edb5ef31f",
+          alt: "Notebook entreaberto com o teclado aceso, sobre fundo escuro",
+          credit: { name: "Ján Vlačuha", href: "https://unsplash.com/photos/7cSLfi5mWOA" },
+        },
+        fit: "object-cover object-[50%_55%] scale-[1.35] md:scale-[1.15]",
+      },
+      {
+        label: "Bicicleta",
+        lead: "Sua bicicleta",
+        example: "Exemplo: Trilho R1, uma bicicleta fictícia",
+        price: "R$ 8.490",
+        image: {
+          src: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7",
+          alt: "Bicicleta de estrada preta fosca, de lado, sobre fundo cinza escuro",
+          credit: { name: "Mikkel Bech", href: "https://unsplash.com/photos/yjAFnkLtKY0" },
+        },
+        fit: "object-contain scale-[1.05] md:scale-100",
+      },
+      {
+        label: "Fone",
+        lead: "Seu fone",
+        example: "Exemplo: Eco 700, um fone fictício",
+        price: "R$ 1.290",
+        image: {
+          src: "https://images.unsplash.com/photo-1487215078519-e21cc028cb29",
+          alt: "Fone de ouvido prateado sobre uma superfície preta",
+          credit: { name: "Frank Septillion", href: "https://unsplash.com/photos/Qrspubmx6kE" },
+        },
+        fit: "object-cover object-[50%_50%] scale-[1.3] md:scale-[1.1]",
+      },
+    ],
     perks: ["Next.js e Tailwind", "Botão de WhatsApp com mensagem pronta", "Tudo num arquivo de configuração"],
     repoUrl: "https://github.com/franciscoaciole/vitrine-landing",
-    headlineStart: "A página de produto que",
-    headlineHighlight: "vende pelo WhatsApp.",
-    headlineEnd: "",
+    headlineRest: "numa página que vende pelo WhatsApp.",
     subheadline:
       "Vitrine é um template de landing page em Next.js. Troque um arquivo e as fotos, e a página está pronta para o seu produto. Logo abaixo, um exemplo completo.",
   },

@@ -6,7 +6,9 @@ import SectionTitle from "@/components/SectionTitle";
 export default function Gallery() {
   const images = product.gallery;
   // Créditos da foto do topo e das fotos da galeria, numa linha só
-  const credits = [product.hero.image, ...images].filter((image) => image.credit);
+  const credits = [...product.hero.showcase.map((item) => ({ ...item.image })), ...images].filter(
+    (image) => image.credit,
+  );
 
   return (
     <section id="galeria" className="py-24 md:py-32">
