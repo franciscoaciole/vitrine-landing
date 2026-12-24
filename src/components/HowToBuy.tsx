@@ -11,7 +11,7 @@ export default function HowToBuy() {
   const item = useItem();
 
   return (
-    <section id="como-comprar" className="py-24 md:py-32 border-t border-line">
+    <section id="como-comprar" className="py-16 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle
           title={purchase.title}

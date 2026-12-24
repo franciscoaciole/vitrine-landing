@@ -93,7 +93,7 @@ export default function Hero() {
           role="radiogroup"
           aria-label="Produto de exemplo"
           onKeyDown={onKeyDown}
-          className="glass mx-auto mt-10 inline-flex rounded-full p-1"
+          className="glass mx-auto mt-8 md:mt-10 inline-flex rounded-full p-1"
         >
           {items.map((item, index) => {
             const isActive = index === active;

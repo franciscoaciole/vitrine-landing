@@ -11,7 +11,7 @@ export default function Faq() {
   const items = useItem().faq;
 
   return (
-    <section id="duvidas" className="py-24 md:py-32 border-t border-line">
+    <section id="duvidas" className="py-16 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle
           title={faq.title}

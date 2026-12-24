@@ -16,7 +16,7 @@ export default function Gallery() {
   );
 
   return (
-    <section id="galeria" className="py-24 md:py-32">
+    <section id="galeria" className="py-16 md:py-32">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle
           title="Veja de perto,"
@@ -51,7 +51,7 @@ export default function Gallery() {
               }
               className="object-cover"
             />
-            <figcaption className="absolute left-4 bottom-4 glass rounded-full px-3 py-1.5 t-label">
+            <figcaption className="absolute left-3 bottom-3 max-w-[calc(100%-1.5rem)] glass rounded-xl px-3 py-1.5 t-label leading-snug">
               {image.alt}
             </figcaption>
           </figure>

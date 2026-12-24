@@ -11,7 +11,7 @@ interface SectionTitleProps {
 export default function SectionTitle({ title, accent, intro }: SectionTitleProps) {
   return (
     <div
-      className={`mb-14 md:mb-20 grid gap-6 md:gap-16 items-end ${
+      className={`mb-10 md:mb-20 grid gap-5 md:gap-16 items-end ${
         intro ? "md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]" : ""
       }`}
     >

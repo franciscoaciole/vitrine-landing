@@ -8,7 +8,7 @@ import SectionTitle from "@/components/SectionTitle";
 export default function Specs() {
   const item = useItem();
   return (
-    <section id="ficha" className="py-24 md:py-32 border-t border-line">
+    <section id="ficha" className="py-16 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle
           title="Tudo o que importa,"

@@ -11,7 +11,7 @@ export default function Highlights() {
   const items = useItem().highlights;
 
   return (
-    <section className="py-24 md:py-32 border-t border-line">
+    <section className="py-16 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle title={subtitle} />
 
