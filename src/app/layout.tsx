@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Inter_Tight, Inter, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/data/site";
 import { product } from "@/config/product";
 import "./globals.css";
 
-const display = Space_Grotesk({
+// Títulos: Inter Tight. Texto: Inter. Rótulos: IBM Plex Mono.
+const display = Inter_Tight({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600"],
 });
 
-const serif = Instrument_Serif({
-  variable: "--font-serif",
-  weight: "400",
-  style: ["normal", "italic"],
+const body = Inter({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
-const mono = JetBrains_Mono({
+const mono = IBM_Plex_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 const ogImage = product.gallery[0]?.src;
@@ -69,7 +70,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${display.variable} ${serif.variable} ${mono.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}

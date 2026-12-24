@@ -6,23 +6,29 @@ interface SectionTitleProps {
   label: string;
   title: string;
   accent?: string;
+  intro?: string;
 }
 
-export default function SectionTitle({ index, label, title, accent }: SectionTitleProps) {
+export default function SectionTitle({ index, label, title, accent, intro }: SectionTitleProps) {
   return (
-    <Reveal className="mb-12 md:mb-16">
-      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-        <span className="text-accent">{index}</span> / {label}
-      </p>
-      <h2 className="mt-4 text-4xl md:text-6xl font-semibold tracking-[-0.03em] leading-[0.95]">
-        {title}
-        {accent && (
-          <>
-            {" "}
-            <em className="font-serif font-normal italic text-accent tracking-normal">{accent}</em>
-          </>
-        )}
-      </h2>
+    <Reveal className="mb-14 md:mb-20 grid md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] gap-6 md:gap-16 items-end">
+      <div>
+        <p className="t-eyebrow text-muted">
+          <span className="text-accent">{index}</span>
+          <span className="mx-3 text-line">/</span>
+          {label}
+        </p>
+        <h2 className="t-h2 mt-5 max-w-3xl">
+          {title}
+          {accent && (
+            <>
+              {" "}
+              <em className="accent-word">{accent}</em>
+            </>
+          )}
+        </h2>
+      </div>
+      {intro && <p className="t-lead">{intro}</p>}
     </Reveal>
   );
 }
