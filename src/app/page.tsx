@@ -14,10 +14,9 @@ import { SITE_URL } from "@/data/site";
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": "WebSite",
   name: product.seo.title,
   url: SITE_URL,
-  image: new URL(product.gallery[0]?.src ?? "/", SITE_URL).toString(),
   description: product.seo.description,
 };
 

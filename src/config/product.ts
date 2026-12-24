@@ -53,8 +53,12 @@ export interface ProductConfig {
   hero: {
     /** Foto principal do topo: o produto, bem iluminado, sobre fundo escuro. */
     image: { src: string; alt: string };
-    /** Vantagens curtas que aparecem perto do preço. */
+    /** Linha curta que apresenta o produto do exemplo. */
+    exampleLabel: string;
+    /** Pontos curtos sobre o template, mostrados no topo. */
     perks: string[];
+    /** Link do código do template (deixe vazio para esconder o botão). */
+    repoUrl: string;
     headlineStart: string;
     headlineHighlight: string;
     headlineEnd: string;
@@ -90,8 +94,6 @@ export interface ProductConfig {
   /** Deixe value vazio para esconder o preço. */
   price: {
     value: string;
-    /** Parcelamento, mostrado embaixo do preço. Deixe vazio para esconder. */
-    installments: string;
     note: string;
   };
   cta: {
@@ -118,28 +120,30 @@ export const whatsappNumber = (
 export const product: ProductConfig = {
   seo: {
     siteName: "Vitrine",
-    title: "Órbita Air 14 | Notebook ultrafino de 1,3 kg",
+    title: "Vitrine | Template de landing page para vender pelo WhatsApp",
     description:
-      "Notebook ultrafino de 14 polegadas com 16 GB de RAM, SSD de 512 GB e bateria para o dia todo. Tire suas dúvidas direto no WhatsApp.",
+      "Vitrine é um template de landing page em Next.js para vender um produto pelo WhatsApp. Troque um arquivo de configuração e as fotos, e a página está pronta.",
     keywords: [
-      "notebook ultrafino",
-      "notebook 14 polegadas",
-      "notebook 16gb",
-      "comprar notebook",
+      "template landing page",
+      "landing page whatsapp",
+      "next.js template",
+      "página de produto",
     ],
   },
-  shortName: "Órbita Air 14",
+  shortName: "Vitrine",
   hero: {
     image: {
       src: "https://images.unsplash.com/photo-1606568156390-8f4edb5ef31f",
       alt: "Notebook entreaberto com o teclado aceso, sobre fundo escuro",
     },
-    perks: ["Frete grátis", "12 meses de garantia", "Nota fiscal"],
-    headlineStart: "Leve, rápido e pronto para",
-    headlineHighlight: "acompanhar",
-    headlineEnd: "o seu dia.",
+    exampleLabel: "Exemplo: Órbita Air 14, um notebook fictício",
+    perks: ["Next.js e Tailwind", "Botão de WhatsApp com mensagem pronta", "Tudo num arquivo de configuração"],
+    repoUrl: "https://github.com/franciscoaciole/vitrine-landing",
+    headlineStart: "A página de produto que",
+    headlineHighlight: "vende pelo WhatsApp.",
+    headlineEnd: "",
     subheadline:
-      "Notebook de 14 polegadas com 16 GB de RAM, SSD de 512 GB e bateria para o dia inteiro, em um corpo de 1,3 kg.",
+      "Vitrine é um template de landing page em Next.js. Troque um arquivo e as fotos, e a página está pronta para o seu produto. Logo abaixo, um exemplo completo.",
   },
   gallery: [
     {
@@ -276,8 +280,7 @@ export const product: ProductConfig = {
   },
   price: {
     value: "R$ 4.999",
-    installments: "ou 12x de R$ 416,58 sem juros",
-    note: "Frete grátis para todo o Brasil.",
+    note: "Preço de exemplo. Nada é vendido nesta página.",
   },
   cta: {
     title: "Gostou? É só chamar.",

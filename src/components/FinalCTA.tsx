@@ -15,8 +15,7 @@ export default function FinalCTA() {
         {price.value && (
           <div className="mt-12">
             <p className="t-num text-6xl md:text-7xl">{price.value}</p>
-            {price.installments && <p className="mt-3 text-muted">{price.installments}</p>}
-            {price.note && <p className="mt-1 text-sm text-muted">{price.note}</p>}
+            {price.note && <p className="mt-3 text-sm text-muted">{price.note}</p>}
           </div>
         )}
 
