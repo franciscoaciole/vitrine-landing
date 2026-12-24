@@ -19,7 +19,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[90%] bg-[radial-gradient(38%_55%_at_50%_0%,rgb(var(--accent-rgb)/0.2),transparent_75%)]"
       />
 
-      <div className="relative mx-auto max-w-4xl">
+      <div className="relative z-10 mx-auto max-w-4xl">
         <AnimatedTitle
           as="h1"
           className="t-display md:!text-[clamp(3rem,5vw,4.6rem)]"
