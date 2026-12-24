@@ -95,7 +95,8 @@ export default function Gallery() {
                 src={image.src}
                 alt={image.alt}
                 fill
-                sizes="(min-width: 1152px) 528px, (min-width: 768px) 46vw, 86vw"
+                sizes="(min-width: 1152px) 640px, (min-width: 768px) 50vw, 86vw"
+                quality={90}
                 className="object-cover"
               />
               <figcaption className="absolute left-3 bottom-3 max-w-[calc(100%-1.5rem)] glass rounded-xl px-3 py-1.5 t-label leading-snug">
