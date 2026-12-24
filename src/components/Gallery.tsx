@@ -27,7 +27,7 @@ export default function Gallery() {
 
       <div
         key={index}
-        className="flex gap-5 overflow-x-auto snap-x snap-mandatory px-6 md:px-[max(3rem,calc((100vw-72rem)/2+3rem))] pb-6 [scrollbar-width:none]"
+        className="flex gap-5 overflow-x-auto snap-x snap-mandatory px-6 md:px-[max(3rem,calc((100%-72rem)/2+3rem))] pb-6 [scrollbar-width:none]"
         tabIndex={0}
         aria-
       >
