@@ -84,8 +84,8 @@ export default function FogScene({ children }: { children: ReactNode }) {
       dirty = true;
       if (dirty && now - lastPaint > 50) {
         const url = `url(${mask.toDataURL()})`;
-        fog.style.maskImage = url;
-        fog.style.webkitMaskImage = url;
+        fog.style.setProperty("mask-image", url);
+        fog.style.setProperty("-webkit-mask-image", url);
         lastPaint = now;
         dirty = false;
       }
