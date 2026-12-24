@@ -8,10 +8,16 @@ export default function Faq() {
 
   return (
     <section id="duvidas" className="py-24 md:py-32 border-t border-line">
-      <div className="max-w-6xl mx-auto px-6 md:px-12 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-16">
-        <SectionTitle index="06" label="Dúvidas" title={faq.title} accent={faq.accent} />
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
+        <SectionTitle
+          index="06"
+          label="Dúvidas"
+          title={faq.title}
+          accent={faq.accent}
+          intro="Se a sua não estiver aqui, é só perguntar no WhatsApp."
+        />
 
-        <Reveal>
+        <Reveal className="max-w-3xl">
           <div className="border-t border-line">
             {faq.items.map((item) => (
               <details key={item.question} className="faq group border-b border-line">
