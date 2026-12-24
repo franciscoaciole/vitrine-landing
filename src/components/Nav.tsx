@@ -43,6 +43,7 @@ export default function Nav() {
           <LanguageSwitch />
           <a
             href="#contato"
+            aria-label={nav.cta}
             className="ml-1 whitespace-nowrap rounded-full bg-foreground text-background font-medium px-4 py-2 hover:bg-accent transition-colors"
           >
             <span className="sm:hidden">WhatsApp</span>
