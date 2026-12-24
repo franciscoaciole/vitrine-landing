@@ -51,8 +51,10 @@ export interface ProductConfig {
   /** Nome curto do produto, usado no menu e em rótulos. */
   shortName: string;
   hero: {
-    /** Palavra gigante que fica atrás do produto. */
-    bigWord: string;
+    /** Foto principal do topo: o produto, bem iluminado, sobre fundo escuro. */
+    image: { src: string; alt: string };
+    /** Vantagens curtas que aparecem perto do preço. */
+    perks: string[];
     headlineStart: string;
     headlineHighlight: string;
     headlineEnd: string;
@@ -88,6 +90,8 @@ export interface ProductConfig {
   /** Deixe value vazio para esconder o preço. */
   price: {
     value: string;
+    /** Parcelamento, mostrado embaixo do preço. Deixe vazio para esconder. */
+    installments: string;
     note: string;
   };
   cta: {
@@ -114,7 +118,7 @@ export const whatsappNumber = (
 export const product: ProductConfig = {
   seo: {
     siteName: "Vitrine",
-    title: "Notebook 14\" Ultrafino | Fale no WhatsApp",
+    title: "Órbita Air 14 | Notebook ultrafino de 1,3 kg",
     description:
       "Notebook ultrafino de 14 polegadas com 16 GB de RAM, SSD de 512 GB e bateria para o dia todo. Tire suas dúvidas direto no WhatsApp.",
     keywords: [
@@ -124,9 +128,13 @@ export const product: ProductConfig = {
       "comprar notebook",
     ],
   },
-  shortName: "Notebook 14\"",
+  shortName: "Órbita Air 14",
   hero: {
-    bigWord: "Ultrafino",
+    image: {
+      src: "https://images.unsplash.com/photo-1606568156390-8f4edb5ef31f",
+      alt: "Notebook entreaberto com o teclado aceso, sobre fundo escuro",
+    },
+    perks: ["Frete grátis", "12 meses de garantia", "Nota fiscal"],
     headlineStart: "Leve, rápido e pronto para",
     headlineHighlight: "acompanhar",
     headlineEnd: "o seu dia.",
@@ -140,10 +148,10 @@ export const product: ProductConfig = {
       credit: { name: "Jayasahan Hansana", href: "https://unsplash.com/photos/_0y9JEOz_rg" },
     },
     {
-      src: "https://images.unsplash.com/photo-1606568156390-8f4edb5ef31f",
-      alt: "Notebook entreaberto com o teclado aceso",
+      src: "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
+      alt: "Notebook entreaberto com a tela acesa",
       orientation: "portrait",
-      credit: { name: "Ján Vlačuha", href: "https://unsplash.com/photos/7cSLfi5mWOA" },
+      credit: { name: "Ales Nesetril", href: "https://unsplash.com/photos/Im7lZjxeLhg" },
     },
     {
       src: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2",
@@ -234,7 +242,7 @@ export const product: ProductConfig = {
     ],
     boxTitle: "Na caixa",
     inTheBox: [
-      "Notebook 14\" Ultrafino",
+      "Órbita Air 14",
       "Carregador USB-C de 65 W",
       "Cabo USB-C para USB-C",
       "Nota fiscal e manual",
@@ -268,19 +276,20 @@ export const product: ProductConfig = {
   },
   price: {
     value: "R$ 4.999",
-    note: "Valor de exemplo. Pagamento e entrega combinados pelo WhatsApp.",
+    installments: "ou 12x de R$ 416,58 sem juros",
+    note: "Frete grátis para todo o Brasil.",
   },
   cta: {
     title: "Gostou? É só chamar.",
     text: "A conversa abre com a mensagem pronta. Você tira as dúvidas e combina pagamento e entrega direto com quem vende.",
     buttonText: "Falar com o vendedor",
     whatsappMessage:
-      "Olá! Vi a página do notebook 14\" e gostaria de mais informações.",
+      "Olá! Vi a página do Órbita Air 14 e gostaria de mais informações.",
     demoNotice:
       "Versão de demonstração: o contato pelo WhatsApp está desativado nesta página.",
   },
   footer: {
-    line: "Vitrine, template de landing page de venda pelo WhatsApp",
+    line: "Vitrine é um template de portfólio. Marca, produto e preço são fictícios.",
     owner: "Francisco Aciole",
   },
 };
