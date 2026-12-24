@@ -36,8 +36,12 @@ export interface ProductConfig {
     description: string;
     keywords: string[];
   };
+  /** Nome curto do produto, usado no menu e em rótulos. */
+  shortName: string;
   hero: {
     badge: string;
+    /** Palavra gigante que fica atrás do produto. */
+    bigWord: string;
     headlineStart: string;
     headlineHighlight: string;
     headlineEnd: string;
@@ -96,8 +100,10 @@ export const product: ProductConfig = {
       "comprar notebook",
     ],
   },
+  shortName: "Notebook 14\"",
   hero: {
     badge: "Disponível para venda",
+    bigWord: "Ultrafino",
     headlineStart: "Leve, rápido e pronto para",
     headlineHighlight: "acompanhar",
     headlineEnd: "o seu dia.",
