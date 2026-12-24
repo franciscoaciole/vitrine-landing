@@ -51,8 +51,14 @@ export interface ProductConfig {
   /** Nome curto do produto, usado no menu e em rótulos. */
   shortName: string;
   hero: {
-    /** Palavra gigante que fica atrás do produto. */
-    bigWord: string;
+    /** Foto principal do topo: o produto, bem iluminado, sobre fundo escuro. */
+    image: { src: string; alt: string; credit?: { name: string; href: string } };
+    /** Linha curta que apresenta o produto do exemplo. */
+    exampleLabel: string;
+    /** Pontos curtos sobre o template, mostrados no topo. */
+    perks: string[];
+    /** Link do código do template (deixe vazio para esconder o botão). */
+    repoUrl: string;
     headlineStart: string;
     headlineHighlight: string;
     headlineEnd: string;
@@ -114,24 +120,31 @@ export const whatsappNumber = (
 export const product: ProductConfig = {
   seo: {
     siteName: "Vitrine",
-    title: "Notebook 14\" Ultrafino | Fale no WhatsApp",
+    title: "Vitrine | Template de landing page para vender pelo WhatsApp",
     description:
-      "Notebook ultrafino de 14 polegadas com 16 GB de RAM, SSD de 512 GB e bateria para o dia todo. Tire suas dúvidas direto no WhatsApp.",
+      "Vitrine é um template de landing page em Next.js para vender um produto pelo WhatsApp. Troque um arquivo de configuração e as fotos, e a página está pronta.",
     keywords: [
-      "notebook ultrafino",
-      "notebook 14 polegadas",
-      "notebook 16gb",
-      "comprar notebook",
+      "template landing page",
+      "landing page whatsapp",
+      "next.js template",
+      "página de produto",
     ],
   },
-  shortName: "Notebook 14\"",
+  shortName: "Vitrine",
   hero: {
-    bigWord: "Ultrafino",
-    headlineStart: "Leve, rápido e pronto para",
-    headlineHighlight: "acompanhar",
-    headlineEnd: "o seu dia.",
+    image: {
+      src: "https://images.unsplash.com/photo-1606568156390-8f4edb5ef31f",
+      alt: "Notebook entreaberto com o teclado aceso, sobre fundo escuro",
+      credit: { name: "Ján Vlačuha", href: "https://unsplash.com/photos/7cSLfi5mWOA" },
+    },
+    exampleLabel: "Exemplo: Órbita Air 14, um notebook fictício",
+    perks: ["Next.js e Tailwind", "Botão de WhatsApp com mensagem pronta", "Tudo num arquivo de configuração"],
+    repoUrl: "https://github.com/franciscoaciole/vitrine-landing",
+    headlineStart: "A página de produto que",
+    headlineHighlight: "vende pelo WhatsApp.",
+    headlineEnd: "",
     subheadline:
-      "Notebook de 14 polegadas com 16 GB de RAM, SSD de 512 GB e bateria para o dia inteiro, em um corpo de 1,3 kg.",
+      "Vitrine é um template de landing page em Next.js. Troque um arquivo e as fotos, e a página está pronta para o seu produto. Logo abaixo, um exemplo completo.",
   },
   gallery: [
     {
@@ -140,10 +153,10 @@ export const product: ProductConfig = {
       credit: { name: "Jayasahan Hansana", href: "https://unsplash.com/photos/_0y9JEOz_rg" },
     },
     {
-      src: "https://images.unsplash.com/photo-1606568156390-8f4edb5ef31f",
-      alt: "Notebook entreaberto com o teclado aceso",
+      src: "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
+      alt: "Notebook entreaberto com a tela acesa",
       orientation: "portrait",
-      credit: { name: "Ján Vlačuha", href: "https://unsplash.com/photos/7cSLfi5mWOA" },
+      credit: { name: "Ales Nesetril", href: "https://unsplash.com/photos/Im7lZjxeLhg" },
     },
     {
       src: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2",
@@ -234,7 +247,7 @@ export const product: ProductConfig = {
     ],
     boxTitle: "Na caixa",
     inTheBox: [
-      "Notebook 14\" Ultrafino",
+      "Órbita Air 14",
       "Carregador USB-C de 65 W",
       "Cabo USB-C para USB-C",
       "Nota fiscal e manual",
@@ -268,19 +281,19 @@ export const product: ProductConfig = {
   },
   price: {
     value: "R$ 4.999",
-    note: "Valor de exemplo. Pagamento e entrega combinados pelo WhatsApp.",
+    note: "Preço de exemplo. Nada é vendido nesta página.",
   },
   cta: {
     title: "Gostou? É só chamar.",
     text: "A conversa abre com a mensagem pronta. Você tira as dúvidas e combina pagamento e entrega direto com quem vende.",
     buttonText: "Falar com o vendedor",
     whatsappMessage:
-      "Olá! Vi a página do notebook 14\" e gostaria de mais informações.",
+      "Olá! Vi a página do Órbita Air 14 e gostaria de mais informações.",
     demoNotice:
       "Versão de demonstração: o contato pelo WhatsApp está desativado nesta página.",
   },
   footer: {
-    line: "Vitrine, template de landing page de venda pelo WhatsApp",
+    line: "Vitrine é um template de portfólio. Marca, produto e preço são fictícios.",
     owner: "Francisco Aciole",
   },
 };

@@ -55,7 +55,7 @@ export default function AnimatedTitle({ parts, as: Tag = "h2", className = "" }:
 
   return (
     <Tag ref={ref} className={`anim-title ${className}`}>
-      {parts.map((part, partIndex) => {
+      {parts.filter((part) => part.text.trim()).map((part, partIndex, list) => {
         const words = part.text.split(" ").filter(Boolean);
         return (
           <span key={partIndex} className={part.accent ? "accent-word" : undefined}>
@@ -71,7 +71,7 @@ export default function AnimatedTitle({ parts, as: Tag = "h2", className = "" }:
                       {word}
                     </span>
                   </span>
-                  {wordIndex < words.length - 1 || partIndex < parts.length - 1 ? " " : ""}
+                  {wordIndex < words.length - 1 || partIndex < list.length - 1 ? " " : ""}
                 </span>
               );
             })}

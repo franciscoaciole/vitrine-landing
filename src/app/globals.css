@@ -167,6 +167,29 @@ body {
   animation-delay: calc(var(--i, 0) * 60ms + 0.6s);
 }
 
+/* ---------- Topo ---------- */
+
+.stage-rise {
+  animation: stage-rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+}
+
+@keyframes stage-rise {
+  from { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.stage-sweep {
+  background: linear-gradient(105deg, transparent 35%, rgb(var(--accent-rgb) / 0.18) 50%, transparent 65%);
+  background-size: 250% 100%;
+  mix-blend-mode: screen;
+  animation: stage-sweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.2s both;
+}
+
+@keyframes stage-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: -50% 0; }
+}
+
 @keyframes title-shine {
   from { background-position: 100% 0; }
   to { background-position: 0% 0; }
