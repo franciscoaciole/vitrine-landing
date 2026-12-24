@@ -23,7 +23,7 @@ export default function SectionTitle({ index, label, title, accent, intro }: Sec
           {accent && (
             <>
               {" "}
-              <em className="accent-word">{accent}</em>
+              <span className="accent-word">{accent}</span>
             </>
           )}
         </h2>

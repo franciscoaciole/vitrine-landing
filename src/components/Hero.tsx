@@ -23,7 +23,7 @@ export default function Hero() {
         </p>
         <div className="absolute left-1/2 -translate-x-1/2 top-[13%] w-[88vw] md:left-auto md:translate-x-0 md:right-[4%] md:top-[18%] md:w-[50vw] max-w-[740px]">
           <Laptop
-            className="w-full drop-shadow-[0_40px_80px_rgba(0,0,0,0.6)]"
+            className="w-full drop-shadow-[0_40px_80px_var(--shadow-deep)]"
             accent={SCREEN_ACCENT}
             body="#18181b"
           />
@@ -59,9 +59,9 @@ export default function Hero() {
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             {hero.badge}
           </p>
-          <h1 className="t-display mt-6 [text-shadow:0_2px_30px_rgba(0,0,0,0.55)]">
+          <h1 className="t-display mt-6 [text-shadow:0_2px_30px_var(--shadow-text)]">
             {hero.headlineStart}{" "}
-            <em className="accent-word">{hero.headlineHighlight}</em> {hero.headlineEnd}
+            <span className="accent-word">{hero.headlineHighlight}</span> {hero.headlineEnd}
           </h1>
           <p className="t-lead mt-6 max-w-md">{hero.subheadline}</p>
         </div>

@@ -149,7 +149,7 @@ export default function FogScene({ children }: { children: ReactNode }) {
       >
         <div className="absolute inset-0 blur-[18px] brightness-[0.55] saturate-50 scale-105">{children}</div>
         <div className="absolute inset-0 bg-background/50" />
-        <div className="absolute inset-0 opacity-50 bg-[radial-gradient(circle,rgba(255,255,255,0.35)_1px,transparent_1.6px)] [background-size:23px_29px]" />
+        <div className="absolute inset-0 opacity-50 bg-[radial-gradient(circle,var(--droplet)_1px,transparent_1.6px)] [background-size:23px_29px]" />
       </div>
     </div>
   );

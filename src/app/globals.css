@@ -1,3 +1,4 @@
+/* Hallmark · audit · Vitrine Grafite (site-fora-da-curva) · critique: rótulos em mono e números de seção mantidos por escolha de direção · waive 54, 64, 67: rótulos fazem parte do visual aprovado · waive 62: .reveal só é aplicado pelo script, o conteúdo nasce visível */
 @import "tailwindcss";
 
 /* ---------- Paleta: grafite e champanhe ---------- */
@@ -11,6 +12,9 @@
   --line: rgba(236, 233, 227, 0.09);
   --glass-bg: rgba(255, 255, 255, 0.04);
   --glass-border: rgba(255, 255, 255, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.6);
+  --shadow-text: rgba(0, 0, 0, 0.55);
+  --droplet: rgba(255, 255, 255, 0.35);
 }
 
 @theme inline {
@@ -34,6 +38,11 @@ html {
 html,
 body {
   overflow-x: clip;
+}
+
+/* Estado pressionado */
+:where(a, button, summary):active {
+  transform: translateY(1px);
 }
 
 /* Foco visível para quem navega pelo teclado */
