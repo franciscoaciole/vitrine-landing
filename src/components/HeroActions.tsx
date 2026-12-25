@@ -10,12 +10,12 @@ export default function HeroActions({ className = "" }: { className?: string }) 
     <div className={`flex flex-col items-stretch gap-3 sm:flex-row sm:items-center ${className}`}>
       <a
         href="#galeria"
-        className="group inline-flex items-center justify-between gap-3 sm:justify-start rounded-full bg-foreground text-background font-medium pl-6 pr-2 py-2 transition-colors hover:bg-accent"
+        className="group inline-flex items-center justify-center gap-2 rounded-full border border-foreground bg-foreground px-6 py-3.5 font-medium text-background transition-colors hover:border-accent hover:bg-accent"
       >
         {ui.hero.seeExample}
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-background text-foreground transition-transform duration-300 group-hover:translate-y-0.5">
-          ↓
-        </span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" className="transition-transform duration-300 group-hover:translate-y-0.5">
+          <path d="M8 3v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </a>
       {hero.repoUrl && (
         <a
