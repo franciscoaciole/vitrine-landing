@@ -1,20 +1,24 @@
 // src/components/Specs.tsx
-import { product } from "@/config/product";
+"use client";
+
+import { useItem, useSite } from "@/components/ProductContext";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 
 export default function Specs() {
+  const item = useItem();
+  const { ui } = useSite();
   return (
-    <section id="ficha" className="py-24 md:py-32 border-t border-line">
+    <section id="ficha" className="py-16 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle
-          title="Tudo o que importa,"
-          accent="em detalhe."
-          intro="Configuração completa, sem letra miúda."
+          title={ui.specs.title}
+          accent={ui.specs.accent}
+          intro={ui.specs.intro}
         />
 
         <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">
-          {product.specs.groups.map((group, groupIndex) => (
+          {item.specs.map((group, groupIndex) => (
             <Reveal key={group.category} delay={groupIndex * 120}>
               <h3 className="t-h3 mb-2">
                 {group.category}

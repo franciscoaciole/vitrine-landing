@@ -1,23 +1,27 @@
 // src/components/Faq.tsx
-import { product } from "@/config/product";
+"use client";
+
+import { useItem, useSite } from "@/components/ProductContext";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 
 export default function Faq() {
-  const { faq } = product;
+  const site = useSite();
+  const { faq } = site;
+  const items = useItem().faq;
 
   return (
-    <section id="duvidas" className="py-24 md:py-32 border-t border-line">
+    <section id="duvidas" className="py-16 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle
           title={faq.title}
           accent={faq.accent}
-          intro="Se a sua não estiver aqui, é só perguntar no WhatsApp."
+          intro={site.ui.faqIntro}
         />
 
         <Reveal className="max-w-3xl">
           <div className="border-t border-line">
-            {faq.items.map((item) => (
+            {items.map((item) => (
               <details key={item.question} className="faq group border-b border-line">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 t-h3 [&::-webkit-details-marker]:hidden">
                   {item.question}

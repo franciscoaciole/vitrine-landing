@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
-import { product } from "@/config/product";
+import { site } from "@/config/content";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: product.seo.siteName,
-    short_name: product.seo.siteName,
-    description: product.seo.description,
+    name: site.seo.siteName,
+    short_name: site.seo.siteName,
+    description: site.seo.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#0a0a0a",
-    theme_color: "#22c55e",
+    background_color: "#0b0b0c",
+    theme_color: "#0b0b0c",
     icons: [
       {
         src: "/icon.svg",

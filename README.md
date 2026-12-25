@@ -16,8 +16,8 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 
 | Etapa | Seção | Papel no funil |
 | --- | --- | --- |
-| 1 | **Hero** | Palco: o título no centro e o produto de exemplo embaixo, sob um holofote, com o preço marcado como exemplo |
-| 2 | **Galeria** | Mostra o produto de perto, numa faixa que rola para o lado |
+| 1 | **Hero** | Troca de produto: o visitante escolhe notebook, bicicleta ou fone, e a foto, o título e o preço de exemplo mudam na hora |
+| 2 | **Galeria** | Mostra o produto de perto, numa faixa que desliza sozinha no computador |
 | 3 | **Especificações** | Organiza os detalhes técnicos em grupos |
 | 4 | **Em números** | Destaca os 3 ou 4 dados que mais pesam na decisão |
 | 5 | **Diferenciais** | Reforça os motivos para comprar e responde objeções |
@@ -33,23 +33,39 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
    npm install
    ```
 
-2. Edite `src/config/product.ts`. Ele concentra todo o conteúdo da página:
+2. Edite os textos em `src/config/textos/pt.ts` (português, a base) e, se for usar os outros idiomas, em `en.ts` e `es.ts`, que seguem a mesma ordem. As fotos ficam em `src/config/fotos.ts`, iguais nos três idiomas.
+
+   Textos do site, que valem para qualquer produto:
 
    | Campo | O que muda |
    | --- | --- |
    | `seo` | Título, descrição e palavras-chave para Google e redes sociais |
-   | `hero` | Título (com um trecho em destaque), subtítulo, foto principal, linha do produto de exemplo, pontos curtos e link do código |
-   | `gallery` | Fotos, textos alternativos e crédito (`credit`) quando a foto não é sua. Use `orientation: "portrait"` para a foto em pé |
+   | `hero` | Resto do título do topo, subtítulo, pontos curtos e link do código |
+   | `highlights`, `purchase`, `faq` | Títulos e textos de abertura dessas seções |
+   | `priceNote` | Observação embaixo do preço |
+   | `cta` | Título, texto e botão final, e aviso do modo demonstração |
+   | `footer` | Linha do rodapé e nome do dono |
+   | `ui` | Textos fixos da interface: menu, botões, títulos de seção e rótulos para leitor de tela |
+
+   Produtos, em `catalog`. Cada item tem tudo o que muda de um produto para outro:
+
+   | Campo | O que muda |
+   | --- | --- |
+   | `label`, `lead`, `example` | Nome do botão no topo, começo do título ("Sua bicicleta") e linha embaixo da foto |
+   | `comFotos(...)` | Liga as fotos de `fotos.ts` aos textos alternativos do idioma |
    | `specs` | Grupos de especificações técnicas |
    | `highlights` | Números em destaque, com rótulo e detalhe |
    | `differentials` | Motivos para comprar |
-   | `purchase` | Passos da compra e itens que vêm na caixa |
+   | `steps`, `inTheBox` | Passos da compra e itens que vêm na caixa |
    | `faq` | Perguntas e respostas frequentes |
-   | `price` | Preço e observação. Deixe `value` vazio para esconder |
-   | `cta` | Título, texto e botão final, mensagem pré-preenchida do WhatsApp e aviso do modo demonstração |
-   | `footer` | Linha do rodapé e nome do dono |
+   | `price` | Preço. Deixe vazio para esconder |
+   | `whatsappMessage` | Mensagem que já vem escrita no WhatsApp |
 
-3. Coloque suas fotos em `public/images/` e troque os endereços em `gallery` (por exemplo `/images/produto-1.jpg`). Fotos suas não precisam de `credit`.
+   Os links do LinkedIn e do GitHub do menu e do rodapé ficam em `profiles`, em `src/config/product.ts`.
+
+   Com mais de um item em `catalog`, o topo mostra botões para trocar de produto, e a página inteira muda junto. Para vender um produto só, deixe um item: os botões somem.
+
+3. Coloque suas fotos em `public/images/` e troque os endereços em `src/config/fotos.ts` (por exemplo `/images/produto-1.jpg`). Fotos suas não precisam de `credit`.
 
 4. Crie um arquivo `.env.local` com o número do WhatsApp no formato internacional, só com dígitos, e a URL do site:
 
@@ -82,9 +98,10 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - **CTA no fim do funil.** O botão aparece depois das fotos, da ficha, dos passos da compra e das dúvidas, quando o visitante já tem o que precisa para decidir.
 - **Uma história só.** Todas as seções falam do mesmo produto, na mesma ordem em que o comprador pensa: ver, conferir, entender a compra, tirar dúvidas, chamar.
 - **Acessível.** Foco visível no teclado, conteúdo que aparece mesmo sem JavaScript, dúvidas em `details` nativo e versão sem animação para quem prefere menos movimento.
-- **Momento-assinatura.** O topo é um palco escuro. O produto sobe para o centro, sob um holofote, e uma faixa de luz em champanhe passa uma vez por ele. Quem prefere menos movimento vê o produto parado.
+- **Momento-assinatura.** O topo troca de produto. Botões Notebook, Bicicleta e Fone mudam a página inteira na hora (foto, título, galeria, ficha, números, motivos, compra, dúvidas, preço e a mensagem do WhatsApp), mostrando sem texto que a página serve para qualquer produto. Sem interação, os produtos se revezam a cada 5 segundos enquanto o topo está na tela, com uma barra fina marcando o tempo; o mouse sobre o topo pausa, o revezamento para de vez quando a pessoa rola a página, e quem prefere menos movimento não vê o revezamento. As setas do teclado também trocam o produto.
+- **Fotos tratadas.** As fotos do topo passam por um filtro que tira parte da cor e puxa para um tom quente, para conversar com a paleta grafite.
 - **Template à vista.** Logo no topo fica claro que a página é um template: o título fala da Vitrine, o produto é um exemplo fictício e o preço aparece marcado como exemplo.
-- **Prova visual antes de texto.** A galeria vem logo após o hero, numa faixa horizontal com encaixe por foto.
+- **Prova visual antes de texto.** A galeria vem logo após o hero, numa faixa horizontal que se move sozinha no computador e se arrasta com o dedo no celular.
 - **Conteúdo separado do layout.** Os componentes só leem a configuração, então trocar de produto não exige mexer em JSX.
 - **Paleta grafite e champanhe.** Fundo quase preto, texto em branco quente e um único tom de destaque, champanhe, usado com parcimônia.
 - **Tipografia com hierarquia.** Inter Tight nos títulos e Inter no texto, numa escala fixa (título, subtítulo, texto, número) definida em `globals.css` (`.t-display`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-label`, `.t-num`). Sem rótulos pequenos acima dos títulos: cada seção abre direto no título.
@@ -94,12 +111,15 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - Layout responsivo, pensado primeiro para o celular
 - Configuração única e tipada em TypeScript
 - Preço opcional e modo demonstração automático
-- Topo em palco com holofote e faixa de luz feitos só com CSS, sem biblioteca
-- Galeria com `next/image` em faixa horizontal
+- Topo com troca de produto (React e CSS, sem biblioteca), acessível por teclado como grupo de opções
+- Três idiomas: português (base), inglês e espanhol. Cada um tem o próprio endereço (`/`, `/en` e `/es`), com título e descrição traduzidos para o Google. Trocar no menu não recarrega a página; na primeira visita, o site abre no idioma do navegador, e depois vale a última escolha
+- Galeria que, no computador, desliza sozinha e devagar de um lado ao outro e volta, com as bordas em degradê e pausa no mouse; no celular, faixa para arrastar com o dedo
+- Ícones do LinkedIn e do GitHub do autor no menu e no rodapé
+- Fotos com `next/image` no tamanho certo para cada tela, em AVIF ou WebP
 - Títulos que sobem palavra por palavra ao entrar na tela, com um brilho que passa uma vez pelo destaque em champanhe (CSS e IntersectionObserver, sem biblioteca)
 - Entradas suaves das seções ao rolar a página
 - SEO gerado a partir da configuração: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `WebSite` (JSON-LD)
-- Web App Manifest com ícone e cor de tema
+- Ícone próprio da Vitrine (V champanhe sobre grafite) na aba e no Web App Manifest
 - Headers de segurança: Content-Security-Policy (liberando só `wa.me` e os scripts da Vercel), X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy
 - Vercel Analytics para as visitas e o evento `whatsapp_click` para os cliques no botão
 
@@ -117,15 +137,27 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 ```text
 src/
   config/
-    product.ts       # todo o conteúdo da página e o número via env
+    product.ts       # tipos, idiomas, perfis do autor e o número via env
+    content.ts       # junta os três idiomas
+    fotos.ts         # fotos dos produtos, iguais nos três idiomas
+    textos/
+      pt.ts          # português (base)
+      en.ts          # inglês
+      es.ts          # espanhol
   app/
     layout.tsx       # metadata, fontes e Analytics
-    page.tsx         # ordem das seções e JSON-LD
+    page.tsx         # português
+    en/page.tsx      # inglês, com título e descrição traduzidos
+    es/page.tsx      # espanhol, com título e descrição traduzidos
     manifest.ts
     robots.ts
     sitemap.ts
   components/
-    Hero.tsx         # topo em palco com o produto de exemplo
+    HomePage.tsx     # ordem das seções e JSON-LD, num dos três idiomas
+    Hero.tsx         # topo com troca de produto
+    LanguageSwitch.tsx # troca de idioma no menu
+    Social.tsx       # ícones do LinkedIn e do GitHub
+    ProductContext.tsx # idioma e produto escolhidos, lidos por todas as seções
     HeroActions.tsx  # botões do topo
     AnimatedTitle.tsx # títulos que sobem palavra por palavra
     WhatsAppButton.tsx # botão de contato e modo demonstração
@@ -172,6 +204,12 @@ As fotos de exemplo são do [Unsplash](https://unsplash.com/license), de uso liv
 - [Jayasahan Hansana](https://unsplash.com/photos/_0y9JEOz_rg): notebook aberto sobre fundo escuro
 - [Ján Vlačuha](https://unsplash.com/photos/7cSLfi5mWOA): notebook entreaberto com o teclado aceso (foto do topo)
 - [Ales Nesetril](https://unsplash.com/photos/Im7lZjxeLhg): notebook entreaberto com a tela acesa
+- [Mikkel Bech](https://unsplash.com/photos/yjAFnkLtKY0): bicicleta de estrada preta (topo)
+- [Frank Septillion](https://unsplash.com/photos/Qrspubmx6kE): fone de ouvido prateado (topo)
+- [Alessio Soggetti](https://unsplash.com/photos/JQGGf6OuIdQ): guidão da bicicleta
+- [Fidel Fernando](https://unsplash.com/photos/ppe3kHC1RsE): corrente e cassete da bicicleta
+- [Sebastian Banasiewcz](https://unsplash.com/photos/oXXc-s5nNy8): fone preto de frente
+- [Jason Leung](https://unsplash.com/photos/xR4JHzr69Og): fone preto sem fio
 - [Andras Vas](https://unsplash.com/photos/Bd7gNnWJBkU): detalhe do teclado e do touchpad
 - [Agung Raharja](https://unsplash.com/photos/urbSCgUxfQ0): notebook quase fechado
 

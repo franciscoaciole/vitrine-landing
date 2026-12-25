@@ -1,13 +1,16 @@
 // src/components/Highlights.tsx
-import { product } from "@/config/product";
+"use client";
+
+import { useItem, useSite } from "@/components/ProductContext";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 
 export default function Highlights() {
-  const { subtitle, items } = product.highlights;
+  const { subtitle } = useSite().highlights;
+  const items = useItem().highlights;
 
   return (
-    <section className="py-24 md:py-32 border-t border-line">
+    <section className="py-16 md:py-32 border-t border-line">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle title={subtitle} />
 

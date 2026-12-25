@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter_Tight, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/data/site";
-import { product } from "@/config/product";
+import { site } from "@/config/content";
 import "./globals.css";
 
 // Títulos: Inter Tight. Texto e rótulos: Inter.
@@ -17,37 +17,39 @@ const body = Inter({
   subsets: ["latin"],
 });
 
-const ogImage = product.gallery[0]?.src;
+const ogPhoto = site.catalog[0]?.gallery[0];
+const ogImage = ogPhoto?.src;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
+    languages: { "pt-BR": "/", en: "/en", es: "/es" },
   },
-  title: product.seo.title,
-  description: product.seo.description,
-  keywords: product.seo.keywords,
-  applicationName: product.seo.siteName,
-  authors: [{ name: product.footer.owner }],
-  creator: product.footer.owner,
+  title: site.seo.title,
+  description: site.seo.description,
+  keywords: site.seo.keywords,
+  applicationName: site.seo.siteName,
+  authors: [{ name: site.footer.owner }],
+  creator: site.footer.owner,
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
     apple: "/icon.svg",
   },
   openGraph: {
-    title: product.seo.title,
-    description: product.seo.description,
+    title: site.seo.title,
+    description: site.seo.description,
     type: "website",
     locale: "pt_BR",
-    siteName: product.seo.siteName,
+    siteName: site.seo.siteName,
     url: SITE_URL,
-    images: ogImage ? [{ url: ogImage, alt: product.gallery[0].alt }] : [],
+    images: ogImage ? [{ url: ogImage, alt: ogPhoto!.alt }] : [],
   },
   twitter: {
     card: "summary_large_image",
-    title: product.seo.title,
-    description: product.seo.description,
+    title: site.seo.title,
+    description: site.seo.description,
     images: ogImage ? [ogImage] : [],
   },
   robots: {
@@ -68,7 +70,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         {/* Marca que o JavaScript está ativo: só então os títulos começam escondidos */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');var m=location.pathname.match(/^\\/(en|es)(\\/|$)/);if(m)document.documentElement.lang=m[1]" }} />
         {children}
         <Analytics />
       </body>
