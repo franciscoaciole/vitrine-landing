@@ -177,7 +177,7 @@ src/
     page.tsx         # português
     en/page.tsx      # inglês, com título e descrição traduzidos
     es/page.tsx      # espanhol, com título e descrição traduzidos
-    opengraph-image.tsx # imagem de compartilhamento, gerada no build
+    opengraph-image.tsx # imagem de compartilhamento, gerada no build, uma por idioma
     manifest.ts
     robots.ts
     sitemap.ts

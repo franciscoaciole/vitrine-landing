@@ -14,9 +14,12 @@ export const metadata: Metadata = {
     title: site.seo.title,
     description: site.seo.description,
     url: "/es",
-    locale: "es_ES",
+    type: "website",
+    siteName: site.seo.siteName,
+    locale: "es_LA",
   },
   twitter: {
+    card: "summary_large_image",
     title: site.seo.title,
     description: site.seo.description,
   },

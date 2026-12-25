@@ -4,13 +4,13 @@ import type { Differential, FaqItem, SiteConfig, Step } from "@/config/product";
 import { comFotos, fotos } from "@/config/fotos";
 
 const stepChat: Step = {
-  title: "Message on WhatsApp",
+  title: "Send a WhatsApp message",
   description: "The button opens the chat with the message already written. Just hit send.",
 };
 
 const stepDeal: Step = {
   title: "Agree on payment and delivery",
-  description: "Pix, card or cash. Delivery or pickup in person, whichever suits you.",
+  description: "Pix, card or cash. Delivery or in-person pickup, whichever suits you.",
 };
 
 const faqPayment: FaqItem = {
@@ -20,7 +20,7 @@ const faqPayment: FaqItem = {
 
 const faqDelivery: FaqItem = {
   question: "Do you deliver?",
-  answer: "Yes. Delivery or pickup in person is arranged on WhatsApp, depending on your city.",
+  answer: "Yes. Delivery or in-person pickup is arranged on WhatsApp, depending on your city.",
 };
 
 const directContact: Differential = {
@@ -38,7 +38,7 @@ export const en: SiteConfig = {
   },
   shortName: "Vitrine",
   hero: {
-    perks: ["Next.js and Tailwind", "WhatsApp button with a ready message", "Everything in one config file"],
+    perks: ["Next.js and Tailwind", "WhatsApp button with a ready-made message", "Everything in one config file"],
     repoUrl: "https://github.com/franciscoaciole/vitrine-landing",
     headlineRest: "on a page that sells on WhatsApp.",
     subheadline:
@@ -55,7 +55,7 @@ export const en: SiteConfig = {
   priceNote: "Example price. Nothing is sold on this page.",
   cta: {
     title: "Like it? Just say hi.",
-    text: "The chat opens with the message ready. Ask your questions and agree on payment and delivery straight with the seller.",
+    text: "The chat opens with the message already written. Ask your questions and agree on payment and delivery directly with the seller.",
     buttonText: "Talk to the seller",
     demoNotice: "Demo version: WhatsApp contact is turned off on this page.",
   },
@@ -83,7 +83,7 @@ export const en: SiteConfig = {
     gallery: {
       title: "Take a close look,",
       accent: "no filters.",
-      intro: "Real photos of the product, just as it will reach you.",
+      intro: "Real photos of the product, just as you'll receive it.",
       stripAria: "Product photos",
       prev: "Previous photo",
       next: "Next photo",
@@ -91,7 +91,7 @@ export const en: SiteConfig = {
       creditsSuffix: "on Unsplash.",
     },
     specs: { title: "Everything that matters,", accent: "in detail.", intro: "Full specs, no fine print." },
-    differentials: { title: "Four reasons", accent: "to take it home." },
+    differentials: { title: "Four reasons", accent: "to buy." },
     faqIntro: "If yours isn't here, just ask on WhatsApp.",
     ctaPerks: ["Replies on WhatsApp", "No sign-up", "Payment agreed directly"],
     whatsappAria: "on WhatsApp",
@@ -115,7 +115,7 @@ export const en: SiteConfig = {
             { label: "Processor", value: "8 cores" },
             { label: "Memory", value: "16 GB" },
             { label: "Storage", value: "512 GB NVMe SSD" },
-            { label: "System", value: "Windows 11" },
+            { label: "Operating system", value: "Windows 11" },
           ],
         },
         {
@@ -135,25 +135,25 @@ export const en: SiteConfig = {
         { value: "16 GB", label: "Memory", detail: "plenty of tabs and apps open" },
       ],
       differentials: [
-        { title: "New, with invoice", description: "Sealed, with invoice and a 12-month manufacturer warranty." },
-        { title: "Truly light", description: "An aluminum body at 1.3 kg, made for carrying every day." },
-        { title: "A screen that shows", description: "2.8K at 120 Hz makes text, photos and video sharper and smoother." },
+        { title: "New, with an invoice", description: "Sealed, with an invoice and a 12-month manufacturer's warranty." },
+        { title: "Truly light", description: "A 1.3 kg aluminum body, made to be carried every day." },
+        { title: "A screen that stands out", description: "2.8K resolution at 120 Hz makes text, photos and video sharper and smoother." },
         directContact,
       ],
       steps: [
         stepChat,
-        { title: "Ask your questions", description: "Ask for more photos, a video of the laptop running or any detail you need." },
+        { title: "Ask your questions", description: "Ask for more photos, a video of the laptop running or any other details you need." },
         stepDeal,
       ],
       inTheBox: ["Órbita Air 14", "65 W USB-C charger", "USB-C to USB-C cable", "Invoice and manual"],
       faq: [
-        { question: "Is the laptop new?", answer: "Yes, brand new and sealed, with invoice. If you like, the box is opened in front of you on delivery." },
-        { question: "Is there a warranty?", answer: "Yes, a 12-month manufacturer warranty from the invoice date." },
+        { question: "Is the laptop new?", answer: "Yes, brand new and sealed, with an invoice. If you like, the box is opened in front of you on delivery." },
+        { question: "Is there a warranty?", answer: "Yes, a 12-month manufacturer's warranty from the invoice date." },
         faqPayment,
         faqDelivery,
-        { question: "Is it good for gaming?", answer: "It runs light and competitive games well. Heavy games on high graphics aren't what it's made for." },
+        { question: "Is it good for gaming?", answer: "It runs light and competitive games well. Demanding games on high settings aren't what it's made for." },
       ],
-      price: "R$ 4.999",
+      price: "R$ 4,999",
       whatsappMessage: "Hi! I saw the Órbita Air 14 page and would like more information.",
     },
 
@@ -180,7 +180,7 @@ export const en: SiteConfig = {
         {
           category: "Drivetrain and wheels",
           items: [
-            { label: "Gears", value: "2x11 speed" },
+            { label: "Gears", value: "2x11-speed" },
             { label: "Brakes", value: "Hydraulic disc" },
             { label: "Wheels", value: "50 mm profile" },
             { label: "Tires", value: "700x28c" },
@@ -188,13 +188,13 @@ export const en: SiteConfig = {
         },
       ],
       highlights: [
-        { value: "7.8 kg", label: "Weight", detail: "light to climb and to carry" },
-        { value: "22", label: "Gears", detail: "for the climb and the flats" },
+        { value: "7.8 kg", label: "Weight", detail: "light on climbs and easy to carry" },
+        { value: "22", label: "Gears", detail: "for climbs and flats" },
         { value: "50 mm", label: "Wheels", detail: "a profile that cuts the wind" },
         { value: "Disc", label: "Brakes", detail: "stops well even in the rain" },
       ],
       differentials: [
-        { title: "New, with invoice", description: "Assembled, tuned, with invoice and a 12-month frame warranty." },
+        { title: "New, with an invoice", description: "Assembled and tuned, with an invoice and a 12-month frame warranty." },
         { title: "Carbon all over", description: "A carbon frame and fork keep the bike light and steady in corners." },
         { title: "Brakes you can trust", description: "Hydraulic discs stop the same in the dry and the wet, with a light touch." },
         directContact,
@@ -206,13 +206,13 @@ export const en: SiteConfig = {
       ],
       inTheBox: ["Trilho R1, assembled", "Basic tool kit", "Front and rear reflectors", "Invoice and manual"],
       faq: [
-        { question: "Is the bike new?", answer: "Yes, brand new, assembled and tuned before delivery, with invoice." },
+        { question: "Is the bike new?", answer: "Yes, brand new, assembled and tuned before delivery, with an invoice." },
         { question: "Which size should I pick?", answer: "It depends on your height. Send it on WhatsApp and the seller will suggest 52, 54 or 56." },
         { question: "Is there a warranty?", answer: "Yes, a 12-month frame warranty from the invoice date." },
         faqPayment,
         faqDelivery,
       ],
-      price: "R$ 8.490",
+      price: "R$ 8,490",
       whatsappMessage: "Hi! I saw the Trilho R1 page and would like more information.",
     },
 
@@ -253,25 +253,25 @@ export const en: SiteConfig = {
         { value: "4", label: "Microphones", detail: "a clear voice on calls" },
       ],
       differentials: [
-        { title: "New, with invoice", description: "Sealed, with invoice and a 12-month manufacturer warranty." },
-        { title: "Quiet when you need it", description: "Noise canceling takes away the noise of the bus, the plane and the office." },
-        { title: "Battery for the week", description: "Up to 30 hours of music, and 10 minutes plugged in give 3 more." },
+        { title: "New, with an invoice", description: "Sealed, with an invoice and a 12-month manufacturer's warranty." },
+        { title: "Quiet when you need it", description: "Noise canceling cuts out the noise of the bus, the plane and the office." },
+        { title: "Battery for the week", description: "Up to 30 hours of music, and 10 minutes plugged in give you 3 more." },
         directContact,
       ],
       steps: [
         stepChat,
-        { title: "Ask your questions", description: "Ask for more photos, a video of the headphones or any detail you need." },
+        { title: "Ask your questions", description: "Ask for more photos, a video of the headphones or any other details you need." },
         stepDeal,
       ],
       inTheBox: ["Eco 700", "Hard case", "USB-C cable", "1.2 m 3.5 mm cable", "Invoice and manual"],
       faq: [
-        { question: "Are the headphones new?", answer: "Yes, brand new and sealed, with invoice." },
-        { question: "Do they work with any phone?", answer: "Yes. They connect by Bluetooth to Android, iPhone and computers, and also by the 3.5 mm cable." },
-        { question: "Is there a warranty?", answer: "Yes, a 12-month manufacturer warranty from the invoice date." },
+        { question: "Are the headphones new?", answer: "Yes, brand new and sealed, with an invoice." },
+        { question: "Do they work with any phone?", answer: "Yes. They connect via Bluetooth to Android, iPhone and computers, and also with the 3.5 mm cable." },
+        { question: "Is there a warranty?", answer: "Yes, a 12-month manufacturer's warranty from the invoice date." },
         faqPayment,
         faqDelivery,
       ],
-      price: "R$ 1.290",
+      price: "R$ 1,290",
       whatsappMessage: "Hi! I saw the Eco 700 page and would like more information.",
     },
   ],

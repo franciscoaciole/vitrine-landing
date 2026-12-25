@@ -10,7 +10,7 @@ const stepChat: Step = {
 
 const stepDeal: Step = {
   title: "Acuerda el pago y la entrega",
-  description: "Pix, tarjeta o efectivo. Envío acordado o retiro en mano.",
+  description: "Pix, tarjeta o efectivo. Envío a convenir o retiro en persona.",
 };
 
 const faqPayment: FaqItem = {
@@ -20,7 +20,7 @@ const faqPayment: FaqItem = {
 
 const faqDelivery: FaqItem = {
   question: "¿Hacen envíos?",
-  answer: "Sí. El envío o el retiro en mano se acuerda por WhatsApp, según tu ciudad.",
+  answer: "Sí. El envío o el retiro en persona se acuerda por WhatsApp, según tu ciudad.",
 };
 
 const directContact: Differential = {
@@ -42,20 +42,20 @@ export const es: SiteConfig = {
     repoUrl: "https://github.com/franciscoaciole/vitrine-landing",
     headlineRest: "en una página que vende por WhatsApp.",
     subheadline:
-      "Vitrine es una plantilla de landing page en Next.js. Cambia un archivo y las fotos, y la página está lista para tu producto. Elige un ejemplo y baja.",
+      "Vitrine es una plantilla de landing page en Next.js. Cambia un archivo y las fotos, y la página está lista para tu producto. Elige un ejemplo y desliza hacia abajo.",
   },
   highlights: { subtitle: "Lo que marca la diferencia en el día a día." },
   purchase: {
     title: "Comprar es",
     accent: "una conversación.",
-    intro: "Sin carrito y sin registro. Hablas directo con quien vende y acuerdas todo por WhatsApp.",
+    intro: "Sin carrito y sin registro. Hablas directamente con quien vende y acuerdas todo por WhatsApp.",
     boxTitle: "En la caja",
   },
   faq: { title: "Preguntas", accent: "frecuentes." },
   priceNote: "Precio de ejemplo. En esta página no se vende nada.",
   cta: {
     title: "¿Te gustó? Escríbenos.",
-    text: "La conversación se abre con el mensaje listo. Resuelves tus dudas y acuerdas el pago y la entrega directo con quien vende.",
+    text: "La conversación se abre con el mensaje listo. Resuelves tus dudas y acuerdas el pago y la entrega directamente con quien vende.",
     buttonText: "Hablar con el vendedor",
     demoNotice: "Versión de demostración: el contacto por WhatsApp está desactivado en esta página.",
   },
@@ -91,9 +91,9 @@ export const es: SiteConfig = {
       creditsSuffix: "en Unsplash.",
     },
     specs: { title: "Todo lo que importa,", accent: "en detalle.", intro: "Ficha completa, sin letra pequeña." },
-    differentials: { title: "Cuatro motivos", accent: "para llevarlo." },
+    differentials: { title: "Cuatro motivos", accent: "para comprar." },
     faqIntro: "Si la tuya no está aquí, pregunta por WhatsApp.",
-    ctaPerks: ["Respuesta por WhatsApp", "Sin registro", "Pago acordado directo"],
+    ctaPerks: ["Respuesta por WhatsApp", "Sin registro", "Pago acordado directamente"],
     whatsappAria: "por WhatsApp",
   },
   catalog: [
@@ -105,7 +105,7 @@ export const es: SiteConfig = {
       ...comFotos(fotos.notebook, "Portátil entreabierto con el teclado encendido, sobre fondo oscuro", [
         "Portátil abierto sobre fondo oscuro",
         "Portátil entreabierto con la pantalla encendida",
-        "Detalle del teclado y del touchpad",
+        "Detalle del teclado y del panel táctil",
         "Portátil casi cerrado, visto de lado",
       ]),
       specs: [
@@ -131,13 +131,13 @@ export const es: SiteConfig = {
       highlights: [
         { value: "12 h", label: "Batería", detail: "uso mixto de navegación y video" },
         { value: "1,3 kg", label: "Peso", detail: "cabe en cualquier mochila" },
-        { value: "120 Hz", label: "Pantalla", detail: "desplazamiento y animaciones fluidas" },
+        { value: "120 Hz", label: "Pantalla", detail: "desplazamiento y animaciones fluidos" },
         { value: "16 GB", label: "Memoria", detail: "muchas pestañas y apps abiertas" },
       ],
       differentials: [
         { title: "Nuevo y con factura", description: "Sellado, con factura y 12 meses de garantía del fabricante." },
         { title: "Liviano de verdad", description: "Cuerpo de aluminio de 1,3 kg, pensado para llevarlo todos los días." },
-        { title: "Una pantalla que se nota", description: "Resolución 2.8K y 120 Hz dejan texto, fotos y video más nítidos y fluidos." },
+        { title: "Una pantalla que se nota", description: "La resolución 2.8K y los 120 Hz hacen que el texto, las fotos y el video se vean más nítidos y fluidos." },
         directContact,
       ],
       steps: [
@@ -147,14 +147,14 @@ export const es: SiteConfig = {
       ],
       inTheBox: ["Órbita Air 14", "Cargador USB-C de 65 W", "Cable USB-C a USB-C", "Factura y manual"],
       faq: [
-        { question: "¿El portátil es nuevo?", answer: "Sí, nuevo y sellado, con factura. Si prefieres, la caja se abre frente a ti en la entrega." },
+        { question: "¿El portátil es nuevo?", answer: "Sí, nuevo y sellado, con factura. Si lo prefieres, la caja se abre frente a ti al momento de la entrega." },
         { question: "¿Tiene garantía?", answer: "Tiene la garantía de 12 meses del fabricante, desde la fecha de la factura." },
         faqPayment,
         faqDelivery,
-        { question: "¿Sirve para juegos?", answer: "Corre bien juegos livianos y competitivos. Los juegos pesados con gráficos altos no son lo suyo." },
+        { question: "¿Sirve para juegos?", answer: "Ejecuta bien juegos livianos y competitivos. Los juegos exigentes con gráficos altos no son lo suyo." },
       ],
       price: "R$ 4.999",
-      whatsappMessage: "¡Hola! Vi la página del Órbita Air 14 y me gustaría más información.",
+      whatsappMessage: "¡Hola! Vi la página del Órbita Air 14 y me gustaría recibir más información.",
     },
 
     // ---------- Bicicleta ----------
@@ -164,7 +164,7 @@ export const es: SiteConfig = {
       example: "Ejemplo: Trilho R1, una bicicleta ficticia",
       ...comFotos(fotos.bicicleta, "Bicicleta de ruta negra mate, de lado, sobre fondo gris oscuro", [
         "La bicicleta entera, de lado",
-        "Manillar con cinta gris, visto de frente",
+        "Manubrio con cinta gris, visto de frente",
         "Detalle de la cadena y del cassette trasero",
       ]),
       specs: [
@@ -189,12 +189,12 @@ export const es: SiteConfig = {
       ],
       highlights: [
         { value: "7,8 kg", label: "Peso", detail: "liviana para subir y para cargar" },
-        { value: "22", label: "Cambios", detail: "para la subida y para el llano" },
+        { value: "22", label: "Velocidades", detail: "para la subida y para el llano" },
         { value: "50 mm", label: "Ruedas", detail: "un perfil que corta el viento" },
         { value: "Disco", label: "Freno", detail: "frena bien incluso con lluvia" },
       ],
       differentials: [
-        { title: "Nueva y con factura", description: "Armada, revisada, con factura y 12 meses de garantía en el cuadro." },
+        { title: "Nueva y con factura", description: "Armada y revisada, con factura y 12 meses de garantía en el cuadro." },
         { title: "Carbono de punta a punta", description: "Cuadro y horquilla de carbono la hacen liviana y firme en las curvas." },
         { title: "Frenos que dan confianza", description: "El disco hidráulico frena igual en seco y en mojado, con poca fuerza en la mano." },
         directContact,
@@ -207,13 +207,13 @@ export const es: SiteConfig = {
       inTheBox: ["Trilho R1 armada", "Kit básico de herramientas", "Reflectores delantero y trasero", "Factura y manual"],
       faq: [
         { question: "¿La bicicleta es nueva?", answer: "Sí, nueva, armada y revisada antes de la entrega, con factura." },
-        { question: "¿Qué talla elijo?", answer: "Depende de tu altura. Envíala por WhatsApp y el vendedor te indica entre 52, 54 y 56." },
+        { question: "¿Qué talla elijo?", answer: "Depende de tu altura. Envíala por WhatsApp y el vendedor te recomienda la 52, la 54 o la 56." },
         { question: "¿Tiene garantía?", answer: "Tiene 12 meses de garantía en el cuadro, desde la fecha de la factura." },
         faqPayment,
         faqDelivery,
       ],
       price: "R$ 8.490",
-      whatsappMessage: "¡Hola! Vi la página de la Trilho R1 y me gustaría más información.",
+      whatsappMessage: "¡Hola! Vi la página de la Trilho R1 y me gustaría recibir más información.",
     },
 
     // ---------- Auriculares ----------
@@ -254,8 +254,8 @@ export const es: SiteConfig = {
       ],
       differentials: [
         { title: "Nuevos y con factura", description: "Sellados, con factura y 12 meses de garantía del fabricante." },
-        { title: "Silencio cuando lo necesitas", description: "La cancelación de ruido quita el ruido del bus, del avión y de la oficina." },
-        { title: "Batería para la semana", description: "Hasta 30 horas de música, y 10 minutos enchufados dan 3 más." },
+        { title: "Silencio cuando lo necesitas", description: "La cancelación de ruido reduce el sonido del bus, del avión y de la oficina." },
+        { title: "Batería para la semana", description: "Hasta 30 horas de música, y 10 minutos de carga dan 3 más." },
         directContact,
       ],
       steps: [
@@ -272,7 +272,7 @@ export const es: SiteConfig = {
         faqDelivery,
       ],
       price: "R$ 1.290",
-      whatsappMessage: "¡Hola! Vi la página de los Eco 700 y me gustaría más información.",
+      whatsappMessage: "¡Hola! Vi la página de los Eco 700 y me gustaría recibir más información.",
     },
   ],
 };
