@@ -119,6 +119,8 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - Títulos que sobem palavra por palavra ao entrar na tela, com um brilho que passa uma vez pelo destaque em champanhe (CSS e IntersectionObserver, sem biblioteca)
 - Entradas suaves das seções ao rolar a página
 - SEO gerado a partir da configuração: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `WebSite` (JSON-LD)
+- Título do topo com hierarquia no celular: o produto em destaque e a frase em duas linhas equilibradas
+- Botões do topo do mesmo tamanho, o principal destacado só pela cor
 - Ícone próprio da Vitrine (V champanhe sobre grafite) na aba e no Web App Manifest
 - Headers de segurança: Content-Security-Policy (liberando só `wa.me` e os scripts da Vercel), X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy
 - Vercel Analytics para as visitas e o evento `whatsapp_click` para os cliques no botão
