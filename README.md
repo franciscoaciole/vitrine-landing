@@ -6,6 +6,13 @@ Vitrine é um template de landing page para vender um produto e levar o visitant
 
 A versão publicada usa um produto de exemplo com fotos do Unsplash, e o botão roda em modo demonstração.
 
+[![CI](https://github.com/franciscoaciole/vitrine-landing/actions/workflows/ci.yml/badge.svg)](https://github.com/franciscoaciole/vitrine-landing/actions/workflows/ci.yml)
+
+| Computador | Celular |
+| --- | --- |
+| ![Topo da Vitrine no computador, com a bicicleta de exemplo](docs/computador-topo.jpg) | ![Topo da Vitrine no celular, em inglês](docs/celular-topo.jpg) |
+| ![Galeria que desliza sozinha, com legendas](docs/computador-galeria.jpg) | ![Imagem de compartilhamento da Vitrine](docs/compartilhamento.png) |
+
 ## O problema
 
 Anúncio de marketplace tem espaço curto, foto comprimida e texto sem formatação. Quem compra quer ver o produto de perto, conferir cada detalhe e entender o valor antes de chamar o vendedor. Montar uma página boa para cada produto, do zero, toma tempo.
@@ -118,12 +125,30 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - Fotos com `next/image` no tamanho certo para cada tela, em AVIF ou WebP, com qualidade alta e folga para telas de alta densidade
 - Títulos que sobem palavra por palavra ao entrar na tela, com um brilho que passa uma vez pelo destaque em champanhe (CSS e IntersectionObserver, sem biblioteca)
 - Entradas suaves das seções ao rolar a página
-- SEO gerado a partir da configuração: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `WebSite` (JSON-LD)
+- SEO gerado a partir da configuração: metadata, Open Graph com imagem própria gerada no build (`next/og`, com a fonte do site), Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `WebSite` (JSON-LD)
 - Título do topo com hierarquia no celular: o produto em destaque e a frase em duas linhas equilibradas
 - Botões do topo do mesmo tamanho, o principal destacado só pela cor
 - Ícone próprio da Vitrine (V champanhe sobre grafite) na aba e no Web App Manifest
 - Headers de segurança: Content-Security-Policy (liberando só `wa.me` e os scripts da Vercel), X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy
 - Vercel Analytics para as visitas e o evento `whatsapp_click` para os cliques no botão
+
+## Qualidade
+
+| Verificação | Resultado |
+| --- | --- |
+| Lighthouse, acessibilidade | 100 no celular e no computador |
+| Lighthouse, SEO | 100 no celular e no computador |
+| Testes automáticos | 14 testes com Vitest |
+| Integração contínua | GitHub Actions roda lint, tipos, testes e build a cada push |
+
+O Lighthouse foi rodado no build de produção (`npm run build` e `npm run start`).
+
+Os testes cobrem o que mais quebra quando alguém edita o template:
+
+- **Idiomas iguais:** inglês e espanhol têm exatamente a mesma estrutura do português, campo por campo, e usam as mesmas fotos.
+- **Produtos completos:** cada produto tem pelo menos 3 fotos, ficha, dúvidas, texto alternativo e crédito em todas as fotos.
+- **Privacidade:** nenhum texto do site traz número de telefone ou link direto do WhatsApp.
+- **Idioma da primeira visita:** a escolha pelo endereço e pela língua do navegador (`src/lib/idioma.ts`).
 
 ## Stack
 
@@ -132,6 +157,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - TypeScript
 - Tailwind CSS 4
 - Vercel Analytics
+- Vitest e GitHub Actions
 - Deploy na Vercel
 
 ## Estrutura
@@ -151,6 +177,7 @@ src/
     page.tsx         # português
     en/page.tsx      # inglês, com título e descrição traduzidos
     es/page.tsx      # espanhol, com título e descrição traduzidos
+    opengraph-image.tsx # imagem de compartilhamento, gerada no build
     manifest.ts
     robots.ts
     sitemap.ts
@@ -174,8 +201,12 @@ src/
     Faq.tsx          # dúvidas frequentes (details/summary, sem JavaScript)
     FinalCTA.tsx     # preço e botão de conversão para o WhatsApp
     Footer.tsx
+  lib/
+    idioma.ts        # regras do idioma (endereço e primeira visita), testadas
   data/
     site.ts          # URL do site
+tests/               # testes com Vitest
+docs/                # prints do README
 public/
   images/            # coloque aqui as fotos do seu produto
 next.config.ts       # headers de segurança e domínio de imagens do Unsplash
@@ -189,6 +220,8 @@ next.config.ts       # headers de segurança e domínio de imagens do Unsplash
 | `npm run build` | Build de produção |
 | `npm run start` | Sobe a build de produção localmente |
 | `npm run lint` | Checagem de lint |
+| `npm run typecheck` | Checagem de tipos do TypeScript |
+| `npm test` | Testes automáticos com Vitest |
 
 ## Deploy
 

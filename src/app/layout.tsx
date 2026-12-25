@@ -17,9 +17,6 @@ const body = Inter({
   subsets: ["latin"],
 });
 
-const ogPhoto = site.catalog[0]?.gallery[0];
-const ogImage = ogPhoto?.src;
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: {
@@ -44,13 +41,11 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     siteName: site.seo.siteName,
     url: SITE_URL,
-    images: ogImage ? [{ url: ogImage, alt: ogPhoto!.alt }] : [],
   },
   twitter: {
     card: "summary_large_image",
     title: site.seo.title,
     description: site.seo.description,
-    images: ogImage ? [ogImage] : [],
   },
   robots: {
     index: true,
