@@ -171,9 +171,9 @@ export default function Hero() {
         </figcaption>
       </figure>
 
-      <ul className="relative mt-10 flex flex-wrap justify-center gap-2 text-sm">
+      <ul className="relative mx-auto mt-8 flex max-w-[22rem] flex-wrap justify-center gap-1.5 text-[0.8125rem] sm:max-w-none md:mt-10 md:gap-2 md:text-sm">
         {hero.perks.map((perk) => (
-          <li key={perk} className="glass rounded-full px-3.5 py-1.5 text-foreground/90">
+          <li key={perk} className="glass rounded-full px-3 py-1 text-foreground/90 md:px-3.5 md:py-1.5">
             {perk}
           </li>
         ))}
