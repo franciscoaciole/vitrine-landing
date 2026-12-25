@@ -71,6 +71,8 @@ export default function Documento({ lang, children }: Readonly<{ lang: Lang; chi
   return (
     <html
       lang={LANG_INFO[lang].tag}
+      // Os scripts abaixo e o da página 404 mexem no <html> antes de o React assumir
+      suppressHydrationWarning
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

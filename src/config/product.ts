@@ -95,6 +95,8 @@ export interface UiText {
   specs: { title: string; accent: string; intro: string };
   differentials: { title: string; accent: string };
   faqIntro: string;
+  /** Página 404. */
+  notFound: { pageTitle: string; title: string; accent: string; text: string; button: string; photoBy: string };
   ctaPerks: string[];
   whatsappAria: string;
 }

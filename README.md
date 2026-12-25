@@ -122,6 +122,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - Três idiomas: português (base), inglês e espanhol. Cada um tem o próprio endereço (`/`, `/en` e `/es`), com título e descrição traduzidos para o Google. Trocar no menu não recarrega a página; na primeira visita, o site abre no idioma do navegador, e depois vale a última escolha
 - Galeria em leque 3D (CSS e React, sem biblioteca) que abre ao entrar na tela e troca de foto sozinha; dá para clicar numa foto do lado, arrastar, usar os botões ou as setas do teclado, e pausar
 - Ícones do LinkedIn e do GitHub do autor no menu e no rodapé
+- Página 404 própria, nos três idiomas: um "404" no escuro, com um fone no lugar do zero, e uma luz que segue o mouse ou o dedo (CSS e React, sem biblioteca)
 - Fotos com `next/image` no tamanho certo para cada tela, em WebP, com qualidade alta e folga para telas de alta densidade
 - Títulos que sobem palavra por palavra ao entrar na tela, com um brilho que passa uma vez pelo destaque em champanhe (CSS e IntersectionObserver, sem biblioteca)
 - Entradas suaves das seções ao rolar a página
@@ -138,7 +139,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 | --- | --- |
 | Lighthouse, acessibilidade | 100 no celular e no computador |
 | Lighthouse, SEO | 100 no celular e no computador |
-| Testes automáticos | 17 testes com Vitest |
+| Testes automáticos | 28 testes com Vitest |
 | Integração contínua | GitHub Actions roda lint, tipos, testes e build a cada push |
 
 O Lighthouse foi rodado no build de produção (`npm run build` e `npm run start`).
@@ -148,7 +149,7 @@ Os testes cobrem o que mais quebra quando alguém edita o template:
 - **Idiomas iguais:** inglês e espanhol têm exatamente a mesma estrutura do português, campo por campo, e usam as mesmas fotos.
 - **Produtos completos:** cada produto tem pelo menos 3 fotos, ficha, dúvidas, texto alternativo e crédito em todas as fotos.
 - **Privacidade:** nenhum texto do site traz número de telefone ou link direto do WhatsApp.
-- **Idioma da primeira visita:** a escolha pelo endereço e pela língua do navegador (`src/lib/idioma.ts`).
+- **Idioma da primeira visita:** a escolha pelo endereço e pela língua do navegador (`src/lib/idioma.ts`), igual na página inicial e na 404.
 
 ## Stack
 
@@ -176,6 +177,7 @@ src/
     (pt)/            # português, em "/" (layout e página)
     en/              # inglês, com título e descrição traduzidos
     es/              # espanhol, com título e descrição traduzidos
+    global-not-found.tsx # página 404, uma para os três idiomas
     opengraph-image.tsx # imagem de compartilhamento, gerada no build, uma por idioma
     manifest.ts
     robots.ts
@@ -183,6 +185,7 @@ src/
   components/
     Documento.tsx    # html, fontes, metadata comum e Analytics, usado pelos três layouts
     HomePage.tsx     # ordem das seções e JSON-LD, num dos três idiomas
+    VitrineApagada.tsx # cena da página 404
     Hero.tsx         # topo com troca de produto
     LanguageSwitch.tsx # troca de idioma no menu
     Social.tsx       # ícones do LinkedIn e do GitHub

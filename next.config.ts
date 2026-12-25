@@ -47,6 +47,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Uma página 404 para o site todo (src/app/global-not-found.tsx): com um layout
+  // raiz por idioma, não há um layout único onde encaixar um not-found.tsx comum.
+  experimental: { globalNotFound: true },
   images: {
     // Só WebP: no AVIF, mesmo com qualidade 95, as fotos escuras saíam com 7 a 34 KB e perdiam detalhe.
     formats: ["image/webp"],

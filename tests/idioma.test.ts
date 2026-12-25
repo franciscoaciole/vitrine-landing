@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { langFromPathname, pickStartLang } from "@/lib/idioma";
+import { LANG_INFO } from "@/config/product";
+import { langFromPathname, pickStartLang, SCRIPT_IDIOMA_404 } from "@/lib/idioma";
 
 describe("langFromPathname", () => {
   it("lê o idioma do começo do endereço", () => {
@@ -35,5 +36,34 @@ describe("pickStartLang", () => {
   it("manda outras línguas para o inglês", () => {
     expect(pickStartLang(null, ["fr-FR", "de"])).toBe("en");
     expect(pickStartLang(null, [])).toBe("en");
+  });
+});
+
+describe("script de idioma da página 404", () => {
+  function run(pathname: string, saved: string | null, languages: string[]) {
+    const document = { documentElement: { lang: "" } };
+    new Function("location", "localStorage", "navigator", "document", SCRIPT_IDIOMA_404)(
+      { pathname },
+      { getItem: () => saved },
+      { languages },
+      document,
+    );
+    return document.documentElement.lang;
+  }
+
+  it.each(["/en/nada", "/es/nada", "/en", "/es/"])("segue o endereço em %s", (pathname) => {
+    expect(run(pathname, "pt", ["pt-BR"])).toBe(LANG_INFO[langFromPathname(pathname)].tag);
+  });
+
+  it.each([
+    ["es", ["pt-BR"]],
+    ["fr", ["pt-BR"]],
+    ["toString", ["es"]],
+    [null, ["en-US", "pt-BR"]],
+    [null, ["es-AR", "en"]],
+    [null, ["fr-FR", "de"]],
+    [null, []],
+  ])("fora de /en e /es, escolhe como a página inicial (%s, %j)", (saved, languages) => {
+    expect(run("/entrega", saved, languages)).toBe(LANG_INFO[pickStartLang(saved, languages)].tag);
   });
 });

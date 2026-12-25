@@ -1,5 +1,5 @@
 // src/lib/idioma.ts
-import { LANGS, type Lang } from "@/config/product";
+import { LANG_INFO, LANGS, type Lang } from "@/config/product";
 
 export const isLang = (value: unknown): value is Lang => LANGS.includes(value as Lang);
 
@@ -20,3 +20,24 @@ export function pickStartLang(saved: string | null, languages: readonly string[]
   if (read.includes("pt")) return "pt";
   return (read.find((item) => item === "en" || item === "es") as Lang | undefined) ?? "en";
 }
+
+/**
+ * Script da página 404, que é um HTML só para o site inteiro. Roda antes de a
+ * tela aparecer e põe no <html> o idioma do endereço ("/en/x" em inglês); em
+ * outro endereço, segue a regra de pickStartLang. O CSS mostra só esse idioma.
+ * É texto porque roda sem esperar o React; os testes conferem que ele e as
+ * funções acima dão o mesmo resultado.
+ */
+export const SCRIPT_IDIOMA_404 = `(function () {
+  var tags = ${JSON.stringify(Object.fromEntries(LANGS.map((lang) => [lang, LANG_INFO[lang].tag])))};
+  var path = location.pathname.match(/^\\/(en|es)(?:\\/|$)/);
+  var lang = path && path[1];
+  if (!lang) {
+    try { lang = localStorage.getItem("idioma"); } catch (e) {}
+    if (!Object.prototype.hasOwnProperty.call(tags, lang)) {
+      var read = (navigator.languages || []).map(function (item) { return item.slice(0, 2).toLowerCase(); });
+      lang = read.indexOf("pt") >= 0 ? "pt" : read.filter(function (item) { return item === "en" || item === "es"; })[0] || "en";
+    }
+  }
+  document.documentElement.lang = tags[lang];
+})()`;

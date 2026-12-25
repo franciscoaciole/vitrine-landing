@@ -160,6 +160,9 @@ body {
   background-clip: text;
   color: transparent;
   text-shadow: none;
+  /* Folga para a perna do g, do p e do q, que o recorte do fundo cortava */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 .anim-title.is-in .anim-shine {
@@ -320,6 +323,95 @@ body::after {
   to { transform: scaleX(1); }
 }
 
+/* ---------- Página 404: a vitrine apagada ---------- */
+/* Os três idiomas vêm no HTML; aparece só o do <html> (ver SCRIPT_IDIOMA_404) */
+.so-idioma { display: none; }
+:root:lang(pt) .so-idioma:lang(pt),
+:root:lang(en) .so-idioma:lang(en),
+:root:lang(es) .so-idioma:lang(es) { display: block; }
+
+/* Tudo é medido em em: o tamanho do 4 manda no palco inteiro */
+.apagada {
+  position: relative;
+  --respiro: 0.26em; /* distância entre a lâmpada e o 404 */
+  height: calc(var(--respiro) + 0.88em);
+  overflow: hidden;
+  font-family: var(--font-display), sans-serif;
+  font-size: min(47vw, 50svh, 34rem);
+  font-weight: 600;
+  line-height: 1;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.apagada-404 {
+  position: absolute;
+  inset: var(--respiro) 0 auto;
+  display: flex;
+  justify-content: center;
+  height: 0.8em;
+  letter-spacing: 0;
+}
+.apagada-4 {
+  line-height: 0.8em;
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent) 60%, var(--muted));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (max-aspect-ratio: 3/4) {
+  .apagada { --respiro: clamp(0.3em, 24svh - 0.2em, 0.85em); }
+}
+/* O fone faz o papel do zero; "lighten" some com o fundo preto da foto */
+.apagada-fone {
+  position: relative;
+  width: 0.72em;
+  margin: 0 -0.02em;
+  mix-blend-mode: lighten;
+}
+.apagada-fone img {
+  position: absolute;
+  max-width: none;
+  width: 1.6em;
+  height: auto;
+  left: -0.465em;
+  top: -0.17em;
+  filter: brightness(1.35) contrast(1.15) sepia(0.2);
+  -webkit-mask-image: radial-gradient(closest-side at 51% 52%, var(--foreground) 80%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 51% 52%, var(--foreground) 80%, transparent 100%);
+}
+/* O escuro é uma folha com um furo de luz; só ela e o facho se movem */
+.apagada-escuro {
+  position: absolute;
+  left: calc(50% - 6em);
+  top: calc(var(--respiro) + 0.4em - 6em);
+  width: 12em;
+  height: 12em;
+  background: radial-gradient(circle, transparent 0.24em, color-mix(in srgb, var(--background) 60%, transparent) 0.42em, color-mix(in srgb, var(--background) 93%, transparent) 0.62em);
+  transition: opacity 0.7s ease;
+}
+.apagada-facho {
+  position: absolute;
+  left: calc(50% - 1em);
+  top: 0;
+  width: 2em;
+  height: 1em;
+  transform-origin: 50% 0;
+  background: conic-gradient(from 180deg at 50% 0, rgb(var(--accent-rgb) / 0.34), rgb(var(--accent-rgb) / 0.2) 9deg, transparent 23deg 337deg, rgb(var(--accent-rgb) / 0.2) 351deg, rgb(var(--accent-rgb) / 0.34));
+  -webkit-mask-image: linear-gradient(var(--foreground) 30%, transparent);
+  mask-image: linear-gradient(var(--foreground) 30%, transparent);
+}
+.apagada-acende { animation: apagada-acende 1.5s linear both; }
+@keyframes apagada-acende {
+  0%, 18%, 30%, 46% { opacity: 0; }
+  20%, 28% { opacity: 0.6; }
+  50%, 58% { opacity: 1; }
+  62% { opacity: 0.35; }
+  70%, 100% { opacity: 1; }
+}
+/* Com o foco ou o mouse no botão, a vitrine inteira acende */
+.pagina-404:has(.acende-tudo:is(:hover, :focus-visible)) .apagada-escuro { opacity: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
@@ -335,4 +427,5 @@ body::after {
   .js .reveal { opacity: 1; transform: none; }
   .cover-card.is-front .cover-photo { scale: 1; }
   .js .anim-title:not(.is-in) .anim-inner { opacity: 1; transform: none; }
+  .apagada-escuro { opacity: 0.45; }
 }
