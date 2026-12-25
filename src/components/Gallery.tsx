@@ -6,10 +6,12 @@ import Image from "next/image";
 import { useItem, useProductChoice, useSite } from "@/components/ProductContext";
 import SectionTitle from "@/components/SectionTitle";
 
-const SPEED = 32; // pixels por segundo: devagar, para dar tempo de ver cada foto
+const SPEED = 32; // pixels por segundo no computador: devagar, para dar tempo de ver cada foto
+const MOBILE_SPEED = 22; // pixels por segundo no celular
 
 /**
- * Galeria do produto. No celular, uma faixa para arrastar com o dedo. No
+ * Galeria do produto. No celular, a faixa desliza sozinha e para quando a
+ * pessoa toca, para ela arrastar com o dedo. No
  * computador, a faixa ocupa a largura da tela e desliza sozinha, devagar,
  * de um lado para o outro e de volta, sem clique; as bordas somem num
  * degradê. O mouse em cima pausa. Quem pediu menos movimento recebe a faixa
@@ -49,9 +51,63 @@ export default function Gallery() {
     return () => observer.disconnect();
   }, [index]);
 
-  // Troca de produto: a faixa do celular volta para a primeira foto
+  // Celular: a faixa também desliza sozinha, devagar, vai e volta. Ao tocar, para e deixa
+  // arrastar com o dedo; volta a andar sozinha uns segundos depois de soltar.
   useEffect(() => {
-    trackRef.current?.scrollTo({ left: 0 });
+    const track = trackRef.current;
+    if (!track) return;
+    if (window.matchMedia("(min-width: 768px)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    track.scrollLeft = 0;
+    let pos = 0;
+    let direction = 1;
+    let holdUntil = performance.now() + 1500;
+    let visible = false;
+    let last = performance.now();
+    let frame = 0;
+    let resumeTimer = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 64) / 1000;
+      last = now;
+      const max = track.scrollWidth - track.clientWidth;
+      if (visible && now >= holdUntil && max > 0) {
+        pos += direction * MOBILE_SPEED * dt;
+        if (pos >= max) { pos = max; direction = -1; holdUntil = now + 1400; }
+        if (pos <= 0) { pos = 0; direction = 1; holdUntil = now + 1400; }
+        track.scrollLeft = pos;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      window.clearTimeout(resumeTimer);
+      holdUntil = Number.POSITIVE_INFINITY;
+    };
+    const resume = () => {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        pos = track.scrollLeft;
+        holdUntil = performance.now();
+      }, 2500);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), { threshold: 0.3 });
+    observer.observe(track);
+    track.addEventListener("touchstart", stop, { passive: true });
+    track.addEventListener("touchend", resume, { passive: true });
+    track.addEventListener("touchcancel", resume, { passive: true });
+    frame = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(resumeTimer);
+      observer.disconnect();
+      track.removeEventListener("touchstart", stop);
+      track.removeEventListener("touchend", resume);
+      track.removeEventListener("touchcancel", resume);
+    };
   }, [index]);
 
   return (
@@ -68,7 +124,7 @@ export default function Gallery() {
         <div
           ref={trackRef}
           key={index}
-          className={`flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-6 px-6 pb-6 md:w-max md:overflow-visible md:snap-none md:px-[max(3rem,calc((100vw-72rem)/2+3rem))] md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          className={`flex gap-5 overflow-x-auto scroll-px-6 px-6 pb-6 md:w-max md:overflow-visible md:px-[max(3rem,calc((100vw-72rem)/2+3rem))] md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
             motion.shift > 0 ? "gallery-glide" : ""
           }`}
           tabIndex={0}
@@ -78,7 +134,7 @@ export default function Gallery() {
             <figure
               key={`${image.src}-${copy ? "b" : "a"}`}
               aria-hidden={copy || undefined}
-              className={`relative shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-surface md:aspect-[4/3] md:w-[420px] lg:w-[520px] ${
+              className={`relative shrink-0 overflow-hidden rounded-2xl border border-line bg-surface md:aspect-[4/3] md:w-[420px] lg:w-[520px] ${
                 copy ? "hidden md:block" : ""
               } ${image.orientation === "portrait" ? "w-[70vw] aspect-[4/5]" : "w-[86vw] aspect-[16/10]"}`}
             >
