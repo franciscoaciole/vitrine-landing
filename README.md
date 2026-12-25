@@ -173,15 +173,15 @@ src/
       en.ts          # inglês
       es.ts          # espanhol
   app/
-    layout.tsx       # metadata, fontes e Analytics
-    page.tsx         # português
-    en/page.tsx      # inglês, com título e descrição traduzidos
-    es/page.tsx      # espanhol, com título e descrição traduzidos
+    (pt)/            # português, em "/" (layout e página)
+    en/              # inglês, com título e descrição traduzidos
+    es/              # espanhol, com título e descrição traduzidos
     opengraph-image.tsx # imagem de compartilhamento, gerada no build, uma por idioma
     manifest.ts
     robots.ts
     sitemap.ts
   components/
+    Documento.tsx    # html, fontes, metadata comum e Analytics, usado pelos três layouts
     HomePage.tsx     # ordem das seções e JSON-LD, num dos três idiomas
     Hero.tsx         # topo com troca de produto
     LanguageSwitch.tsx # troca de idioma no menu

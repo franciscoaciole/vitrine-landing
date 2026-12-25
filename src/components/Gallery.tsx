@@ -52,7 +52,7 @@ export default function Gallery() {
                 href={image.credit!.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-line underline-offset-4 hover:text-foreground"
+                className="inline-block py-1.5 underline decoration-line underline-offset-4 hover:text-foreground"
               >
                 {image.credit!.name}
               </a>

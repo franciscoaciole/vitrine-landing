@@ -1,9 +1,12 @@
+// src/components/Documento.tsx
 import type { Metadata } from "next";
 import { Inter_Tight, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { HREFLANG, SITE_URL } from "@/data/site";
 import { site } from "@/config/content";
-import "./globals.css";
+import { LANG_INFO, type Lang } from "@/config/product";
+import { alt, contentType, size } from "@/app/opengraph-image";
+import "@/app/globals.css";
 
 // Títulos: Inter Tight. Texto e rótulos: Inter.
 const display = Inter_Tight({
@@ -17,7 +20,12 @@ const body = Inter({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
+// A imagem de "/" fica fora da pasta (pt) para manter o endereço /opengraph-image,
+// então o Next não a liga sozinho à página. /en e /es usam as próprias.
+const imagem = { alt, type: contentType, ...size };
+
+/** Metadata comum; /en e /es trocam os textos nas próprias páginas. */
+export const metadataComum: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
@@ -41,11 +49,13 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     siteName: site.seo.siteName,
     url: SITE_URL,
+    images: { url: "/opengraph-image", ...imagem },
   },
   twitter: {
     card: "summary_large_image",
     title: site.seo.title,
     description: site.seo.description,
+    images: { url: "/twitter-image", ...imagem },
   },
   robots: {
     index: true,
@@ -53,19 +63,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/**
+ * O documento (html e body) das três páginas. Cada idioma tem o próprio layout
+ * raiz, para o HTML já sair do servidor com o lang certo.
+ */
+export default function Documento({ lang, children }: Readonly<{ lang: Lang; children: React.ReactNode }>) {
   return (
     <html
-      lang="pt-BR"
+      lang={LANG_INFO[lang].tag}
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/* Marca que o JavaScript está ativo: só então os títulos começam escondidos */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');var m=location.pathname.match(/^\\/(en|es)(\\/|$)/);if(m)document.documentElement.lang=m[1]" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {children}
         <Analytics />
       </body>

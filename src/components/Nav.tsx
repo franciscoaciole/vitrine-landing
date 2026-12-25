@@ -27,7 +27,7 @@ export default function Nav() {
           aria-label={nav.aria}
           className="glass flex items-center gap-1 rounded-full pl-4 sm:pl-5 pr-1.5 py-1.5 text-[0.9rem]"
         >
-          <a href="#topo" className="font-display font-semibold tracking-[-0.01em] mr-1 sm:mr-3">
+          <a href="#topo" className="py-1.5 font-display font-semibold tracking-[-0.01em] mr-1 sm:mr-3">
             {site.shortName}
           </a>
           <ul className="hidden lg:flex items-center gap-1 text-muted">
