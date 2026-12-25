@@ -2,7 +2,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { LANGS, LANG_INFO, type CatalogItem, type Lang, type SiteConfig } from "@/config/product";
+import { LANG_INFO, type CatalogItem, type Lang, type SiteConfig } from "@/config/product";
+import { langFromPathname, pickStartLang } from "@/lib/idioma";
 import { content } from "@/config/content";
 
 interface PageState {
@@ -20,12 +21,9 @@ const PageContext = createContext<PageState>({
 });
 
 const STORAGE_KEY = "idioma";
-const isLang = (value: unknown): value is Lang => LANGS.includes(value as Lang);
 
-/** Idioma pelo endereço: "/" português, "/en" inglês, "/es" espanhol. */
 function langFromPath(): Lang {
-  const match = window.location.pathname.match(/^\/(en|es)(?:\/|$)/);
-  return match ? (match[1] as Lang) : "pt";
+  return langFromPathname(window.location.pathname);
 }
 
 function pathFor(lang: Lang) {
@@ -47,33 +45,29 @@ export function PageProvider({ initialLang, children }: { initialLang: Lang; chi
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    // "/en" e "/es" já chegam no idioma certo pelo servidor; aqui só acertamos o título e o lang
     const fromPath = langFromPath();
     if (fromPath !== "pt") {
-      setLangState(fromPath);
       mark(fromPath);
       return;
     }
     // Buscadores e testes ficam no português, que é a página de "/"
     if (navigator.webdriver || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return;
-    let chosen: string | null = null;
+    let saved: string | null = null;
     try {
-      chosen = localStorage.getItem(STORAGE_KEY);
+      saved = localStorage.getItem(STORAGE_KEY);
     } catch {
       /* navegador sem armazenamento */
     }
-    let start: Lang = "pt";
-    if (isLang(chosen)) {
-      start = chosen;
-    } else {
-      // Quem lê português em qualquer posição fica no português; outra língua vai para o inglês
-      const read = (navigator.languages || []).map((item) => item.slice(0, 2).toLowerCase());
-      start = read.includes("pt") ? "pt" : (read.find((item) => item === "en" || item === "es") as Lang) || "en";
-    }
-    if (start !== "pt") {
+    const start = pickStartLang(saved, navigator.languages || []);
+    if (start === "pt") return;
+    // A troca acontece no quadro seguinte, depois que a página em português já foi montada
+    const frame = requestAnimationFrame(() => {
       window.history.replaceState(window.history.state, "", pathFor(start));
       setLangState(start);
       mark(start);
-    }
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {

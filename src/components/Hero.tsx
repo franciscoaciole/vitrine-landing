@@ -1,7 +1,7 @@
 // src/components/Hero.tsx
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useProductChoice, useSite } from "@/components/ProductContext";
 import HeroActions from "@/components/HeroActions";
@@ -12,19 +12,29 @@ import HeroActions from "@/components/HeroActions";
  * qualquer um. Sem interação, os produtos se revezam enquanto o topo está
  * na tela; depois de rolar ou tocar, o revezamento para.
  */
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION).matches;
+}
+
 export default function Hero() {
   const site = useSite();
   const { hero, ui } = site;
   const items = site.catalog;
   const { index: active, setIndex: setActive } = useProductChoice();
-  const [auto, setAuto] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
-  // O revezamento automático só liga para quem não pediu menos movimento
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce && items.length > 1) setAuto(true);
-  }, [items.length]);
+  // O revezamento automático só liga para quem não pediu menos movimento (no servidor, fica parado)
+  const reduceMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => true);
+  const auto = !stopped && !reduceMotion && items.length > 1;
 
   // Saiu do topo: o revezamento para de vez, para a página não mudar enquanto a pessoa lê
   useEffect(() => {
@@ -32,7 +42,7 @@ export default function Hero() {
     if (!node || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio < 0.35) setAuto(false);
+        if (entry.intersectionRatio < 0.35) setStopped(true);
       },
       { threshold: [0, 0.35] },
     );
@@ -41,7 +51,7 @@ export default function Hero() {
   }, []);
 
   function choose(index: number) {
-    setAuto(false);
+    setStopped(true);
     setActive(index);
   }
 
