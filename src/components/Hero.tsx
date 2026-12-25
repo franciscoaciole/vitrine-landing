@@ -66,7 +66,7 @@ export default function Hero() {
     <section
       id="topo"
       ref={sectionRef}
-      className="relative overflow-hidden px-6 pt-20 md:pt-28 pb-14 md:pb-16 text-center"
+      className="relative overflow-hidden px-6 pt-28 md:pt-32 pb-14 md:pb-16 text-center"
     >
       {/* Holofote vindo de cima */}
       <div
@@ -75,17 +75,24 @@ export default function Hero() {
       />
 
       <div className="relative z-10 mx-auto max-w-4xl lg:max-w-6xl">
-        <h1 className="t-display !text-[clamp(1.9rem,8.6vw,2.4rem)] sm:!text-[clamp(2.4rem,6.4vw,3.4rem)] md:!text-[clamp(3rem,5vw,4.6rem)] lg:!text-[clamp(3.2rem,4.3vw,4.1rem)]">
+        {/* Hierarquia no celular: o produto grande, a promessa menor em duas linhas equilibradas.
+            No computador as duas linhas ficam do mesmo tamanho. */}
+        <h1 className="t-display">
           <span className="sr-only">{current.lead} </span>
-          <span aria-hidden="true" className="block">
+          <span
+            aria-hidden="true"
+            className="block text-[clamp(2.25rem,10.4vw,3rem)] tracking-[-0.03em] sm:text-[3.4rem] md:text-[4.2rem] lg:text-[clamp(3.2rem,4.3vw,4.1rem)] lg:tracking-[-0.035em]"
+          >
             <span key={active} className="swap-in anim-shine inline-block">
               {current.lead}
             </span>
           </span>
-          <span className="block lg:whitespace-nowrap">{hero.headlineRest}</span>
+          <span className="mx-auto mt-2 block max-w-[22rem] text-[clamp(1.375rem,6.4vw,1.75rem)] leading-[1.12] tracking-[-0.02em] sm:max-w-xl sm:text-[2.2rem] md:mt-3 md:max-w-3xl md:text-[2.8rem] lg:mt-0 lg:max-w-none lg:whitespace-nowrap lg:text-[clamp(3.2rem,4.3vw,4.1rem)] lg:leading-[0.98] lg:tracking-[-0.035em]">
+            {hero.headlineRest}
+          </span>
         </h1>
-        <p className="t-lead mx-auto mt-4 md:mt-5 max-w-xl md:!text-[1.0625rem] lg:max-w-lg">{hero.subheadline}</p>
-        <HeroActions className="mt-6 md:mt-7 justify-center" />
+        <p className="t-lead mx-auto mt-5 max-w-[21rem] !text-[0.9375rem] sm:max-w-md md:!text-[1.0625rem] lg:max-w-lg">{hero.subheadline}</p>
+        <HeroActions className="mx-auto mt-7 max-w-[19rem] justify-center sm:max-w-none" />
 
         {/* Troca de produto (só aparece com mais de um produto no catálogo) */}
         {items.length > 1 && (
@@ -93,7 +100,7 @@ export default function Hero() {
           role="radiogroup"
           aria-label={ui.hero.switchAria}
           onKeyDown={onKeyDown}
-          className="glass mx-auto mt-8 md:mt-10 inline-flex rounded-full p-1"
+          className="glass mx-auto mt-9 md:mt-10 inline-flex rounded-full p-1"
         >
           {items.map((item, index) => {
             const isActive = index === active;
@@ -164,9 +171,9 @@ export default function Hero() {
         </figcaption>
       </figure>
 
-      <ul className="relative mt-10 flex flex-wrap justify-center gap-2 text-sm">
+      <ul className="relative mx-auto mt-8 flex max-w-[22rem] flex-wrap justify-center gap-1.5 text-[0.8125rem] sm:max-w-none md:mt-10 md:gap-2 md:text-sm">
         {hero.perks.map((perk) => (
-          <li key={perk} className="glass rounded-full px-3.5 py-1.5 text-foreground/90">
+          <li key={perk} className="glass rounded-full px-3 py-1 text-foreground/90 md:px-3.5 md:py-1.5">
             {perk}
           </li>
         ))}
