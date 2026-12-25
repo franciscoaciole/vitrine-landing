@@ -188,8 +188,9 @@ function CoverFlow({ photos }: { photos: GalleryImage[] }) {
                 alt={front ? image.alt : ""}
                 fill
                 draggable={false}
-                sizes="(min-width: 768px) 1200px, 78vw"
-                quality={95}
+                // No celular o cartão é em pé e corta a foto deitada, que fica com até 150vw de largura
+                sizes="(min-width: 768px) 1200px, 150vw"
+                quality={100}
                 className="cover-photo object-cover"
               />
               <span aria-hidden="true" className="cover-shade" style={{ opacity: pose.shade }} />

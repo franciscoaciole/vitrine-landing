@@ -153,8 +153,9 @@ export default function Hero() {
               aria-hidden={index !== active}
               fill
               priority={index === 0}
-              sizes="(min-width: 1152px) 1920px, 100vw"
-              quality={95}
+              // Acima de 100vw por causa do zoom (scale) de cada foto
+              sizes="(min-width: 1152px) 1920px, (min-width: 768px) 115vw, 135vw"
+              quality={100}
               className={`photo-grade transition-[opacity,translate] duration-700 ease-out ${item.fit} ${
                 index === active ? "opacity-100" : "opacity-0 translate-y-3"
               }`}

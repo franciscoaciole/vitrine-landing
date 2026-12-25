@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter_Tight, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { SITE_URL } from "@/data/site";
+import { HREFLANG, SITE_URL } from "@/data/site";
 import { site } from "@/config/content";
 import "./globals.css";
 
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
-    languages: { "pt-BR": "/", en: "/en", es: "/es" },
+    languages: HREFLANG,
   },
   title: site.seo.title,
   description: site.seo.description,

@@ -209,7 +209,7 @@ tests/               # testes com Vitest
 docs/                # prints do README
 public/
   images/            # coloque aqui as fotos do seu produto
-next.config.ts       # headers de segurança e domínio de imagens do Unsplash
+next.config.ts       # headers de segurança e qualidade das imagens
 ```
 
 ## Scripts

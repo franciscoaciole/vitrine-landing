@@ -26,69 +26,69 @@ const mascara =
 export const fotos = {
   notebook: {
     hero: {
-      src: "https://images.unsplash.com/photo-1606568156390-8f4edb5ef31f",
+      src: "/images/notebook-1.jpg",
       credit: { name: "Ján Vlačuha", href: "https://unsplash.com/photos/7cSLfi5mWOA" },
     },
     fit: "object-cover object-[50%_55%] scale-[1.35] md:scale-[1.15]",
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1776243365820-f64005e4a204",
+        src: "/images/notebook-2.jpg",
         credit: { name: "Jayasahan Hansana", href: "https://unsplash.com/photos/_0y9JEOz_rg" },
       },
       {
-        src: "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
+        src: "/images/notebook-3.jpg",
         orientation: "portrait",
         credit: { name: "Ales Nesetril", href: "https://unsplash.com/photos/Im7lZjxeLhg" },
       },
       {
-        src: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2",
+        src: "/images/notebook-4.jpg",
         credit: { name: "Andras Vas", href: "https://unsplash.com/photos/Bd7gNnWJBkU" },
       },
       {
-        src: "https://images.unsplash.com/photo-1572509018340-1fc13b5df491",
+        src: "/images/notebook-5.jpg",
         credit: { name: "Agung Raharja", href: "https://unsplash.com/photos/urbSCgUxfQ0" },
       },
     ],
   },
   bicicleta: {
     hero: {
-      src: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7",
+      src: "/images/bicicleta-1.jpg",
       credit: { name: "Mikkel Bech", href: "https://unsplash.com/photos/yjAFnkLtKY0" },
     },
     fit: `object-contain scale-[1.08] md:scale-100 ${mascara}`,
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7",
+        src: "/images/bicicleta-1.jpg",
         credit: { name: "Mikkel Bech", href: "https://unsplash.com/photos/yjAFnkLtKY0" },
       },
       {
-        src: "https://images.unsplash.com/photo-1530143584546-02191bc84eb5",
+        src: "/images/bicicleta-2.jpg",
         credit: { name: "Alessio Soggetti", href: "https://unsplash.com/photos/JQGGf6OuIdQ" },
       },
       {
-        src: "https://images.unsplash.com/photo-1517263975512-e1e9172f466b",
+        src: "/images/bicicleta-3.jpg",
         credit: { name: "Fidel Fernando", href: "https://unsplash.com/photos/ppe3kHC1RsE" },
       },
     ],
   },
   fone: {
     hero: {
-      src: "https://images.unsplash.com/photo-1487215078519-e21cc028cb29",
+      src: "/images/fone-1.jpg",
       credit: { name: "Frank Septillion", href: "https://unsplash.com/photos/Qrspubmx6kE" },
     },
     fit: `object-contain scale-[1.12] md:scale-[1.02] ${mascara}`,
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1487215078519-e21cc028cb29",
+        src: "/images/fone-1.jpg",
         credit: { name: "Frank Septillion", href: "https://unsplash.com/photos/Qrspubmx6kE" },
       },
       {
-        src: "https://images.unsplash.com/photo-1585298723682-7115561c51b7",
+        src: "/images/fone-2.jpg",
         orientation: "portrait",
         credit: { name: "Sebastian Banasiewcz", href: "https://unsplash.com/photos/oXXc-s5nNy8" },
       },
       {
-        src: "https://images.unsplash.com/photo-[REDACTED-PAN]",
+        src: "/images/fone-3.jpg",
         credit: { name: "Jason Leung", href: "https://unsplash.com/photos/xR4JHzr69Og" },
       },
     ],

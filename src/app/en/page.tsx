@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/HomePage";
 import { content } from "@/config/content";
+import { HREFLANG } from "@/data/site";
 
 const site = content.en;
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: site.seo.title,
   description: site.seo.description,
   keywords: site.seo.keywords,
-  alternates: { canonical: "/en" },
+  alternates: { canonical: "/en", languages: HREFLANG },
   openGraph: {
     title: site.seo.title,
     description: site.seo.description,
