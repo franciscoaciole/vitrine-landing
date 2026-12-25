@@ -146,7 +146,7 @@ export default function Gallery() {
                 quality={90}
                 className="object-cover"
               />
-              <figcaption className="absolute left-3 bottom-3 max-w-[calc(100%-1.5rem)] glass rounded-xl px-3 py-1.5 t-label leading-snug">
+              <figcaption className="absolute left-3 bottom-3 max-w-[calc(100%-1.5rem)] rounded-xl border border-line bg-background/85 px-3 py-1.5 text-foreground t-label leading-snug backdrop-blur-sm">
                 {image.alt}
               </figcaption>
             </figure>
