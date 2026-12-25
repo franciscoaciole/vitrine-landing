@@ -115,7 +115,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - Três idiomas: português (base), inglês e espanhol. Cada um tem o próprio endereço (`/`, `/en` e `/es`), com título e descrição traduzidos para o Google. Trocar no menu não recarrega a página; na primeira visita, o site abre no idioma do navegador, e depois vale a última escolha
 - Galeria que, no computador, desliza sozinha e devagar de um lado ao outro e volta, com as bordas em degradê e pausa no mouse; no celular, também desliza sozinha e para ao tocar, para arrastar com o dedo
 - Ícones do LinkedIn e do GitHub do autor no menu e no rodapé
-- Fotos com `next/image` no tamanho certo para cada tela, em AVIF ou WebP
+- Fotos com `next/image` no tamanho certo para cada tela, em AVIF ou WebP, com qualidade alta e folga para telas de alta densidade
 - Títulos que sobem palavra por palavra ao entrar na tela, com um brilho que passa uma vez pelo destaque em champanhe (CSS e IntersectionObserver, sem biblioteca)
 - Entradas suaves das seções ao rolar a página
 - SEO gerado a partir da configuração: metadata, Open Graph, Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `WebSite` (JSON-LD)

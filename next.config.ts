@@ -50,9 +50,9 @@ const nextConfig: NextConfig = {
   images: {
     // Fotos de exemplo do Unsplash; troque pelas suas em /public/images.
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
-    // AVIF primeiro (menor e mais nítido em fotos escuras) e qualidade 90 nas fotos grandes.
+    // AVIF primeiro (menor e mais nítido em fotos escuras) e qualidade 95 nas fotos grandes.
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 90],
+    qualities: [75, 95],
   },
   async headers() {
     return [

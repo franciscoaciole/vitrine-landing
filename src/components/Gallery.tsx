@@ -142,8 +142,8 @@ export default function Gallery() {
                 src={image.src}
                 alt={copy ? "" : image.alt}
                 fill
-                sizes="(min-width: 1024px) 520px, (min-width: 768px) 420px, 86vw"
-                quality={90}
+                sizes="(min-width: 768px) 1040px, 86vw"
+                quality={95}
                 className="object-cover"
               />
               <figcaption className="absolute left-3 bottom-3 max-w-[calc(100%-1.5rem)] rounded-xl border border-line bg-background/85 px-3 py-1.5 text-foreground t-label leading-snug backdrop-blur-sm">
