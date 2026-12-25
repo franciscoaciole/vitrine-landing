@@ -11,7 +11,7 @@ A versão publicada usa um produto de exemplo com fotos do Unsplash, e o botão 
 | Computador | Celular |
 | --- | --- |
 | ![Topo da Vitrine no computador, com a bicicleta de exemplo](docs/computador-topo.jpg) | ![Topo da Vitrine no celular, em inglês](docs/celular-topo.jpg) |
-| ![Galeria que desliza sozinha, com legendas](docs/computador-galeria.jpg) | ![Imagem de compartilhamento da Vitrine](docs/compartilhamento.png) |
+| ![Galeria em leque 3D, com legendas](docs/computador-galeria.jpg) | ![Imagem de compartilhamento da Vitrine](docs/compartilhamento.png) |
 
 ## O problema
 
@@ -24,7 +24,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 | Etapa | Seção | Papel no funil |
 | --- | --- | --- |
 | 1 | **Hero** | Troca de produto: o visitante escolhe notebook, bicicleta ou fone, e a foto, o título e o preço de exemplo mudam na hora |
-| 2 | **Galeria** | Mostra o produto de perto, numa faixa que desliza sozinha no computador |
+| 2 | **Galeria** | Mostra o produto de perto, num leque 3D que troca de foto sozinho |
 | 3 | **Especificações** | Organiza os detalhes técnicos em grupos |
 | 4 | **Em números** | Destaca os 3 ou 4 dados que mais pesam na decisão |
 | 5 | **Diferenciais** | Reforça os motivos para comprar e responde objeções |
@@ -108,7 +108,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - **Momento-assinatura.** O topo troca de produto. Botões Notebook, Bicicleta e Fone mudam a página inteira na hora (foto, título, galeria, ficha, números, motivos, compra, dúvidas, preço e a mensagem do WhatsApp), mostrando sem texto que a página serve para qualquer produto. Sem interação, os produtos se revezam a cada 5 segundos enquanto o topo está na tela, com uma barra fina marcando o tempo; o mouse sobre o topo pausa, o revezamento para de vez quando a pessoa rola a página, e quem prefere menos movimento não vê o revezamento. As setas do teclado também trocam o produto.
 - **Fotos tratadas.** As fotos do topo passam por um filtro que tira parte da cor e puxa para um tom quente, para conversar com a paleta grafite.
 - **Template à vista.** Logo no topo fica claro que a página é um template: o título fala da Vitrine, o produto é um exemplo fictício e o preço aparece marcado como exemplo.
-- **Prova visual antes de texto.** A galeria vem logo após o hero, numa faixa horizontal que se move sozinha e para quando a pessoa toca ou passa o mouse.
+- **Prova visual antes de texto.** A galeria vem logo após o hero, num leque 3D no estilo Cover Flow: a foto da frente fica grande e reta, e as vizinhas viram de lado.
 - **Conteúdo separado do layout.** Os componentes só leem a configuração, então trocar de produto não exige mexer em JSX.
 - **Paleta grafite e champanhe.** Fundo quase preto, texto em branco quente e um único tom de destaque, champanhe, usado com parcimônia.
 - **Tipografia com hierarquia.** Inter Tight nos títulos e Inter no texto, numa escala fixa (título, subtítulo, texto, número) definida em `globals.css` (`.t-display`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-label`, `.t-num`). Sem rótulos pequenos acima dos títulos: cada seção abre direto no título.
@@ -120,9 +120,9 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 - Preço opcional e modo demonstração automático
 - Topo com troca de produto (React e CSS, sem biblioteca), acessível por teclado como grupo de opções
 - Três idiomas: português (base), inglês e espanhol. Cada um tem o próprio endereço (`/`, `/en` e `/es`), com título e descrição traduzidos para o Google. Trocar no menu não recarrega a página; na primeira visita, o site abre no idioma do navegador, e depois vale a última escolha
-- Galeria que, no computador, desliza sozinha e devagar de um lado ao outro e volta, com as bordas em degradê e pausa no mouse; no celular, também desliza sozinha e para ao tocar, para arrastar com o dedo
+- Galeria em leque 3D (CSS e React, sem biblioteca) que abre ao entrar na tela e troca de foto sozinha; dá para clicar numa foto do lado, arrastar, usar os botões ou as setas do teclado, e pausar
 - Ícones do LinkedIn e do GitHub do autor no menu e no rodapé
-- Fotos com `next/image` no tamanho certo para cada tela, em AVIF ou WebP, com qualidade alta e folga para telas de alta densidade
+- Fotos com `next/image` no tamanho certo para cada tela, em WebP, com qualidade alta e folga para telas de alta densidade
 - Títulos que sobem palavra por palavra ao entrar na tela, com um brilho que passa uma vez pelo destaque em champanhe (CSS e IntersectionObserver, sem biblioteca)
 - Entradas suaves das seções ao rolar a página
 - SEO gerado a partir da configuração: metadata, Open Graph com imagem própria gerada no build (`next/og`, com a fonte do site), Twitter Card, URL canônica, `sitemap.xml`, `robots.txt` e dados estruturados `WebSite` (JSON-LD)
@@ -138,7 +138,7 @@ Uma página única, rápida e focada em uma ação: abrir o WhatsApp do vendedor
 | --- | --- |
 | Lighthouse, acessibilidade | 100 no celular e no computador |
 | Lighthouse, SEO | 100 no celular e no computador |
-| Testes automáticos | 14 testes com Vitest |
+| Testes automáticos | 17 testes com Vitest |
 | Integração contínua | GitHub Actions roda lint, tipos, testes e build a cada push |
 
 O Lighthouse foi rodado no build de produção (`npm run build` e `npm run start`).

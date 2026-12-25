@@ -89,6 +89,8 @@ export const pt: SiteConfig = {
       stripAria: "Fotos do produto",
       prev: "Foto anterior",
       next: "Próxima foto",
+      pause: "Pausar a troca de fotos",
+      play: "Retomar a troca de fotos",
       creditsPrefix: "Fotos:",
       creditsSuffix: "no Unsplash.",
     },

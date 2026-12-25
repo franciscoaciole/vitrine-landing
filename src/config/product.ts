@@ -87,6 +87,8 @@ export interface UiText {
     stripAria: string;
     prev: string;
     next: string;
+    pause: string;
+    play: string;
     creditsPrefix: string;
     creditsSuffix: string;
   };

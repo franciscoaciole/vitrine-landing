@@ -1,161 +1,50 @@
 // src/components/Gallery.tsx
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useItem, useProductChoice, useSite } from "@/components/ProductContext";
 import SectionTitle from "@/components/SectionTitle";
+import type { GalleryImage } from "@/config/product";
+import { cardPose, fillRing, ringOffset } from "@/lib/galeria";
 
-const SPEED = 32; // pixels por segundo no computador: devagar, para dar tempo de ver cada foto
-const MOBILE_SPEED = 22; // pixels por segundo no celular
+const STAY = 3400; // milissegundos que cada foto fica na frente
+const FIRST_STAY = 1300; // a primeira troca vem logo, para o movimento ser notado
+const DRAG_START = 8; // pixels até um toque virar arrasto
 
-/**
- * Galeria do produto. No celular, a faixa desliza sozinha e para quando a
- * pessoa toca, para ela arrastar com o dedo. No
- * computador, a faixa ocupa a largura da tela e desliza sozinha, devagar,
- * de um lado para o outro e de volta, sem clique; as bordas somem num
- * degradê. O mouse em cima pausa. Quem pediu menos movimento recebe a faixa
- * parada, com rolagem lateral.
- */
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION).matches;
+}
+
 export default function Gallery() {
   const item = useItem();
   const { ui } = useSite();
   const { index } = useProductChoice();
-  const images = item.gallery;
-  const frameRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [motion, setMotion] = useState({ shift: 0, seconds: 0 });
 
   // Créditos da foto do topo e das fotos da galeria, numa linha só, sem repetir
-  const credits = [item.image, ...images].filter(
+  const credits = [item.image, ...item.gallery].filter(
     (image, position, list) =>
       image.credit && list.findIndex((other) => other.credit?.href === image.credit?.href) === position,
   );
 
-  // No computador a faixa repete as fotos uma vez, para sempre ter caminho a percorrer
-  const strip = [...images.map((image) => ({ image, copy: false })), ...images.map((image) => ({ image, copy: true }))];
-
-  // Mede quanto a faixa passa da tela e ajusta a duração para manter a mesma velocidade
-  useEffect(() => {
-    const frame = frameRef.current;
-    const track = trackRef.current;
-    if (!frame || !track) return;
-    const measure = () => {
-      const shift = Math.max(0, track.scrollWidth - frame.clientWidth);
-      setMotion({ shift, seconds: Math.max(14, shift / SPEED) });
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(frame);
-    observer.observe(track);
-    return () => observer.disconnect();
-  }, [index]);
-
-  // Celular: a faixa também desliza sozinha, devagar, vai e volta. Ao tocar, para e deixa
-  // arrastar com o dedo; volta a andar sozinha uns segundos depois de soltar.
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    if (window.matchMedia("(min-width: 768px)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    track.scrollLeft = 0;
-    let pos = 0;
-    let direction = 1;
-    let holdUntil = performance.now() + 1500;
-    let visible = false;
-    let last = performance.now();
-    let frame = 0;
-    let resumeTimer = 0;
-
-    const tick = (now: number) => {
-      const dt = Math.min(now - last, 64) / 1000;
-      last = now;
-      const max = track.scrollWidth - track.clientWidth;
-      if (visible && now >= holdUntil && max > 0) {
-        pos += direction * MOBILE_SPEED * dt;
-        if (pos >= max) { pos = max; direction = -1; holdUntil = now + 1400; }
-        if (pos <= 0) { pos = 0; direction = 1; holdUntil = now + 1400; }
-        track.scrollLeft = pos;
-      }
-      frame = requestAnimationFrame(tick);
-    };
-
-    const stop = () => {
-      window.clearTimeout(resumeTimer);
-      holdUntil = Number.POSITIVE_INFINITY;
-    };
-    const resume = () => {
-      window.clearTimeout(resumeTimer);
-      resumeTimer = window.setTimeout(() => {
-        pos = track.scrollLeft;
-        holdUntil = performance.now();
-      }, 2500);
-    };
-
-    const observer = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), { threshold: 0.3 });
-    observer.observe(track);
-    track.addEventListener("touchstart", stop, { passive: true });
-    track.addEventListener("touchend", resume, { passive: true });
-    track.addEventListener("touchcancel", resume, { passive: true });
-    frame = requestAnimationFrame(tick);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(resumeTimer);
-      observer.disconnect();
-      track.removeEventListener("touchstart", stop);
-      track.removeEventListener("touchend", resume);
-      track.removeEventListener("touchcancel", resume);
-    };
-  }, [index]);
-
   return (
-    <section id="galeria" className="py-16 md:py-32">
+    <section id="galeria" className="overflow-x-clip py-16 md:py-32">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <SectionTitle title={ui.gallery.title} accent={ui.gallery.accent} intro={ui.gallery.intro} />
       </div>
 
-      <div
-        ref={frameRef}
-        className="gallery-frame group relative md:overflow-hidden"
-        style={{ "--gallery-shift": `-${motion.shift}px`, "--gallery-time": `${motion.seconds}s` } as React.CSSProperties}
-      >
-        <div
-          ref={trackRef}
-          key={index}
-          className={`flex gap-5 overflow-x-auto scroll-px-6 px-6 pb-6 md:w-max md:overflow-visible md:px-[max(3rem,calc((100vw-72rem)/2+3rem))] md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-            motion.shift > 0 ? "gallery-glide" : ""
-          }`}
-          tabIndex={0}
-          aria-label={ui.gallery.stripAria}
-        >
-          {strip.map(({ image, copy }) => (
-            <figure
-              key={`${image.src}-${copy ? "b" : "a"}`}
-              aria-hidden={copy || undefined}
-              className={`relative shrink-0 overflow-hidden rounded-2xl border border-line bg-surface md:aspect-[4/3] md:w-[420px] lg:w-[520px] ${
-                copy ? "hidden md:block" : ""
-              } ${image.orientation === "portrait" ? "w-[70vw] aspect-[4/5]" : "w-[86vw] aspect-[16/10]"}`}
-            >
-              <Image
-                src={image.src}
-                alt={copy ? "" : image.alt}
-                fill
-                sizes="(min-width: 768px) 1040px, 86vw"
-                quality={95}
-                className="object-cover"
-              />
-              <figcaption className="absolute left-3 bottom-3 max-w-[calc(100%-1.5rem)] rounded-xl border border-line bg-background/85 px-3 py-1.5 text-foreground t-label leading-snug backdrop-blur-sm">
-                {image.alt}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
+      <CoverFlow key={index} photos={item.gallery} />
 
       {credits.length > 0 && (
-        <p className="max-w-6xl mx-auto px-6 md:px-12 mt-2 text-sm text-muted">
+        <p className="max-w-6xl mx-auto px-6 md:px-12 mt-8 text-center text-sm text-muted">
           {ui.gallery.creditsPrefix}{" "}
           {credits.map((image, position, list) => (
             <span key={image.src}>
@@ -173,5 +62,201 @@ export default function Gallery() {
         </p>
       )}
     </section>
+  );
+}
+
+/**
+ * Fotos em leque 3D, no estilo Cover Flow: a da frente fica grande e reta, as
+ * vizinhas viram de lado. O leque abre quando a seção aparece e depois troca de
+ * foto sozinho. Clicar numa foto do lado, arrastar, usar os botões ou as setas
+ * do teclado também troca. Quem pediu menos movimento só vê trocas manuais.
+ */
+function CoverFlow({ photos }: { photos: GalleryImage[] }) {
+  const { ui } = useSite();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const press = useRef<{ x: number; width: number; moved: boolean } | null>(null);
+  const dragged = useRef(false);
+  const [active, setActive] = useState(0);
+  const [drag, setDrag] = useState<number | null>(null);
+  const [visible, setVisible] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [touched, setTouched] = useState(false);
+
+  const reduceMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => true);
+  const playing = !paused && !reduceMotion && photos.length > 1;
+  const running = playing && visible && drag === null;
+  const stay = active === 0 && !touched ? FIRST_STAY : STAY;
+
+  const ring = fillRing(photos);
+  const current = ((active % photos.length) + photos.length) % photos.length;
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setVisible(entry.isIntersecting);
+        if (entry.isIntersecting) setOpened(true);
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setTimeout(() => setActive((value) => value + 1), stay);
+    return () => window.clearTimeout(timer);
+  }, [running, active, stay]);
+
+  function go(step: number) {
+    setTouched(true);
+    setActive((value) => value + step);
+  }
+
+  function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    dragged.current = false;
+    if (event.button !== 0) return;
+    press.current = { x: event.clientX, width: event.currentTarget.clientWidth, moved: false };
+  }
+
+  function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    const start = press.current;
+    if (!start) return;
+    const distance = event.clientX - start.x;
+    if (!start.moved) {
+      if (Math.abs(distance) < DRAG_START) return;
+      start.moved = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    // Arrastar meia largura do palco equivale a uma foto
+    setDrag(Math.max(-2, Math.min(2, distance / (start.width / 2))));
+  }
+
+  function onPointerEnd() {
+    const moved = press.current?.moved;
+    press.current = null;
+    if (!moved) return;
+    dragged.current = true;
+    const amount = drag ?? 0;
+    setDrag(null);
+    if (Math.abs(amount) > 0.15) go(-Math.sign(amount) * Math.max(1, Math.round(Math.abs(amount))));
+  }
+
+  function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    go(event.key === "ArrowRight" ? 1 : -1);
+  }
+
+  const control =
+    "glass grid size-11 place-items-center rounded-full text-foreground transition-colors hover:border-accent hover:text-accent";
+
+  return (
+    <div role="group" aria-roledescription="carousel" aria-label={ui.gallery.stripAria} onKeyDown={onKeyDown}>
+      <div
+        ref={stageRef}
+        className={`cover-stage ${drag !== null ? "is-dragging" : ""}`}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+      >
+        {ring.map((image, position) => {
+          const offset = ringOffset(position, active, ring.length);
+          const pose = cardPose(opened ? offset + (drag ?? 0) : offset * 0.12);
+          const front = offset === 0;
+          return (
+            <figure
+              key={position}
+              aria-hidden={!front || undefined}
+              onClick={() => {
+                if (!front && !dragged.current) go(offset);
+              }}
+              className={`cover-card ${front ? "is-front" : ""}`}
+              style={{
+                transform: `translate3d(${pose.x}%, 0, ${pose.z}px) rotateY(${pose.rotate}deg)`,
+                opacity: pose.opacity,
+                zIndex: pose.layer,
+                pointerEvents: pose.opacity === 0 ? "none" : undefined,
+              }}
+            >
+              <Image
+                src={image.src}
+                alt={front ? image.alt : ""}
+                fill
+                draggable={false}
+                sizes="(min-width: 768px) 1200px, 78vw"
+                quality={95}
+                className="cover-photo object-cover"
+              />
+              <span aria-hidden="true" className="cover-shade" style={{ opacity: pose.shade }} />
+              <figcaption className="cover-caption absolute left-3 bottom-3 max-w-[calc(100%-1.5rem)] rounded-xl border border-line bg-background/85 px-3 py-1.5 text-foreground t-label leading-snug">
+                {image.alt}
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+
+      {photos.length > 1 && (
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <button type="button" className={control} aria-label={ui.gallery.prev} onClick={() => go(-1)}>
+            <Icon d="M15 5l-7 7 7 7" />
+          </button>
+          <div aria-hidden="true" className="flex items-center gap-2 px-2">
+            {photos.map((photo, position) => (
+              <span
+                key={photo.src}
+                className={`relative h-1 overflow-hidden rounded-full bg-foreground/20 transition-[width] duration-500 ${
+                  position === current ? "w-10" : "w-3"
+                }`}
+              >
+                {position === current && (
+                  <span
+                    key={`${active}-${running}`}
+                    className={`absolute inset-0 origin-left rounded-full bg-accent ${running ? "cover-progress" : ""}`}
+                    style={{ animationDuration: `${stay}ms` }}
+                  />
+                )}
+              </span>
+            ))}
+          </div>
+          <button type="button" className={control} aria-label={ui.gallery.next} onClick={() => go(1)}>
+            <Icon d="M9 5l7 7-7 7" />
+          </button>
+          {!reduceMotion && (
+            <button
+              type="button"
+              className={control}
+              aria-label={paused ? ui.gallery.play : ui.gallery.pause}
+              onClick={() => setPaused((value) => !value)}
+            >
+              <Icon d={paused ? "M8 5l11 7-11 7z" : "M9 5v14M15 5v14"} />
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
   );
 }

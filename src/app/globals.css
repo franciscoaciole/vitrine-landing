@@ -269,23 +269,55 @@ body::after {
 .float-mid { animation: float 5.5s ease-in-out infinite 0.8s; }
 .float-fast { animation: float 6.2s ease-in-out infinite 1.6s; }
 
-/* Galeria no computador: a faixa desliza devagar de um lado ao outro e volta; bordas em degradê */
+/* Galeria em leque 3D (Cover Flow) */
+.cover-stage {
+  --cover-w: 78vw;
+  position: relative;
+  height: calc(var(--cover-w) * 1.2);
+  perspective: 1300px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.cover-stage.is-dragging { cursor: grabbing; }
+.cover-card {
+  position: absolute;
+  inset: 0 auto 0 calc(50% - var(--cover-w) / 2);
+  width: var(--cover-w);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 30px 70px -20px var(--shadow-deep);
+  cursor: pointer;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+.cover-card.is-front { cursor: inherit; }
+.cover-photo { transition: scale 5s cubic-bezier(0.2, 0.6, 0.4, 1); }
+.cover-card.is-front .cover-photo { scale: 1.07; }
+.cover-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+  transition: opacity 0.95s ease;
+}
+.cover-card:not(.is-front):hover .cover-shade { opacity: 0.15 !important; }
+.cover-caption { opacity: 0; transition: opacity 0.3s ease; }
+.cover-card.is-front .cover-caption { opacity: 1; transition: opacity 0.5s ease 0.45s; }
+.is-dragging .cover-card,
+.is-dragging .cover-shade { transition: none; }
+.cover-progress { animation: cover-progress linear both; }
+
 @media (min-width: 768px) {
-  .gallery-frame {
-    mask-image: linear-gradient(90deg, transparent, var(--foreground) 9%, var(--foreground) 91%, transparent);
-  }
-  .gallery-glide {
-    animation: gallery-glide var(--gallery-time, 40s) ease-in-out 1.2s infinite alternate;
-  }
-  .gallery-frame:hover .gallery-glide,
-  .gallery-glide:focus-within {
-    animation-play-state: paused;
+  .cover-stage {
+    --cover-w: min(58vw, 900px);
+    height: calc(var(--cover-w) * 0.64);
   }
 }
 
-@keyframes gallery-glide {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(var(--gallery-shift, 0), 0, 0); }
+@keyframes cover-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -301,7 +333,6 @@ body::after {
   }
 
   .js .reveal { opacity: 1; transform: none; }
-  .gallery-glide { animation: none !important; }
-  .gallery-frame { overflow-x: auto; }
+  .cover-card.is-front .cover-photo { scale: 1; }
   .js .anim-title:not(.is-in) .anim-inner { opacity: 1; transform: none; }
 }

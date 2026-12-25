@@ -87,6 +87,8 @@ export const es: SiteConfig = {
       stripAria: "Fotos del producto",
       prev: "Foto anterior",
       next: "Foto siguiente",
+      pause: "Pausar el cambio de fotos",
+      play: "Reanudar el cambio de fotos",
       creditsPrefix: "Fotos:",
       creditsSuffix: "en Unsplash.",
     },
